@@ -13,30 +13,49 @@ export const en = {
   headline: "I build enterprise systems and explain why I built them that way.",
   summary:
     "Systems engineer with 5 years of experience in enterprise software. I started with web and mobile apps, and today I work on transactional and logistics systems. My strength is building APIs with Java and .NET, and I also develop native Android apps.",
-  heroPoints: [
-    {
-      title: "Profile",
-      items: [
-        { label: "Position", value: "Backend engineer" },
-        { label: "Based in", value: "Colombia" },
-        { label: "Experience", value: "5 years in enterprise software" },
-        { label: "Now at", value: "Incubadora Santander (Kikes)" },
-      ],
-    },
-    {
-      title: "Game",
-      items: [
-        { label: "Strengths", value: "Java with Spring Boot and .NET" },
-        { label: "Data", value: "SQL Server, MySQL and Sybase" },
-        { label: "Also", value: "Android with Kotlin" },
-        { label: "Best play", value: "SweetNest" },
-      ],
-    },
-    {
-      title: "Off the pitch",
-      items: [{ value: "Football and video games" }],
-    },
-  ],
+  nav: {
+    label: "Main",
+    home: "cris.build, home",
+    projects: "Projects",
+    resume: "Résumé",
+    switchLanguage: "View in Spanish",
+  },
+  hero: {
+    tabsLabel: "What to show",
+    cta: "See projects",
+    groups: [
+      {
+        id: "profile",
+        name: "Profile",
+        left: [
+          { label: "Position", value: "Backend engineer" },
+          { label: "Based in", value: "Colombia" },
+        ],
+        right: [
+          { label: "Experience", value: "5 years in enterprise software" },
+          { label: "Now at", value: "Incubadora Santander (Kikes)" },
+        ],
+      },
+      {
+        id: "game",
+        name: "Game",
+        left: [
+          { label: "Strengths", value: "Java with Spring Boot and .NET" },
+          { label: "Data", value: "SQL Server, MySQL and Sybase" },
+        ],
+        right: [
+          { label: "Also", value: "Android with Kotlin" },
+          { label: "Best play", value: "SweetNest", href: "#proyectos" },
+        ],
+      },
+      {
+        id: "off-pitch",
+        name: "Off the pitch",
+        left: [{ label: "Sport", value: "Football" }],
+        right: [{ label: "Hobby", value: "Video games" }],
+      },
+    ],
+  },
   experience: [
     {
       company: "Incubadora Santander (Kikes)",

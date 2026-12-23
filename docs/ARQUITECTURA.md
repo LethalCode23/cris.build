@@ -31,7 +31,7 @@ DESIGN.md
 | `app/[lang]/page.tsx` | Pide el contenido y ordena las secciones | Estilos ni animación |
 | `lib/getContent.ts` | Carga y valida los textos del idioma | Saber de componentes |
 | `components/<sección>/` | Arma su sección con lo que recibe | Buscar datos |
-| `hooks/useLineupIntro.ts` | Coordina la entrada completa | Pintar |
+| `hooks/useHeroIntro.ts` | Coordina la entrada completa | Pintar |
 | `components/ui/` | Piezas básicas | Saber en qué sección está |
 
 ## Reglas

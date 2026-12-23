@@ -5,7 +5,19 @@ export const PERSON = {
   name: "Cristian",
 } as const;
 
+export const SITE = {
+  brand: "cris.build",
+} as const;
+
 export const LINKS = {
   sweetNestUi: "https://github.com/LethalCode23/SweetNestUI",
   sweetNestApp: "https://github.com/LethalCode23/SweetNestApp",
+} as const;
+
+/** Video del banner: 1280×720, 4,08 s, sin audio. El poster es su último fotograma. */
+export const HERO_MEDIA = {
+  video: "/hero/hero.mp4",
+  poster: "/hero/hero-poster.webp",
+  width: 1280,
+  height: 720,
 } as const;

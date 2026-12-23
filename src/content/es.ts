@@ -12,30 +12,51 @@ export const es = {
   headline: "Construyo sistemas empresariales y te cuento por qué los hice así.",
   summary:
     "Ingeniero de sistemas con 5 años de experiencia en software empresarial. Empecé con aplicaciones web y móviles, y hoy trabajo en sistemas transaccionales y de logística. Mi fuerte son las APIs con Java y .NET, y también desarrollo aplicaciones nativas para Android.",
-  heroPoints: [
-    {
-      title: "Perfil",
-      items: [
-        { label: "Posición", value: "Desarrollador backend" },
-        { label: "Ubicación", value: "Colombia" },
-        { label: "Experiencia", value: "5 años en software empresarial" },
-        { label: "Hoy en", value: "Incubadora Santander (Kikes)" },
-      ],
-    },
-    {
-      title: "Juego",
-      items: [
-        { label: "Fuertes", value: "Java con Spring Boot y .NET" },
-        { label: "Datos", value: "SQL Server, MySQL y Sybase" },
-        { label: "También", value: "Android con Kotlin" },
-        { label: "Mejor jugada", value: "SweetNest" },
-      ],
-    },
-    {
-      title: "Fuera de la cancha",
-      items: [{ value: "Fútbol y videojuegos" }],
-    },
-  ],
+  nav: {
+    label: "Principal",
+    home: "cris.build, inicio",
+    projects: "Proyectos",
+    resume: "Hoja de vida",
+    switchLanguage: "Ver en inglés",
+  },
+  hero: {
+    tabsLabel: "Qué datos ver",
+    cta: "Ver proyectos",
+    groups: [
+      {
+        id: "profile",
+        name: "Perfil",
+        left: [
+          { label: "Posición", value: "Desarrollador backend" },
+          { label: "Ubicación", value: "Colombia" },
+        ],
+        right: [
+          { label: "Experiencia", value: "5 años en software empresarial" },
+          { label: "Hoy en", value: "Incubadora Santander (Kikes)" },
+        ],
+      },
+      {
+        id: "game",
+        name: "Juego",
+        left: [
+          { label: "Fuertes", value: "Java con Spring Boot y .NET" },
+          { label: "Datos", value: "SQL Server, MySQL y Sybase" },
+        ],
+        right: [
+          { label: "También", value: "Android con Kotlin" },
+          // Apunta a la sección de proyectos hasta que exista la página del caso.
+          { label: "Mejor jugada", value: "SweetNest", href: "#proyectos" },
+        ],
+      },
+      {
+        id: "off-pitch",
+        name: "Fuera de la cancha",
+        // PERFIL.md: "Fútbol y videojuegos", dividido en dos datos (etiquetas por aprobar).
+        left: [{ label: "Deporte", value: "Fútbol" }],
+        right: [{ label: "Pasatiempo", value: "Videojuegos" }],
+      },
+    ],
+  },
   experience: [
     {
       company: "Incubadora Santander (Kikes)",

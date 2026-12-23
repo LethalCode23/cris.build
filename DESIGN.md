@@ -35,10 +35,11 @@ Solo modo oscuro.
 ## Degradado
 
 Uno solo en toda la página: `bg-hero`, detrás de la foto. No va en textos, botones ni tarjetas.
+Sus cortes (`brand` 0 %, `brand-deep` 62 %, `brand-night` 100 %) son los del fondo del video: el video ocupa el alto del panel y a los lados no se nota el corte.
 
 ## Vidrio
 
-Clase `glass`. Solo en lo que flota sobre otra cosa: el menú y los datos de la formación. Sobre fondo liso se usa `surface`.
+Clase `glass`. Solo en lo que flota sobre otra cosa: el menú, la placa del nombre y los datos de la formación. Sobre fondo liso se usa `surface`: en celular los datos van debajo del video y pasan a `surface`; las pestañas siempre van en `surface`.
 
 ## Tipografía
 
@@ -52,6 +53,7 @@ Clase `glass`. Solo en lo que flota sobre otra cosa: el menú y los datos de la 
 | Texto | 17 px | 400 | 1.6 | 0 |
 | Datos y botones | 16 a 18 px | 600 | 1.3 | 0 |
 | Etiqueta de un dato | 14 px | 400 | 1.4 | 0 |
+| Frase principal | 24 a 28 px | 600 | 1.2 | -0.02em |
 
 - Mayúscula solo al inicio, sin textos completos en mayúsculas.
 - Los párrafos no pasan de 65 caracteres por línea.
@@ -68,7 +70,7 @@ Bordes de 1 px. Botones y links de mínimo 44 px de alto.
 
 ## Animación
 
-- Una pieza fuerte: la entrada del inicio, unos 2,5 segundos, una vez por visita.
+- Una pieza fuerte: la entrada del inicio, unos 4 segundos (lo que dura el video), una vez por visita.
 - Orden: cancha, foto, nombre, datos uno por uno.
 - Lo demás solo responde a lo que hace la persona.
 - Con `prefers-reduced-motion`, todo aparece en su lugar, sin moverse.
@@ -110,8 +112,8 @@ Bordes de 1 px. Botones y links de mínimo 44 px de alto.
   background-image: linear-gradient(
     180deg,
     var(--color-brand) 0%,
-    var(--color-brand-deep) 45%,
-    var(--color-brand-night) 88%
+    var(--color-brand-deep) 62%,
+    var(--color-brand-night) 100%
   );
 }
 

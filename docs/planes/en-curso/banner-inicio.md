@@ -9,8 +9,8 @@ Referencias: [`DESIGN.md`](../../../DESIGN.md) y [`ARQUITECTURA.md`](../../ARQUI
 | Bloque | Dueño | Estado | Contenido |
 | :--- | :--- | :--- | :--- |
 | 0 | Claude | ✅ 2026-12-22 | Plan en el repo y commit base |
-| A | Claude | ⏳ | Banner quieto: imagen final, nombre, datos, menú y contenido en es y en |
-| B | Antigravity | ⬜ | Pestañas para cambiar los datos |
+| A | Claude | ✅ 2026-12-22 | Banner quieto: imagen final, nombre, datos, menú y contenido en es y en |
+| B | Antigravity | ⏳ | Pestañas para cambiar los datos |
 | C | Claude | ⬜ | Video y entrada |
 | D | Antigravity | ⬜ | Animación al pasar el mouse |
 | E | Antigravity | ⬜ | Revisión en celular, teclado y velocidad |
@@ -98,27 +98,35 @@ type StatGroup = {
 
 - [x] Este plan en `docs/planes/en-curso/` y en el índice
 - [x] Commit base con todo lo anterior
-- [ ] **Cristian:** exportar el último fotograma del video como `public/hero/hero-poster.webp`, con la misma proporción.
-      Mientras no exista, el banner muestra solo el degradado
+- [x] **Cristian:** último fotograma del video en `public/hero/hero-poster.webp` (1280×720)
 
-## Bloque A (Claude): banner quieto + menú
+## Bloque A (Claude): banner quieto + menú ✅
 
 Archivos: `src/content/{types,es,en}.ts`, `src/app/[lang]/{layout,page}.tsx`,
 `src/components/hero/{Hero,HeroVideo,StatCard,StatTabs}.tsx`, `src/components/layout/{Header,LanguageSwitch}.tsx`,
 `src/components/ui/Button.tsx`, `src/styles/{tokens,globals}.css`, `DESIGN.md`, `docs/ARQUITECTURA.md`.
 
-- [ ] `SiteContent.hero` y `SiteContent.nav` en es y en, desde "Publicable"
-- [ ] Panel con `bg-hero`, `rounded-panel` y la imagen final (o solo el degradado si no hay poster)
-- [ ] Nombre en `<h1>` con `text-name`, sobre la placa de vidrio
-- [ ] `StatCard` con `glass`: etiqueta en `muted` 14 px, valor en `foreground` 16–18 px/600
-- [ ] `StatTabs` visible pero sin comportamiento (Perfil fijo). Las pestañas son del bloque B
-- [ ] Menú de vidrio con cambio de idioma real
-- [ ] Distribución de escritorio y de celular
-- [ ] Estilos base: fondo `background`, texto 17 px/1.6, foco visible en `brand`
-- [ ] Borrar los `ui/` viejos; `ui/Button.tsx` nuevo para "Ver proyectos"
-- [ ] Actualizar `DESIGN.md` (degradado 62 % y 100 %, entrada de 4 s, placa de vidrio) y `ARQUITECTURA.md` (`useHeroIntro`)
+- [x] `SiteContent.hero` y `SiteContent.nav` en es y en, desde "Publicable"
+- [x] Panel con `bg-hero`, `rounded-panel` y la imagen final (o solo el degradado si no hay poster)
+- [x] Nombre en `<h1>` con `text-name`, sobre la placa de vidrio
+- [x] `StatCard` con `glass`: etiqueta en `muted` 14 px, valor en `foreground` 16–18 px/600
+- [x] `StatTabs` visible pero sin comportamiento (Perfil fijo). Las pestañas son del bloque B
+- [x] Menú de vidrio con cambio de idioma real
+- [x] Distribución de escritorio y de celular
+- [x] Estilos base: fondo `background`, texto 17 px/1.6, foco visible en `brand`
+- [x] Borrar los `ui/` viejos; `ui/Button.tsx` nuevo para "Ver proyectos"
+- [x] Actualizar `DESIGN.md` (degradado 62 % y 100 %, entrada de 4 s, placa de vidrio) y `ARQUITECTURA.md` (`useHeroIntro`)
 
 **Listo cuando:** se entiende quién soy y qué hago sin video ni animación.
+
+Notas para los bloques siguientes:
+- El video (1280×720, 4,08 s, sin audio) trae el degradado y la cancha. `HeroVideo` ocupa el alto del panel con
+  proporción 16:9 y se centra; a los lados sigue `bg-hero`. En C, el `<video>` va en ese mismo contenedor.
+- `--hero-h` (en `Hero.tsx`) es el alto del panel; la placa del nombre está centrada sobre su borde inferior.
+- Los datos van a los lados desde `lg` (1024 px). Entre 768 y 1023 px usan la distribución de celular, porque a 768 px
+  no hay espacio a los lados del video sin tapar a la persona.
+- En celular las dos columnas usan `subgrid` para que las filas coincidan; B debe mantener el alto fijo con eso en cuenta.
+- `StatTabs` ya tiene el estilo final; B le agrega el estado desde `HeroStage`.
 
 ## Bloque B (Antigravity): pestañas
 

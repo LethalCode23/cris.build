@@ -31,8 +31,8 @@
   background-image: linear-gradient(
     180deg,
     var(--color-brand) 0%,
-    var(--color-brand-deep) 45%,
-    var(--color-brand-night) 88%
+    var(--color-brand-deep) 62%,
+    var(--color-brand-night) 100%
   );
 }
 

@@ -1,17 +1,25 @@
 import { notFound } from "next/navigation";
-import { PERSON } from "@/constants/profile";
+import { Hero } from "@/components/hero/Hero";
+import { Header } from "@/components/layout/Header";
+import { HERO_MEDIA, PERSON, SITE } from "@/constants/profile";
 import { getContent } from "@/lib/getContent";
 import { isLocale } from "@/lib/i18n";
 
-// Página mínima: carga y valida el contenido. Las secciones se diseñan después.
+// La página pide el contenido y ordena las secciones (docs/ARQUITECTURA.md).
 export default async function Page({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
-  getContent(lang);
+  const content = getContent(lang);
 
   return (
     <main>
-      <h1>{PERSON.name}</h1>
+      <Hero
+        name={PERSON.name}
+        headline={content.headline}
+        hero={content.hero}
+        poster={HERO_MEDIA.poster}
+        header={<Header lang={lang} brand={SITE.brand} nav={content.nav} />}
+      />
     </main>
   );
 }

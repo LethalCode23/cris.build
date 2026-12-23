@@ -25,3 +25,15 @@ regenera `next dev`), `DESIGN.md`, `docs/README.md` (índice), `docs/ARQUITECTUR
   en es y en, con `getContent` que rompe el build ante datos vacíos o pendientes. `PERFIL.md` en `.gitignore`.
 - Plan del banner validado contra DESIGN y ARQUITECTURA y repartido entre Claude y Antigravity:
   [`planes/en-curso/banner-inicio.md`](./planes/en-curso/banner-inicio.md). Bloque 0 cerrado con el commit base.
+
+---
+
+## 2026-12-22 — Banner, bloque A (Claude)
+
+- Banner quieto en `/es` y `/en`: panel `bg-hero` con el poster del video, nombre en placa de vidrio, datos del grupo
+  Perfil, pestañas visibles (sin comportamiento), frase y "Ver proyectos". Menú de vidrio con cambio de idioma.
+- Contenido: `SiteContent.hero` y `SiteContent.nav` en es y en; "Fuera de la cancha" dividido en Deporte y Pasatiempo.
+- Degradado ajustado a 62 % y 100 % (medido sobre el poster: coincide con el fondo del video).
+- Se borraron los `ui/` viejos; `ui/Button.tsx` nuevo.
+- Revisado con capturas a 375, 768, 1280 y 1440 px. Lint y build limpios.
+- Deudas nuevas: DT-005 (anclas sin sección), DT-006 (docs desactualizados), DT-007 (menú justo a 375 px).

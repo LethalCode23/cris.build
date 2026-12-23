@@ -8,15 +8,38 @@ import type { Locale } from "@/lib/i18n";
 /** "AAAA-MM". */
 export type YearMonth = `${number}-${number}`;
 
-export type LabeledValue = {
-  /** Sin etiqueta = el valor va solo (p. ej. "Fútbol y videojuegos"). */
-  label?: string;
+/** Un dato del banner. Con `href`, el valor es un link. */
+export type Stat = {
+  label: string;
   value: string;
+  href?: string;
 };
 
-export type HeroPoint = {
-  title: string;
-  items: LabeledValue[];
+export type StatGroupId = "profile" | "game" | "off-pitch";
+
+export type StatGroup = {
+  id: StatGroupId;
+  /** Texto de la pestaña: "Perfil". */
+  name: string;
+  left: Stat[];
+  right: Stat[];
+};
+
+export type HeroContent = {
+  groups: StatGroup[];
+  /** Nombre accesible del grupo de pestañas. */
+  tabsLabel: string;
+  cta: string;
+};
+
+export type NavContent = {
+  /** Nombre accesible del menú. */
+  label: string;
+  home: string;
+  projects: string;
+  resume: string;
+  /** Nombre accesible del cambio de idioma: "Ver en inglés". */
+  switchLanguage: string;
 };
 
 export type Experience = {
@@ -55,7 +78,8 @@ export type SiteContent = {
   };
   headline: string;
   summary: string;
-  heroPoints: HeroPoint[];
+  nav: NavContent;
+  hero: HeroContent;
   experience: Experience[];
   education: Education[];
   languages: SpokenLanguage[];
