@@ -1,4 +1,4 @@
-# CLAUDE.md — cris.build.ui (portafolio)
+# CLAUDE.md — cris.build (portafolio)
 
 Arquitectura y reglas **estables** del sitio. **Mantener corto y vigente.**
 - El estado de lo que se está construyendo va en los planes (`docs/planes/`), no acá.
@@ -7,9 +7,10 @@ Arquitectura y reglas **estables** del sitio. **Mantener corto y vigente.**
 
 ## Qué es
 
-Portafolio personal: perfil, experiencia, proyectos y hoja de vida descargable.
-Next.js 16 (App Router, Turbopack, **Cache Components** activado) · React 19 · TypeScript · Tailwind CSS 4 · lucide-react.
-Sin backend: todo el contenido vive en `src/content/`.
+Portafolio de Cristian: una sola página en español (`/es`) e inglés (`/en`); `/` redirige a `/es`.
+Next.js 16 (App Router, Turbopack, **Cache Components** activado) · React 19 · TypeScript · Tailwind CSS 4.
+Host Grotesk, solo modo oscuro. Sin backend: el contenido es TypeScript en `src/content/`.
+`lucide-react` está instalado pero sin uso por ahora.
 
 **Next 16 cambió APIs.** Antes de usar algo de Next que no esté ya en el código, leer la guía en
 `node_modules/next/dist/docs/`.
@@ -17,31 +18,33 @@ Sin backend: todo el contenido vive en `src/content/`.
 ## Comandos
 
 ```bash
-npm run dev      # http://localhost:3000
+npm run dev      # http://localhost:3000 → /es
 npm run build
 npm run lint
 ```
 Verificación de cualquier cambio = `npm run build` + `npm run lint` (baseline: 0 problemas).
 
-## Arquitectura y convenciones (seguir el estilo existente, no inventar otro)
+## Arquitectura y convenciones
 
-Detalle (mapa de rutas, modelo de contenido, renderizado) en `docs/ARQUITECTURA.md`; acá solo las reglas.
+Fuente de verdad: **[`docs/ARQUITECTURA.md`](docs/ARQUITECTURA.md)** (carpetas, quién hace qué, sus 7 reglas y nombres).
+Leerla antes de crear archivos. Resumen para ubicarse:
 
-- **Capas:** `app/` (rutas) → `components/sections/` (bloques de página) → `components/ui/` (primitivos)
-  → `content/` (datos) tipados con `types/content.ts`. Los componentes **nunca** tienen textos de contenido
-  hardcodeados: los leen de `content/`.
-- **Rutas:** `/` · `/experiencia` · `/proyectos` · `/proyectos/[slug]` · 404 en `app/not-found.tsx`.
-  URLs en español. Ruta nueva → actualizar la tabla de `docs/ARQUITECTURA.md`.
-- **Rutas dinámicas:** `params` es una `Promise` (`await params`), tipar con `PageProps<"/ruta">`.
-  Con Cache Components no existe `dynamicParams`: usar `generateStaticParams` + `notFound()` si el slug no existe.
-- **Server Components por defecto.** `"use client"` solo cuando haga falta estado/efectos del navegador.
-- **Estilos:** Tailwind con los tokens de `@theme` en `src/app/globals.css` (`text-ink`, `bg-surface`, `border-border`,
-  `bg-primary`…). **[`DESIGN.md`](DESIGN.md)** es la fuente de verdad visual. Nada de hex sueltos ni colores de la paleta
-  por defecto de Tailwind (`blue-500`, etc.). Clases condicionales con `cn()` de `lib/utils.ts`.
-- **Iconos:** lucide-react, 16px junto a texto, `aria-hidden` cuando son decorativos. lucide 1.x no trae logos de marcas.
-- **Hoja de vida:** el PDF va en `public/cv/` y la ruta se configura en `profile.cvUrl`.
-- **Imágenes de proyectos:** `public/images/projects/`, con `next/image`.
-- Español en la UI y en los docs.
+- **Flujo:** `app/[lang]/page.tsx` pide el contenido con `getContent(lang)` (`lib/getContent.ts`) y arma las secciones
+  → `components/<sección>/` (`hero/`, `layout/`…) → `components/ui/`. Solo las páginas llaman a `getContent`.
+- **Contenido:** `src/content/{es,en}.ts` (`satisfies SiteContent`), proyectos en `src/content/projects/` con los dos
+  idiomas obligatorios. Tipos en `src/content/types.ts`. `getContent` rompe el build si hay textos vacíos o pendientes.
+  Datos que no cambian con el idioma (nombre, enlaces, video) en `src/constants/profile.ts`.
+- **Ningún texto visible se escribe dentro de un componente:** sale de `content`.
+- **Idiomas:** `lib/i18n.ts` (`locales`, `isLocale`). Layout raíz en `app/[lang]/layout.tsx`.
+- **Rutas dinámicas:** `params` es una `Promise` (`await params`), tipar con `PageProps<"/ruta">` / `LayoutProps<"/ruta">`.
+  Con Cache Components no existe `dynamicParams`: `generateStaticParams` + `notFound()`.
+- **Servidor por defecto.** `"use client"` solo en el componente que envuelve una animación o interacción
+  (hoy: `components/hero/HeroStage.tsx`). Un hook por animación en `hooks/`, con todos sus tiempos adentro.
+- **Estilos:** fuente de verdad visual **[`DESIGN.md`](DESIGN.md)**. Tokens en `src/styles/tokens.css` (`background`,
+  `surface`, `border`, `foreground`, `muted`, `brand`…); los colores de Tailwind están desactivados (`--color-*: initial`).
+  Nada de hex sueltos. `glass` solo en lo que flota; `bg-hero` solo detrás del video. Clases condicionales con `cn()`
+  de `lib/utils.ts`. Clases de Tailwind siempre literales (no armadas en tiempo de ejecución).
+- Código en inglés; UI y documentos en español.
 
 ## Datos personales y commits (obligatorio)
 
@@ -59,9 +62,11 @@ Detalle (mapa de rutas, modelo de contenido, renderizado) en `docs/ARQUITECTURA.
 ## Reglas ya decididas (no volver a preguntar)
 
 1. Sin backend ni CMS: el contenido es TypeScript en `src/content/`.
-2. Un slug de proyecto desconocido responde con la UI 404 vía `notFound()` (HTTP 200 + `noindex` por el streaming
-   de Cache Components; es lo esperado, no un bug).
-3. La base visual sale del sistema de SweetNest hasta que exista el plan de identidad propia.
+2. Entrada del banner: el estado vive en `<html data-intro>` (`waiting` / `playing` / `done`), lo fija el script de
+   `lib/heroIntro.ts` antes del primer pintado y lo avanza `hooks/useHeroIntro.ts`. Sin JS se ve todo con el poster.
+3. Si el video corrió, queda su último fotograma: el poster no se pinta después (evita un LCP tardío).
+4. Un idioma o ruta que no existe responde con `notFound()` (con Cache Components puede salir HTTP 200 + `noindex` por
+   el streaming; es lo esperado).
 
 ## Flujo de planes
 
@@ -85,8 +90,9 @@ docs/planes/
 
 ## Docs
 
-- `DESIGN.md`: tokens, tipografía, componentes y reglas visuales
+- `DESIGN.md`: colores, degradado, vidrio, tipografía, formas, animación y el código de `tokens.css`
+- `docs/ARQUITECTURA.md`: carpetas, quién hace qué, reglas y nombres
 - `docs/README.md`: índice de la documentación
-- `docs/ARQUITECTURA.md`: capas, rutas, modelo de contenido, renderizado
 - `docs/BITACORA.md`: registro cronológico · `docs/planes/`: planes por estado (ver arriba)
 - `docs/DEUDA_TECNICA.md`: bugs y pendientes, abiertos y resueltos
+- `docs/PERFIL.md`: datos de Cristian (local, en `.gitignore`)

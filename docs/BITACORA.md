@@ -73,3 +73,12 @@ regenera `next dev`), `DESIGN.md`, `docs/README.md` (índice), `docs/ARQUITECTUR
 - Tarjetas normales con cursor por defecto; en "Mejor jugada" el enlace cubre toda la tarjeta (≥ 44 px) y `:has(a:focus-visible)`
   aplica el mismo efecto junto al anillo de foco en `brand`.
 - Verificado: `npm run lint` y `npm run build` sin errores.
+
+---
+
+## 2026-12-23 — Docs al día (DT-006)
+
+- `CLAUDE.md` reescrito con la arquitectura real (`app/[lang]`, `getContent`, `styles/tokens.css`, `hooks/`) y reglas
+  decididas vigentes (entrada en `<html data-intro>`, poster no se pinta tras el video, `notFound()`). Se quitaron las
+  reglas de slugs y de la base visual de SweetNest.
+- `README.md` (público) y `docs/README.md` apuntan a los archivos que existen. DT-006 resuelta.

@@ -22,12 +22,12 @@ Bugs, atajos y pendientes conocidos. **Nunca se borran filas:** cuando una se re
 | DT-002 | 🟡 | CV | Falta el PDF de la hoja de vida | `public/cv/` | Subirlo cuando se haga la sección de hoja de vida | 2026-12-22 |
 | DT-004 | 🟡 | SEO | Favicon por defecto y sin imagen Open Graph | `src/app/favicon.ico`, `app/[lang]/layout.tsx` | Favicon propio + `opengraph-image` | 2026-12-22 |
 | DT-005 | 🟠 | Navegación | Menú, "Ver proyectos" y "Mejor jugada" apuntan a `#proyectos` y `#hoja-de-vida`, que todavía no existen | `components/layout/Header.tsx`, `content/{es,en}.ts` | Se resuelve al crear esas secciones | 2026-12-22 |
-| DT-006 | 🟡 | Docs | `CLAUDE.md` y `docs/README.md` todavía describen Manrope, los tokens viejos y la estructura anterior | `CLAUDE.md`, `docs/README.md` | Alinearlos con DESIGN.md y ARQUITECTURA.md | 2026-12-22 |
 | DT-007 | 🟡 | Banner | La regla del menú en celular es justa: a 375 px "cris.build · Proyectos · Hoja de vida · EN" entra con poco margen | `components/layout/Header.tsx` | Revisar en el bloque E; si se corta, menú desplegable | 2026-12-22 |
 
 ## Resueltas
 
 | ID | Problema | Solución | Resuelto | Ref. |
 |---|---|---|---|---|
+| DT-006 | `CLAUDE.md`, `docs/README.md` y `README.md` describían la estructura, los tokens y las rutas anteriores | Reescritos según `DESIGN.md` y `docs/ARQUITECTURA.md`; reglas decididas al día (entrada del banner) | 2026-12-23 | commit docs |
 | DT-001 | Contenido de ejemplo inventado | Contenido real de "Publicable" de PERFIL.md, validado por `getContent` | 2026-12-22 | BITACORA |
 | DT-003 | Navbar viejo sin menú móvil | Se borró; el menú nuevo entra a 375 px (ver DT-007) | 2026-12-22 | Banner, bloque A |
