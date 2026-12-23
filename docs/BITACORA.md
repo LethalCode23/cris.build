@@ -37,3 +37,15 @@ regenera `next dev`), `DESIGN.md`, `docs/README.md` (índice), `docs/ARQUITECTUR
 - Se borraron los `ui/` viejos; `ui/Button.tsx` nuevo.
 - Revisado con capturas a 375, 768, 1280 y 1440 px. Lint y build limpios.
 - Deudas nuevas: DT-005 (anclas sin sección), DT-006 (docs desactualizados), DT-007 (menú justo a 375 px).
+
+---
+
+## 2026-12-22 — Banner, bloque B (Antigravity)
+
+- `HeroStage` (`"use client"`, único componente de cliente) con el estado del grupo activo, los tres grupos renderizados
+  en el HTML (`hidden` en los inactivos) y anuncio al lector de pantalla con `aria-live="polite"` armado desde `content`.
+- `StatTabs` conectado a `HeroStage`: tres `<button>` de 44 px con `aria-pressed` y activo en `brand` con texto oscuro.
+- Transición en CSS (`globals.css`): salida lateral en 150 ms y entrada desde cada lado en 350 ms con 60 ms de escalonado;
+  cambio inmediato con `prefers-reduced-motion`.
+- Alto de la zona de datos reservado debajo de `lg` midiendo el grupo más alto para evitar saltos al pasar a "Fuera de la cancha".
+- Verificado: `npm run lint`, `npm run build` y HTML/CSS estático en `/es` y `/en` sin errores.

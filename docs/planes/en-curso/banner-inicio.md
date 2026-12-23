@@ -10,8 +10,8 @@ Referencias: [`DESIGN.md`](../../../DESIGN.md) y [`ARQUITECTURA.md`](../../ARQUI
 | :--- | :--- | :--- | :--- |
 | 0 | Claude | ✅ 2026-12-22 | Plan en el repo y commit base |
 | A | Claude | ✅ 2026-12-22 | Banner quieto: imagen final, nombre, datos, menú y contenido en es y en |
-| B | Antigravity | ⏳ | Pestañas para cambiar los datos |
-| C | Claude | ⬜ | Video y entrada |
+| B | Antigravity | ✅ 2026-12-22 | Pestañas para cambiar los datos |
+| C | Claude | ⏳ | Video y entrada |
 | D | Antigravity | ⬜ | Animación al pasar el mouse |
 | E | Antigravity | ⬜ | Revisión en celular, teclado y velocidad |
 
@@ -128,20 +128,25 @@ Notas para los bloques siguientes:
 - En celular las dos columnas usan `subgrid` para que las filas coincidan; B debe mantener el alto fijo con eso en cuenta.
 - `StatTabs` ya tiene el estilo final; B le agrega el estado desde `HeroStage`.
 
-## Bloque B (Antigravity): pestañas
+## Bloque B (Antigravity): pestañas ✅
 
-Archivos: `src/components/hero/{StatTabs,HeroStage}.tsx` (nuevo `HeroStage`, `"use client"`) y el armado en `Hero.tsx`.
+Archivos: `src/components/hero/{StatTabs,HeroStage}.tsx` (nuevo `HeroStage`, `"use client"`), el armado en `Hero.tsx`
+y `src/styles/globals.css` (agregado para las `@keyframes` de salida y entrada lateral de los datos sin librerías).
 
-- [ ] `HeroStage` guarda el grupo activo y es el único componente de cliente
-- [ ] Tres `<button>` con su texto visible, `aria-pressed` en el activo
-- [ ] Activo en `brand` con texto oscuro. Zona de toque de 44 px
-- [ ] Al cambiar, los datos viejos salen en 150 ms y los nuevos entran desde su lado en 350 ms, con 60 ms entre uno y otro
-- [ ] El espacio de los datos no cambia de alto, para que nada salte
-- [ ] El cambio se anuncia al lector de pantalla con `aria-live="polite"`
-- [ ] Los tres grupos salen en el HTML, con los inactivos en `hidden`
-- [ ] Con `prefers-reduced-motion`, el cambio es inmediato
+- [x] `HeroStage` guarda el grupo activo y es el único componente de cliente
+- [x] Tres `<button>` con su texto visible, `aria-pressed` en el activo
+- [x] Activo en `brand` con texto oscuro. Zona de toque de 44 px
+- [x] Al cambiar, los datos viejos salen en 150 ms y los nuevos entran desde su lado en 350 ms, con 60 ms entre uno y otro
+- [x] El espacio de los datos no cambia de alto, para que nada salte
+- [x] El cambio se anuncia al lector de pantalla con `aria-live="polite"`
+- [x] Los tres grupos salen en el HTML, con los inactivos en `hidden`
+- [x] Con `prefers-reduced-motion`, el cambio es inmediato
 
 **Listo cuando:** se recorren los tres grupos con mouse, dedo y teclado.
+
+Notas para los bloques siguientes:
+- `HeroStage` ya envuelve el panel con `HeroVideo`, el slot `header`, los tres grupos de datos (`dl[data-side="left"|"right"] > div`), la placa del nombre y `StatTabs` (la frase y el botón principal quedan fuera en `Hero.tsx`, visibles desde el inicio). En C puedes poner `data-intro` directo en `HeroStage` sin necesidad de tocar `Hero.tsx`.
+- `data-phase="exiting" | "entering"` solo se activa tras el primer clic en una pestaña y vuelve a `idle` (`undefined`) al terminar los 350 ms + escalonado, así no interfiere con la animación inicial de C ni con el `transform` de hover en D.
 
 ## Bloque C (Claude): video y entrada
 
