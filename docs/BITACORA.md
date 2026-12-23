@@ -49,3 +49,15 @@ regenera `next dev`), `DESIGN.md`, `docs/README.md` (índice), `docs/ARQUITECTUR
   cambio inmediato con `prefers-reduced-motion`.
 - Alto de la zona de datos reservado debajo de `lg` midiendo el grupo más alto para evitar saltos al pasar a "Fuera de la cancha".
 - Verificado: `npm run lint`, `npm run build` y HTML/CSS estático en `/es` y `/en` sin errores.
+
+---
+
+## 2026-12-22 — Banner, bloque C (Claude)
+
+- Entrada con video: `hooks/useHeroIntro.ts` (todos los tiempos), script en `<head>` (`lib/heroIntro.ts`) que fija
+  `<html data-intro>` antes de pintar, CSS de la entrada en `globals.css` y `HeroVideo` con `<video>` sin `src` en el HTML.
+- Una vez por visita (sessionStorage); con movimiento reducido no se descarga el video; sin JS se ve todo con el poster;
+  fallback a los 3 s si el video no corre.
+- Probado: capturas sin JS, con movimiento reducido, en plena entrada y al final; DOM en cada caso (video corrido, sin
+  descarga, fallback).
+- Lighthouse en celular: rendimiento 98 (LCP 2,3 s, CLS 0); accesibilidad 100 en estado final (96 midiendo en plena entrada).

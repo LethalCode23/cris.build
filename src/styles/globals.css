@@ -97,3 +97,69 @@
     animation: none;
   }
 }
+
+/*
+ * Entrada del banner (bloque C). El estado está en <html data-intro> y los tiempos llegan como variables desde
+ * hooks/useHeroIntro.ts. Sin JS no hay data-intro y nada de esto aplica: se ve todo, con el poster.
+ */
+@keyframes intro-rise {
+  from {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+}
+
+/* Qué se anima y cuándo: la placa, cada dato (izquierda y luego derecha) y las pestañas. */
+[data-intro-item="name"] {
+  --intro-delay: var(--intro-name);
+}
+
+[data-intro-item="tabs"] {
+  --intro-delay: var(--intro-tabs);
+}
+
+[data-group] dl > div {
+  --intro-i: 0;
+  --intro-delay: calc(var(--intro-stats) + (var(--intro-offset, 0) + var(--intro-i)) * var(--intro-step));
+}
+
+[data-group] dl > div:nth-child(2) {
+  --intro-i: 1;
+}
+
+[data-group] dl > div:nth-child(3) {
+  --intro-i: 2;
+}
+
+/* waiting: el video carga. Solo se ve el degradado; las piezas no se ven ni se pueden enfocar. */
+[data-intro="waiting"] :is([data-intro-item], [data-group] dl > div) {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* playing: corre el video y entran las piezas, cada una a su tiempo. */
+[data-intro="playing"] :is([data-intro-item], [data-group] dl > div) {
+  animation: intro-rise var(--intro-duration) cubic-bezier(0.22, 1, 0.36, 1) var(--intro-delay) both;
+}
+
+/* Video y poster. El video solo se ve mientras corre la entrada o si ya corrió. */
+[data-hero-video] {
+  opacity: 0;
+}
+
+:is([data-intro="waiting"], [data-intro="playing"]) [data-hero-video],
+[data-hero-media][data-video="played"] [data-hero-video] {
+  opacity: 1;
+}
+
+/* El poster no se pinta durante la entrada ni después de un video que corrió (no debe contar como LCP tardío). */
+:is([data-intro="waiting"], [data-intro="playing"]) [data-hero-poster],
+[data-hero-media][data-video="played"] [data-hero-poster] {
+  opacity: 0;
+}

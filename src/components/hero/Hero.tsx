@@ -7,6 +7,8 @@ type Props = {
   headline: string;
   hero: HeroContent;
   poster: string;
+  /** Video de la entrada (bloque C). */
+  video: string;
   /** El menú lo arma la página (una sección no importa otra) y flota sobre el panel. */
   header: React.ReactNode;
 };
@@ -19,7 +21,7 @@ type Props = {
  * Las clases van escritas completas: Tailwind no ve clases armadas en tiempo de ejecución.
  */
 
-export function Hero({ name, headline, hero, poster, header }: Props) {
+export function Hero({ name, headline, hero, poster, video, header }: Props) {
   return (
     <section aria-labelledby="hero-name" className="overflow-x-clip px-3 pt-3 pb-16 sm:px-4 sm:pt-4">
       <HeroStage
@@ -27,6 +29,7 @@ export function Hero({ name, headline, hero, poster, header }: Props) {
         groups={hero.groups}
         tabsLabel={hero.tabsLabel}
         poster={poster}
+        video={video}
         header={header}
       />
 

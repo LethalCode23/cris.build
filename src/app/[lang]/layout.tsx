@@ -3,6 +3,7 @@ import { Host_Grotesk } from "next/font/google";
 import { notFound } from "next/navigation";
 import { PERSON } from "@/constants/profile";
 import { getContent } from "@/lib/getContent";
+import { INTRO_INLINE_SCRIPT } from "@/lib/heroIntro";
 import { isLocale, locales } from "@/lib/i18n";
 import "@/styles/globals.css";
 
@@ -30,7 +31,11 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
   if (!isLocale(lang)) notFound();
 
   return (
-    <html lang={lang} className={hostGrotesk.variable}>
+    // suppressHydrationWarning: el script de la entrada agrega data-intro a <html> antes de hidratar.
+    <html lang={lang} className={hostGrotesk.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: INTRO_INLINE_SCRIPT }} />
+      </head>
       <body>{children}</body>
     </html>
   );

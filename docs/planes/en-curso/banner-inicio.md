@@ -11,8 +11,8 @@ Referencias: [`DESIGN.md`](../../../DESIGN.md) y [`ARQUITECTURA.md`](../../ARQUI
 | 0 | Claude | ✅ 2026-12-22 | Plan en el repo y commit base |
 | A | Claude | ✅ 2026-12-22 | Banner quieto: imagen final, nombre, datos, menú y contenido en es y en |
 | B | Antigravity | ✅ 2026-12-22 | Pestañas para cambiar los datos |
-| C | Claude | ⏳ | Video y entrada |
-| D | Antigravity | ⬜ | Animación al pasar el mouse |
+| C | Claude | ✅ 2026-12-22 | Video y entrada |
+| D | Antigravity | ⏳ | Animación al pasar el mouse |
 | E | Antigravity | ⬜ | Revisión en celular, teclado y velocidad |
 
 ✅ hecho (con fecha) · ⏳ siguiente · ⬜ pendiente. Detalle de lo hecho → `docs/BITACORA.md`.
@@ -148,7 +148,7 @@ Notas para los bloques siguientes:
 - `HeroStage` ya envuelve el panel con `HeroVideo`, el slot `header`, los tres grupos de datos (`dl[data-side="left"|"right"] > div`), la placa del nombre y `StatTabs` (la frase y el botón principal quedan fuera en `Hero.tsx`, visibles desde el inicio). En C puedes poner `data-intro` directo en `HeroStage` sin necesidad de tocar `Hero.tsx`.
 - `data-phase="exiting" | "entering"` solo se activa tras el primer clic en una pestaña y vuelve a `idle` (`undefined`) al terminar los 350 ms + escalonado, así no interfiere con la animación inicial de C ni con el `transform` de hover en D.
 
-## Bloque C (Claude): video y entrada
+## Bloque C (Claude): video y entrada ✅
 
 Archivos: `src/hooks/useHeroIntro.ts`, `src/components/hero/{HeroStage,HeroVideo}.tsx`, script en línea de
 `src/app/[lang]/layout.tsx` y el CSS de la entrada.
@@ -170,16 +170,30 @@ Tiempos desde que el video empieza a correr:
 | 2,7 | Entran los datos, uno cada 0,25 s: izquierda y luego derecha |
 | 3,8 | Aparecen las pestañas |
 
-- [ ] `<video muted playsInline preload="auto">`, sin controles y con `aria-hidden="true"`
-- [ ] Los tiempos arrancan con el evento `playing`, no al cargar la página
-- [ ] No usar la imagen final como `poster`: se vería la pose antes de entrar caminando
-- [ ] Si el navegador bloquea el video, falla o tarda más de 3 s, pasar a `done` con la imagen final
-- [ ] `sessionStorage` para no repetir la entrada en la misma visita
-- [ ] Con `prefers-reduced-motion`, ir directo a `done` y no descargar el video (el `src` se pone desde JS)
-- [ ] Sin JavaScript se ve todo el contenido, sin parpadeo (hallazgo 7)
-- [ ] Lighthouse en celular apenas funcione (hallazgo 8)
+- [x] `<video muted playsInline preload="auto">`, sin controles y con `aria-hidden="true"`
+- [x] Los tiempos arrancan con el evento `playing`, no al cargar la página
+- [x] No usar la imagen final como `poster`: se vería la pose antes de entrar caminando
+- [x] Si el navegador bloquea el video, falla o tarda más de 3 s, pasar a `done` con la imagen final
+- [x] `sessionStorage` para no repetir la entrada en la misma visita
+- [x] Con `prefers-reduced-motion`, ir directo a `done` y no descargar el video (el `src` se pone desde JS)
+- [x] Sin JavaScript se ve todo el contenido, sin parpadeo (hallazgo 7)
+- [x] Lighthouse en celular apenas funcione (hallazgo 8)
 
 **Listo cuando:** nombre y datos entran a tiempo con el video, también con internet lento.
+
+Notas de cierre:
+- **Archivos fuera de la lista:** `src/lib/heroIntro.ts` (clave de sessionStorage y script previo al pintado, compartido por el
+  layout y el hook) y `src/app/[lang]/page.tsx` (pasa `HERO_MEDIA.video`).
+- El estado vive en `<html data-intro>` y no en `HeroStage`: el script corre en `<head>`, antes de que exista el `<body>`.
+  Si el hook nunca monta, el script pasa a `done` a los 6 s.
+- Solo el panel hace la entrada (decisión de Cristian): menú, frase y botón visibles desde el inicio.
+- Si el video corrió, al final queda su último fotograma y el poster nunca se pinta (evita un LCP tardío).
+  El poster solo aparece sin JS, con movimiento reducido, con la entrada ya vista o en el fallback.
+- Lighthouse en celular: rendimiento **98**, LCP 2,3 s, CLS 0. No hizo falta el ajuste de la placa (hallazgo 8).
+  Accesibilidad 96 durante la entrada: axe mide las tarjetas a mitad de su aparición. En el estado final (movimiento reducido)
+  da **100**, y rendimiento 99.
+- **Para D:** `StatCard` también recibe la animación de entrada (`[data-group] dl > div` en `globals.css`). El hover no debe
+  usar `transform` en la misma propiedad sin probarlo con la entrada; `translate` o un envoltorio interno evita el choque.
 
 ## Bloque D (Antigravity): al pasar el mouse
 

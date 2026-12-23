@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import type { StatGroup, StatGroupId } from "@/content/types";
+import { useHeroIntro } from "@/hooks/useHeroIntro";
 import { HeroVideo } from "./HeroVideo";
 import { StatCard } from "./StatCard";
 import { StatTabs } from "./StatTabs";
@@ -11,6 +12,8 @@ type Props = {
   groups: StatGroup[];
   tabsLabel: string;
   poster: string;
+  /** Ruta del video de la entrada. */
+  video: string;
   header: React.ReactNode;
 };
 
@@ -27,9 +30,9 @@ function formatAnnouncement(group: StatGroup): string {
 
 /**
  * Escenario del banner y único componente de cliente.
- * Guarda el grupo activo de datos y coordina la transición de pestañas (y en el bloque C, la entrada con video).
+ * Guarda el grupo activo de datos y coordina la transición de pestañas. La entrada con video la lleva `useHeroIntro`.
  */
-export function HeroStage({ name, groups, tabsLabel, poster, header }: Props) {
+export function HeroStage({ name, groups, tabsLabel, poster, video, header }: Props) {
   const initialId: StatGroupId = (groups.find((g) => g.id === "profile") ?? groups[0]).id;
 
   const [activeId, setActiveId] = useState<StatGroupId>(initialId);
@@ -38,6 +41,8 @@ export function HeroStage({ name, groups, tabsLabel, poster, header }: Props) {
   const [announcement, setAnnouncement] = useState("");
 
   const statsRef = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const introStyle = useHeroIntro(videoRef, video);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
@@ -128,9 +133,12 @@ export function HeroStage({ name, groups, tabsLabel, poster, header }: Props) {
 
   return (
     <>
-      <div className="relative mx-auto max-w-[1600px] [--hero-h:min(72svh,540px)] lg:[--hero-h:clamp(560px,calc(100svh-8rem),860px)]">
+      <div
+        style={introStyle}
+        className="relative mx-auto max-w-[1600px] [--hero-h:min(72svh,540px)] lg:[--hero-h:clamp(560px,calc(100svh-8rem),860px)]"
+      >
         <div className="relative h-(--hero-h) overflow-hidden rounded-panel bg-hero">
-          <HeroVideo poster={poster} />
+          <HeroVideo poster={poster} videoRef={videoRef} />
         </div>
 
         <div className="absolute inset-x-2 top-2 z-20 sm:inset-x-4 sm:top-4">{header}</div>
@@ -160,7 +168,12 @@ export function HeroStage({ name, groups, tabsLabel, poster, header }: Props) {
                 </dl>
                 <dl
                   data-side="right"
-                  style={{ "--side-delay": `${group.left.length * STAGGER_MS}ms` } as CSSProperties}
+                  style={
+                    {
+                      "--side-delay": `${group.left.length * STAGGER_MS}ms`,
+                      "--intro-offset": group.left.length,
+                    } as CSSProperties
+                  }
                   className="pointer-events-auto row-span-2 grid grid-rows-subgrid lg:flex lg:w-[clamp(13rem,19vw,17.5rem)] lg:flex-col lg:gap-3"
                 >
                   {group.right.map((stat) => (
@@ -172,14 +185,21 @@ export function HeroStage({ name, groups, tabsLabel, poster, header }: Props) {
           })}
         </div>
 
-        <div className="glass absolute top-(--hero-h) left-1/2 z-10 -translate-x-1/2 -translate-y-1/2 rounded-card px-6 py-3 lg:px-10">
+        <div
+          data-intro-item="name"
+          className="glass absolute top-(--hero-h) left-1/2 z-10 -translate-x-1/2 -translate-y-1/2 rounded-card px-6 py-3 lg:px-10"
+        >
           <h1 id="hero-name" className="text-name font-semibold whitespace-nowrap">
             {name}
           </h1>
         </div>
       </div>
 
-      <div className="mt-6 flex justify-center lg:mt-[calc(var(--text-name)/2_+_12px_+_1.75rem)]">
+      <div
+        data-intro-item="tabs"
+        style={introStyle}
+        className="mt-6 flex justify-center lg:mt-[calc(var(--text-name)/2_+_12px_+_1.75rem)]"
+      >
         <StatTabs groups={groups} activeId={activeId} label={tabsLabel} onSelect={handleSelect} />
       </div>
 
