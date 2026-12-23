@@ -13,7 +13,7 @@ Referencias: [`DESIGN.md`](../../../DESIGN.md) y [`ARQUITECTURA.md`](../../ARQUI
 | B | Antigravity | ✅ 2026-12-22 | Pestañas para cambiar los datos |
 | C | Claude | ✅ 2026-12-22 | Video y entrada |
 | D | Antigravity | ✅ 2026-12-22 | Animación al pasar el mouse |
-| E | Antigravity | ⏳ | Revisión en celular, teclado y velocidad |
+| E | Antigravity | ✅ 2026-12-23 | Revisión en celular, teclado y velocidad (queda prueba real de Cristian) |
 
 ✅ hecho (con fecha) · ⏳ siguiente · ⬜ pendiente. Detalle de lo hecho → `docs/BITACORA.md`.
 
@@ -219,15 +219,24 @@ Notas de cierre:
 - `StatCard` no lleva `"use client"` propio porque ya vive dentro del árbol de `HeroStage`; las coordenadas `--glow-x` y `--glow-y` se escriben directo en el nodo DOM sin re-renders de React.
 - En "Mejor jugada", el `<a>` cubre toda la tarjeta con `after:inset-0` (supera el mínimo de 44 px y mantiene cursor de enlace), y `:has(a:focus-visible)` replica la elevación, el borde claro, el brillo centrado y el anillo de foco en `brand`.
 
-## Bloque E (Antigravity): revisión
+## Bloque E (Antigravity): revisión ✅
 
-- [ ] 375, 768, 1280 y 1920 px
-- [ ] Teclado completo, con el foco siempre visible
-- [ ] Textos en inglés: ninguno se corta
-- [ ] Lighthouse en celular: 90 o más en rendimiento y 100 en accesibilidad
-- [ ] Contraste de `muted` sobre el fotograma más claro del video
-- [ ] Resultado en `docs/BITACORA.md`. Lo que no se arregle va a `docs/DEUDA_TECNICA.md` como `DT-xxx`
+Archivos: `src/components/layout/LanguageSwitch.tsx` y `src/styles/globals.css` (ajustes menores detectados en la revisión),
+`docs/BITACORA.md` y `docs/DEUDA_TECNICA.md`.
+
+- [x] 375, 768, 1280 y 1920 px
+- [x] Teclado completo, con el foco siempre visible
+- [x] Textos en inglés: ninguno se corta
+- [x] Lighthouse en celular: 90 o más en rendimiento y 100 en accesibilidad
+- [x] Contraste de `muted` sobre el fotograma más claro del video
+- [x] Resultado en `docs/BITACORA.md`. Lo que no se arregle va a `docs/DEUDA_TECNICA.md` como `DT-xxx`
 - [ ] **Cristian:** Chrome, Safari en iPhone, Firefox y un celular real (que el vidrio no trabe el movimiento)
+
+Notas de cierre:
+- 375, 768, 1280 y 1920 px en `/es` y `/en` (las 3 pestañas): 0 px de salto vertical al cambiar de grupo, sin scroll horizontal, sin textos cortados y todos los botones/enlaces ≥ 44 px. A 375 px el menú entra en una fila sin recortes (`DT-007` queda solo para `< 360 px` o si se agregan enlaces).
+- Ajustes aplicados durante la auditoría: en `LanguageSwitch.tsx` se separó `sm:px-4 text-[16px]`, se quitó `lang={target}` (el `aria-label` está en el idioma actual) y se antepuso la sigla visible en `aria-label` (`"ES, View in Spanish"`) para cumplir WCAG 2.5.3 (`label-content-name-mismatch` en `/en`); en `globals.css` se fijó `outline-color: var(--color-brand)` base en `a, button` para que `transition-colors` no retrase la aparición del foco al tabular rápido.
+- Lighthouse celular tras los ajustes: **98** en rendimiento y **100** en accesibilidad (0 auditorías fallidas) en `/es` y `/en` (FCP 0,8 s, LCP 2,3 s, CLS 0).
+- Contraste de `muted` (`#A9B5C5`) sobre `glass` + `blur(14px)` medido en todos los fotogramas de `hero.mp4` a 1280 y 1920 px: peor píxel con tarjetas visibles (`2,7–4,08 s`) = **5,84:1** (en `4,08 s`, `foreground` = **11,09:1**); peor píxel en todo el video (`0–4,08 s`) = **4,84:1** (en `0,6 s`). Cumple AA (≥ 4,5:1) en todo momento.
 
 ## Por fuera de este plan
 

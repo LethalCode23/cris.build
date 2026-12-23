@@ -76,6 +76,25 @@ regenera `next dev`), `DESIGN.md`, `docs/README.md` (índice), `docs/ARQUITECTUR
 
 ---
 
+## 2026-12-23 — Banner, bloque E (Antigravity)
+
+- Revisión en 375, 768, 1280 y 1920 px para `/es` y `/en` en las 3 pestañas: sin scroll horizontal, sin textos cortados,
+  0 px de salto vertical al cambiar de pestaña y todos los controles interactivos ≥ 44 px (`DT-007` verificado a 375 px:
+  entra en una fila sin recortes).
+- Teclado completo verificado: orden de foco limpio, enlace de "Mejor jugada" alcanzable solo con la pestaña Juego activa,
+  anuncio `aria-live="polite"` al activar con `Enter`/`Space` y anillo de foco `2px` en `brand` instantáneo (`outline-color`
+  base en `a, button` en `globals.css` para que `transition-colors` no lo retrase).
+- Ajuste de accesibilidad y estilos en `LanguageSwitch.tsx`: separación de `sm:px-4 text-[16px]`, retiro de `lang={target}`
+  sobre etiqueta en el idioma actual e inclusión de la sigla visible en `aria-label` (`"ES, View in Spanish"`) para cumplir
+  WCAG 2.5.3 (`label-content-name-mismatch`).
+- Lighthouse en celular: **98** en rendimiento y **100** en accesibilidad (0 auditorías fallidas) en `/es` y `/en`
+  (FCP 0,8 s, LCP 2,3 s, CLS 0).
+- Contraste de `muted` (`#A9B5C5`) sobre `glass` + `blur(14px)` medido en todos los fotogramas de `hero.mp4` a 1280 y
+  1920 px: mínimo **5,84:1** con tarjetas visibles (`2,7–4,08 s`, fotograma más claro en `4,08 s`; `foreground` **11,09:1**)
+  y **4,84:1** en todo el video (`0–4,08 s`), por encima del mínimo AA de 4,5:1.
+
+---
+
 ## 2026-12-23 — Docs al día (DT-006)
 
 - `CLAUDE.md` reescrito con la arquitectura real (`app/[lang]`, `getContent`, `styles/tokens.css`, `hooks/`) y reglas
