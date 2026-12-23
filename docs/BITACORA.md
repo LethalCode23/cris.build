@@ -61,3 +61,15 @@ regenera `next dev`), `DESIGN.md`, `docs/README.md` (índice), `docs/ARQUITECTUR
 - Probado: capturas sin JS, con movimiento reducido, en plena entrada y al final; DOM en cada caso (video corrido, sin
   descarga, fallback).
 - Lighthouse en celular: rendimiento 98 (LCP 2,3 s, CLS 0); accesibilidad 100 en estado final (96 midiendo en plena entrada).
+
+---
+
+## 2026-12-22 — Banner, bloque D (Antigravity)
+
+- Respuesta de vidrio en `StatCard` (`globals.css`): sube 4 px (`translate: 0 -4px`, independiente de `transform` para no
+  chocar con las entradas de B y C), aclara el borde y muestra un brillo radial suave de `brand-soft` detrás del texto en 200 ms.
+- Coordenadas `--glow-x` y `--glow-y` actualizadas con `pointermove`/`pointerenter` directo en el DOM (sin re-renders y omitido en `touch`).
+- Acotado a `@media (hover: hover)`; con `prefers-reduced-motion` se desactivan el movimiento y el brillo y solo cambia el borde.
+- Tarjetas normales con cursor por defecto; en "Mejor jugada" el enlace cubre toda la tarjeta (≥ 44 px) y `:has(a:focus-visible)`
+  aplica el mismo efecto junto al anillo de foco en `brand`.
+- Verificado: `npm run lint` y `npm run build` sin errores.

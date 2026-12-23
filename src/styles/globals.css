@@ -163,3 +163,69 @@
 [data-hero-media][data-video="played"] [data-hero-poster] {
   opacity: 0;
 }
+
+/*
+ * Respuesta de las tarjetas de datos al pasar el mouse o enfocar su enlace (bloque D).
+ * Usa `translate` aparte de `transform` para no chocar con las animaciones de los bloques B y C.
+ */
+[data-stat-card] {
+  position: relative;
+  isolation: isolate;
+  translate: 0 0;
+  transition:
+    translate 200ms ease-out,
+    border-color 200ms ease-out;
+}
+
+[data-stat-card]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 200ms ease-out;
+  background: radial-gradient(
+    180px circle at var(--glow-x, 50%) var(--glow-y, 50%),
+    color-mix(in srgb, var(--color-brand-soft) 14%, transparent),
+    transparent 75%
+  );
+}
+
+[data-stat-card]:has(a:focus-visible) {
+  translate: 0 -4px;
+  border-color: color-mix(in srgb, var(--color-brand-soft) 42%, var(--color-glass-border));
+  outline: 2px solid var(--color-brand);
+  outline-offset: 3px;
+}
+
+[data-stat-card]:has(a:focus-visible)::before {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  [data-stat-card]:hover {
+    translate: 0 -4px;
+    border-color: color-mix(in srgb, var(--color-brand-soft) 42%, var(--color-glass-border));
+  }
+
+  [data-stat-card]:hover::before {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-stat-card] {
+    transition: none;
+  }
+
+  [data-stat-card]:hover,
+  [data-stat-card]:has(a:focus-visible) {
+    translate: 0 0;
+  }
+
+  [data-stat-card]::before {
+    display: none;
+  }
+}

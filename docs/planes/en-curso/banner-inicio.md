@@ -12,8 +12,8 @@ Referencias: [`DESIGN.md`](../../../DESIGN.md) y [`ARQUITECTURA.md`](../../ARQUI
 | A | Claude | ✅ 2026-12-22 | Banner quieto: imagen final, nombre, datos, menú y contenido en es y en |
 | B | Antigravity | ✅ 2026-12-22 | Pestañas para cambiar los datos |
 | C | Claude | ✅ 2026-12-22 | Video y entrada |
-| D | Antigravity | ⏳ | Animación al pasar el mouse |
-| E | Antigravity | ⬜ | Revisión en celular, teclado y velocidad |
+| D | Antigravity | ✅ 2026-12-22 | Animación al pasar el mouse |
+| E | Antigravity | ⏳ | Revisión en celular, teclado y velocidad |
 
 ✅ hecho (con fecha) · ⏳ siguiente · ⬜ pendiente. Detalle de lo hecho → `docs/BITACORA.md`.
 
@@ -195,22 +195,27 @@ Notas de cierre:
 - **Para D:** `StatCard` también recibe la animación de entrada (`[data-group] dl > div` en `globals.css`). El hover no debe
   usar `transform` en la misma propiedad sin probarlo con la entrada; `translate` o un envoltorio interno evita el choque.
 
-## Bloque D (Antigravity): al pasar el mouse
+## Bloque D (Antigravity): al pasar el mouse ✅
 
-Archivos: `src/components/hero/StatCard.tsx` y su CSS.
+Archivos: `src/components/hero/StatCard.tsx` y `src/styles/globals.css`.
 
 Una sola idea: el dato se comporta como vidrio y le pega la luz.
 
-- [ ] La tarjeta sube 4 px y el borde se aclara, en 200 ms
-- [ ] Un brillo suave de `brand-soft` sigue el mouse dentro de la tarjeta (variables CSS actualizadas con `pointermove`)
-- [ ] Al salir, vuelve a su lugar con la misma suavidad
-- [ ] Solo con `@media (hover: hover)`: en celular no aplica
-- [ ] Con `prefers-reduced-motion`, solo cambia el borde
-- [ ] El cursor sigue normal: la tarjeta no es un botón. Excepción: "Mejor jugada", que es un link y tiene el mismo efecto con foco de teclado
+- [x] La tarjeta sube 4 px y el borde se aclara, en 200 ms
+- [x] Un brillo suave de `brand-soft` sigue el mouse dentro de la tarjeta (variables CSS actualizadas con `pointermove`)
+- [x] Al salir, vuelve a su lugar con la misma suavidad
+- [x] Solo con `@media (hover: hover)`: en celular no aplica
+- [x] Con `prefers-reduced-motion`, solo cambia el borde
+- [x] El cursor sigue normal: la tarjeta no es un botón. Excepción: "Mejor jugada", que es un link y tiene el mismo efecto con foco de teclado
 
 Si el brillo distrae en la revisión, es lo primero que se quita.
 
 **Listo cuando:** se siente la respuesta sin que distraiga de leer.
+
+Notas de cierre:
+- La elevación usa la propiedad `translate` (`0 -4px`) en lugar de `transform`, así no choca con `intro-rise` (bloque C) ni con el cambio de pestañas (bloque B).
+- `StatCard` no lleva `"use client"` propio porque ya vive dentro del árbol de `HeroStage`; las coordenadas `--glow-x` y `--glow-y` se escriben directo en el nodo DOM sin re-renders de React.
+- En "Mejor jugada", el `<a>` cubre toda la tarjeta con `after:inset-0` (supera el mínimo de 44 px y mantiene cursor de enlace), y `:has(a:focus-visible)` replica la elevación, el borde claro, el brillo centrado y el anillo de foco en `brand`.
 
 ## Bloque E (Antigravity): revisión
 

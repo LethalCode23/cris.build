@@ -16,7 +16,7 @@ Al terminar un plan: `git mv` a `completados/`, actualizar esta tabla y anotar e
 ### En curso
 | Plan | Qué falta |
 |---|---|
-| [`banner-inicio.md`](en-curso/banner-inicio.md) | 0, A, B y C ✅. Siguiente: D (Antigravity), tras la revisión visual de C. Luego E (Antigravity) |
+| [`banner-inicio.md`](en-curso/banner-inicio.md) | 0, A, B, C y D ✅. Siguiente: E (Antigravity), tras la revisión visual de D |
 
 ### Pendientes
 _(ninguno)_
