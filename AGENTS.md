@@ -1,3 +1,7 @@
+# AGENTS.md — cris.build.ui
+
+La guía del proyecto (arquitectura, convenciones, comandos) está en **[`CLAUDE.md`](CLAUDE.md)**. Leerla antes de tocar código; no duplicar contenido acá.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know

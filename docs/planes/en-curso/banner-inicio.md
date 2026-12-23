@@ -1,0 +1,202 @@
+# Plan: banner de inicio
+
+El video en el centro, los datos a los lados y tres pestañas para cambiar la información.
+
+Referencias: [`DESIGN.md`](../../../DESIGN.md) y [`ARQUITECTURA.md`](../../ARQUITECTURA.md).
+
+## Estado
+
+| Bloque | Dueño | Estado | Contenido |
+| :--- | :--- | :--- | :--- |
+| 0 | Claude | ✅ 2026-12-22 | Plan en el repo y commit base |
+| A | Claude | ⏳ | Banner quieto: imagen final, nombre, datos, menú y contenido en es y en |
+| B | Antigravity | ⬜ | Pestañas para cambiar los datos |
+| C | Claude | ⬜ | Video y entrada |
+| D | Antigravity | ⬜ | Animación al pasar el mouse |
+| E | Antigravity | ⬜ | Revisión en celular, teclado y velocidad |
+
+✅ hecho (con fecha) · ⏳ siguiente · ⬜ pendiente. Detalle de lo hecho → `docs/BITACORA.md`.
+
+## Reglas para Claude y Antigravity
+
+1. Antes de empezar: leer `AGENTS.md` → `CLAUDE.md`, `DESIGN.md`, `docs/ARQUITECTURA.md` y este plan completo.
+2. Tocar solo los archivos que la lista del bloque nombra. Si hace falta otro, anotarlo en el bloque y explicar por qué.
+3. Al cerrar un bloque: `npm run lint` + `npm run build` limpios, marcar ✅ con fecha en Estado y agregar una
+   entrada en `docs/BITACORA.md`.
+4. **Un commit por bloque con el usuario de git de Cristian, sin `Co-Authored-By` ni otra atribución.**
+   No cambiar `git config` ni usar `--author`.
+5. El siguiente bloque empieza solo después de la revisión visual de Cristian.
+6. `docs/PERFIL.md` no se commitea ni se copia. Los textos salen de `src/content/` a través de `getContent`.
+
+## Decisiones
+
+| Tema | Decisión |
+| :--- | :--- |
+| Textos | En código (`src/content/`), nunca dentro del video |
+| Animación | CSS. No se instala ninguna librería para el banner |
+| Cambio de datos | Lo hace la persona con pestañas de texto. No avanza solo |
+| Video | Una vez por visita, sin sonido, termina en la pose |
+| Primer grupo | Perfil: es lo que ve quien no toca las pestañas |
+| Menú | En el bloque A. Proyectos → `#proyectos`, Hoja de vida → `#hoja-de-vida`; ES/EN cambia la ruta |
+
+## Revisión de diseño (2026-12-22)
+
+Ajustes al plan original después de compararlo con `DESIGN.md` y `ARQUITECTURA.md`:
+
+| # | Hallazgo | Ajuste |
+| :--- | :--- | :--- |
+| 1 | Tres puntos sin texto no dicen qué hay en cada grupo | `StatTabs`: 3 `<button>` con el nombre visible, el activo en `brand` con texto oscuro (regla 2 de color), 44 px, `aria-pressed`. Sobre `background` van con `surface`, no con vidrio |
+| 2 | Un `content/hero.ts` aparte duplicaría los datos y saltaría `getContent` | El banner vive en `SiteContent.hero` dentro de `es.ts`/`en.ts` y llega por props |
+| 3 | "Fuera de la cancha" tenía un solo dato | Dos datos: Deporte / Fútbol y Pasatiempo / Videojuegos (en: Sport / Football, Hobby / Video games) |
+| 4 | La entrada pasa de ~2,5 s a 4 s | Se actualiza `DESIGN.md`. El degradado queda en 62 % y 100 % |
+| 5 | La placa del nombre es de vidrio | Se agrega a la lista de "Vidrio" en `DESIGN.md` |
+| 6 | `useLineupIntro` en ARQUITECTURA vs `useHeroIntro` en el plan | Queda `useHeroIntro.ts` |
+| 7 | Para que funcione sin JS, el SSR tiene que mostrar todo; si después JS oculta, parpadea | Script en línea en `<head>` que marca `data-js` antes de pintar. El CSS oculta solo bajo `[data-js][data-intro="waiting"\|"playing"]` |
+| 8 | El LCP puede retrasarse si el nombre aparece tarde | En C se mide con Lighthouse en celular apenas funcione. Si baja de 90: frase y botón visibles desde el inicio, y el nombre entra con `transform` en vez de `opacity: 0` |
+| 9 | Los textos del menú, las pestañas y el botón | Salen de `content` (`hero.cta`, `hero.tabsLabel`, `nav.*`) |
+| 10 | "Mejor jugada" enlaza a SweetNest, que todavía no tiene página | `Stat.href` opcional; por ahora `#proyectos` |
+| 11 | El contraste de `muted` sobre vidrio da ≈ 5:1, pero detrás va el video | En E se mide sobre el fotograma más claro |
+
+## Distribución
+
+Escritorio:
+
+```
+┌──────────────────────────────────────────────┐
+│  cris.build        Proyectos  Hoja de vida  ES/EN │
+│                                              │
+│  [ dato 1 ]          VIDEO         [ dato 3 ]  │
+│  [ dato 2 ]                        [ dato 4 ]  │
+│              ┌──────────────┐                │
+└──────────────│   Cristian   │────────────────┘
+               └──────────────┘
+          [ Perfil ]  Juego  Fuera de la cancha
+        Frase principal     [ Ver proyectos ]
+```
+
+Celular (menos de 768 px): menú, video, nombre, datos en dos columnas, pestañas, frase y botón.
+
+## Tipos
+
+```ts
+type Stat = { label: string; value: string; href?: string };
+type StatGroup = {
+  id: "profile" | "game" | "off-pitch";
+  name: string; // texto de la pestaña: "Perfil"
+  left: Stat[];
+  right: Stat[];
+};
+// SiteContent.hero = { groups: StatGroup[]; tabsLabel: string; cta: string }
+// SiteContent.nav  = { home: string; projects: string; resume: string; switchLanguage: string }
+```
+
+`HeroStage` es el único componente con estado. Los demás reciben props.
+
+---
+
+## Bloque 0 (Claude): preparación ✅
+
+- [x] Este plan en `docs/planes/en-curso/` y en el índice
+- [x] Commit base con todo lo anterior
+- [ ] **Cristian:** exportar el último fotograma del video como `public/hero/hero-poster.webp`, con la misma proporción.
+      Mientras no exista, el banner muestra solo el degradado
+
+## Bloque A (Claude): banner quieto + menú
+
+Archivos: `src/content/{types,es,en}.ts`, `src/app/[lang]/{layout,page}.tsx`,
+`src/components/hero/{Hero,HeroVideo,StatCard,StatTabs}.tsx`, `src/components/layout/{Header,LanguageSwitch}.tsx`,
+`src/components/ui/Button.tsx`, `src/styles/{tokens,globals}.css`, `DESIGN.md`, `docs/ARQUITECTURA.md`.
+
+- [ ] `SiteContent.hero` y `SiteContent.nav` en es y en, desde "Publicable"
+- [ ] Panel con `bg-hero`, `rounded-panel` y la imagen final (o solo el degradado si no hay poster)
+- [ ] Nombre en `<h1>` con `text-name`, sobre la placa de vidrio
+- [ ] `StatCard` con `glass`: etiqueta en `muted` 14 px, valor en `foreground` 16–18 px/600
+- [ ] `StatTabs` visible pero sin comportamiento (Perfil fijo). Las pestañas son del bloque B
+- [ ] Menú de vidrio con cambio de idioma real
+- [ ] Distribución de escritorio y de celular
+- [ ] Estilos base: fondo `background`, texto 17 px/1.6, foco visible en `brand`
+- [ ] Borrar los `ui/` viejos; `ui/Button.tsx` nuevo para "Ver proyectos"
+- [ ] Actualizar `DESIGN.md` (degradado 62 % y 100 %, entrada de 4 s, placa de vidrio) y `ARQUITECTURA.md` (`useHeroIntro`)
+
+**Listo cuando:** se entiende quién soy y qué hago sin video ni animación.
+
+## Bloque B (Antigravity): pestañas
+
+Archivos: `src/components/hero/{StatTabs,HeroStage}.tsx` (nuevo `HeroStage`, `"use client"`) y el armado en `Hero.tsx`.
+
+- [ ] `HeroStage` guarda el grupo activo y es el único componente de cliente
+- [ ] Tres `<button>` con su texto visible, `aria-pressed` en el activo
+- [ ] Activo en `brand` con texto oscuro. Zona de toque de 44 px
+- [ ] Al cambiar, los datos viejos salen en 150 ms y los nuevos entran desde su lado en 350 ms, con 60 ms entre uno y otro
+- [ ] El espacio de los datos no cambia de alto, para que nada salte
+- [ ] El cambio se anuncia al lector de pantalla con `aria-live="polite"`
+- [ ] Los tres grupos salen en el HTML, con los inactivos en `hidden`
+- [ ] Con `prefers-reduced-motion`, el cambio es inmediato
+
+**Listo cuando:** se recorren los tres grupos con mouse, dedo y teclado.
+
+## Bloque C (Claude): video y entrada
+
+Archivos: `src/hooks/useHeroIntro.ts`, `src/components/hero/{HeroStage,HeroVideo}.tsx`, script en línea de
+`src/app/[lang]/layout.tsx` y el CSS de la entrada.
+
+Tres estados en `HeroStage`, con `data-intro`:
+
+| Estado | Qué se ve |
+| :--- | :--- |
+| `waiting` | Solo el degradado, mientras carga el video |
+| `playing` | Corre el video y entran los textos |
+| `done` | Todo en su lugar |
+
+Tiempos desde que el video empieza a correr:
+
+| Segundo | Qué pasa |
+| :--- | :--- |
+| 0 | Se dibuja la cancha y entro caminando (ya viene en el video) |
+| 2,1 | Sube la placa con el nombre |
+| 2,7 | Entran los datos, uno cada 0,25 s: izquierda y luego derecha |
+| 3,8 | Aparecen las pestañas |
+
+- [ ] `<video muted playsInline preload="auto">`, sin controles y con `aria-hidden="true"`
+- [ ] Los tiempos arrancan con el evento `playing`, no al cargar la página
+- [ ] No usar la imagen final como `poster`: se vería la pose antes de entrar caminando
+- [ ] Si el navegador bloquea el video, falla o tarda más de 3 s, pasar a `done` con la imagen final
+- [ ] `sessionStorage` para no repetir la entrada en la misma visita
+- [ ] Con `prefers-reduced-motion`, ir directo a `done` y no descargar el video (el `src` se pone desde JS)
+- [ ] Sin JavaScript se ve todo el contenido, sin parpadeo (hallazgo 7)
+- [ ] Lighthouse en celular apenas funcione (hallazgo 8)
+
+**Listo cuando:** nombre y datos entran a tiempo con el video, también con internet lento.
+
+## Bloque D (Antigravity): al pasar el mouse
+
+Archivos: `src/components/hero/StatCard.tsx` y su CSS.
+
+Una sola idea: el dato se comporta como vidrio y le pega la luz.
+
+- [ ] La tarjeta sube 4 px y el borde se aclara, en 200 ms
+- [ ] Un brillo suave de `brand-soft` sigue el mouse dentro de la tarjeta (variables CSS actualizadas con `pointermove`)
+- [ ] Al salir, vuelve a su lugar con la misma suavidad
+- [ ] Solo con `@media (hover: hover)`: en celular no aplica
+- [ ] Con `prefers-reduced-motion`, solo cambia el borde
+- [ ] El cursor sigue normal: la tarjeta no es un botón. Excepción: "Mejor jugada", que es un link y tiene el mismo efecto con foco de teclado
+
+Si el brillo distrae en la revisión, es lo primero que se quita.
+
+**Listo cuando:** se siente la respuesta sin que distraiga de leer.
+
+## Bloque E (Antigravity): revisión
+
+- [ ] 375, 768, 1280 y 1920 px
+- [ ] Teclado completo, con el foco siempre visible
+- [ ] Textos en inglés: ninguno se corta
+- [ ] Lighthouse en celular: 90 o más en rendimiento y 100 en accesibilidad
+- [ ] Contraste de `muted` sobre el fotograma más claro del video
+- [ ] Resultado en `docs/BITACORA.md`. Lo que no se arregle va a `docs/DEUDA_TECNICA.md` como `DT-xxx`
+- [ ] **Cristian:** Chrome, Safari en iPhone, Firefox y un celular real (que el vidrio no trabe el movimiento)
+
+## Por fuera de este plan
+
+- Deslizar con el dedo para cambiar de grupo
+- Las flechas animadas de las jugadas
+- Cambiar el video por una toma sin los parches de la camiseta

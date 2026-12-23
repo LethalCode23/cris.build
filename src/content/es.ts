@@ -1,0 +1,84 @@
+import type { SiteContent } from "./types";
+
+// Fuente: docs/PERFIL.md → "Publicable". No agregar nada que no esté allá.
+export const es = {
+  profile: {
+    role: "Desarrollador backend",
+    location: "Colombia",
+    experience: "5 años en software empresarial, desde septiembre de 2021",
+    specialty: "Java con Spring Boot y .NET",
+    interests: "Fútbol y videojuegos",
+  },
+  headline: "Construyo sistemas empresariales y te cuento por qué los hice así.",
+  summary:
+    "Ingeniero de sistemas con 5 años de experiencia en software empresarial. Empecé con aplicaciones web y móviles, y hoy trabajo en sistemas transaccionales y de logística. Mi fuerte son las APIs con Java y .NET, y también desarrollo aplicaciones nativas para Android.",
+  heroPoints: [
+    {
+      title: "Perfil",
+      items: [
+        { label: "Posición", value: "Desarrollador backend" },
+        { label: "Ubicación", value: "Colombia" },
+        { label: "Experiencia", value: "5 años en software empresarial" },
+        { label: "Hoy en", value: "Incubadora Santander (Kikes)" },
+      ],
+    },
+    {
+      title: "Juego",
+      items: [
+        { label: "Fuertes", value: "Java con Spring Boot y .NET" },
+        { label: "Datos", value: "SQL Server, MySQL y Sybase" },
+        { label: "También", value: "Android con Kotlin" },
+        { label: "Mejor jugada", value: "SweetNest" },
+      ],
+    },
+    {
+      title: "Fuera de la cancha",
+      items: [{ value: "Fútbol y videojuegos" }],
+    },
+  ],
+  experience: [
+    {
+      company: "Incubadora Santander (Kikes)",
+      role: "Desarrollador Backend & Mobile Enterprise",
+      start: "2026-07",
+      summary:
+        "Desarrollo y mantengo sistemas transaccionales, de logística y de operación masiva, e integro servicios en la nube.",
+      stack: [".NET (C#)", "Java", "Kotlin", "Android Studio", "Google Cloud Platform", "SQL Server", "Sybase", "Git", "GitLab"],
+    },
+    {
+      company: "Somic S.A.S. (Caja de Software)",
+      role: "Desarrollador de Software / Consultor Técnico",
+      start: "2024-10",
+      end: "2026-07",
+      summary:
+        "Aplicaciones web y móviles empresariales sobre arquitecturas orientadas a servicios y soluciones low-code, en equipos ágiles.",
+      stack: ["Java", "Node.js", "JavaScript", "GeneXus (Web y Mobile)", "SQL Server", "Git", "GitHub", "GeneXus Server"],
+    },
+    {
+      company: "Uniciencia",
+      role: "Desarrollador Full Stack / Mobile",
+      start: "2021-09",
+      end: "2024-10",
+      summary:
+        "Sistemas de información, plataformas web y aplicaciones móviles nativas para la gestión académica y administrativa.",
+      note: "Aprendiz SENA hasta enero de 2022 y contratación directa desde entonces.",
+      stack: ["Android Studio", "Java", "Kotlin", "PHP", "Laravel", "Angular", "JavaScript", "TypeScript", "MySQL", "MariaDB", "Git", "GitHub"],
+    },
+  ],
+  education: [
+    { title: "Ingeniero de Sistemas" },
+    { title: "Tecnólogo en Análisis y Desarrollo de Sistemas de Información" },
+  ],
+  languages: [
+    { name: "Español", level: "Nativo" },
+    { name: "Inglés", level: "B1" },
+  ],
+  skills: [
+    { area: "Backend", items: ["Java (Spring Boot)", ".NET (C#)", "Node.js", "PHP (Laravel)"] },
+    { area: "Arquitectura", items: ["APIs REST", "Clean Architecture", "Hexagonal", "MVC", "Microservicios"] },
+    { area: "Bases de datos", items: ["SQL Server", "Sybase", "MySQL", "MariaDB"] },
+    { area: "Móvil", items: ["Android nativo con Kotlin y Java", "GeneXus Mobile"] },
+    { area: "Frontend", items: ["Angular", "TypeScript", "JavaScript", "React"] },
+    { area: "Nube y versiones", items: ["Google Cloud Platform", "Git", "GitLab", "GitHub", "GitFlow"] },
+  ],
+} satisfies SiteContent;

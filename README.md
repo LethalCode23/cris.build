@@ -1,36 +1,30 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# cris.build.ui
 
-## Getting Started
+Portafolio personal: perfil, experiencia, proyectos y hoja de vida.
+Next.js 16 · React 19 · TypeScript · Tailwind CSS 4.
 
-First, run the development server:
+## Correrlo
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev     # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Editar el contenido
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Todo el contenido está en `src/content/`:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Archivo | Qué tiene |
+|---|---|
+| `profile.ts` | Nombre, rol, presentación, "Sobre mí", redes, ruta del CV |
+| `experience.ts` | Experiencia laboral y formación |
+| `projects.ts` | Proyectos (el `slug` es la URL `/proyectos/<slug>`) |
+| `skills.ts` | Habilidades agrupadas |
 
-## Learn More
+La hoja de vida va en `public/cv/hoja-de-vida.pdf` y las imágenes de proyectos en `public/images/projects/`.
 
-To learn more about Next.js, take a look at the following resources:
+## Docs
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [`CLAUDE.md`](CLAUDE.md): arquitectura y convenciones
+- [`DESIGN.md`](DESIGN.md): sistema de diseño
+- [`docs/`](docs/): bitácora, deuda técnica y planes
