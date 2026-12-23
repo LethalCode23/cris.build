@@ -51,6 +51,10 @@ Detalle (mapa de rutas, modelo de contenido, renderizado) en `docs/ARQUITECTURA.
   - Lo marcado `[PENDIENTE]` no se muestra ni se inventa (ni logros, ni cifras, ni fechas). `getContent` rompe el build si se cuela.
 - **Los commits se hacen solo con el usuario de git de Cristian** (`git config user.name` / `user.email`),
   **sin** la línea `Co-Authored-By` de Claude ni ninguna otra atribución. No cambiar `git config` ni usar `--author`.
+  - El repo es público (`github.com/LethalCode23/cris.build`). El correo de los commits es el privado de GitHub
+    (`142959316+LethalCode23@users.noreply.github.com`), configurado en `.git/config` de este repo; el correo personal
+    no debe aparecer en ningún commit.
+  - El push lo hace Cristian.
 
 ## Reglas ya decididas (no volver a preguntar)
 
