@@ -70,7 +70,7 @@ Bordes de 1 px. Botones y links de mínimo 44 px de alto.
 
 ## Animación
 
-- Una pieza fuerte: la entrada del inicio, unos 4 segundos (lo que dura el video), una vez por visita.
+- Una pieza fuerte: la entrada del inicio, unos 4 segundos (lo que dura el video), en cada carga de la página.
 - Orden: cancha, foto, nombre, datos uno por uno, pestañas. Solo el panel hace la entrada: el menú, la frase y el botón se ven desde el primer momento.
 - Tiempos en `src/hooks/useHeroIntro.ts`; cuentan desde que el video empieza a correr.
 - Lo demás solo responde a lo que hace la persona.

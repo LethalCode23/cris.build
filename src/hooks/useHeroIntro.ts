@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, type CSSProperties, type RefObject } from "react";
-import { INTRO_STORAGE_KEY } from "@/lib/heroIntro";
 
 /**
  * Todos los tiempos de la entrada (docs/planes/en-curso/banner-inicio.md → Bloque C).
@@ -33,7 +32,7 @@ function getIntro(): string | null {
 }
 
 /**
- * Coordina la entrada del banner. El estado vive en `<html data-intro>` (lo fija el script de
+ * Coordina la entrada del banner, en cada carga de la página. El estado vive en `<html data-intro>` (lo fija el script de
  * `lib/heroIntro.ts` antes del primer pintado) y el CSS de `globals.css` anima según ese estado.
  *
  * @param videoRef el `<video>` del banner, sin `src` en el HTML: solo se descarga si la entrada va a correr.
@@ -62,13 +61,6 @@ export function useHeroIntro(videoRef: RefObject<HTMLVideoElement | null>, src: 
     // AbortError cuando el segundo cambia el src. Ese rechazo no debe disparar el fallback.
     let cancelled = false;
 
-    const remember = () => {
-      try {
-        sessionStorage.setItem(INTRO_STORAGE_KEY, "1");
-      } catch {
-        // Sin sessionStorage la entrada se repetirá; no es un error.
-      }
-    };
 
     // Fallback: el video no corrió. Se detiene la descarga y queda el poster.
     const fallback = () => {
@@ -86,7 +78,6 @@ export function useHeroIntro(videoRef: RefObject<HTMLVideoElement | null>, src: 
       setIntro("playing");
       doneTimer = setTimeout(() => {
         setIntro("done");
-        remember();
       }, TIMINGS.tabsMs + TIMINGS.durationMs);
     };
 

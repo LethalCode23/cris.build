@@ -192,6 +192,8 @@ Notas de cierre:
 - Lighthouse en celular: rendimiento **98**, LCP 2,3 s, CLS 0. No hizo falta el ajuste de la placa (hallazgo 8).
   Accesibilidad 96 durante la entrada: axe mide las tarjetas a mitad de su aparición. En el estado final (movimiento reducido)
   da **100**, y rendimiento 99.
+- **2026-12-23, decisión de Cristian:** la entrada corre en cada carga de la página (antes, una vez por pestaña con
+  `sessionStorage`). Cambiar de idioma no la repite: es navegación del cliente y `<html>` ya está en `done`.
 - **Para D:** `StatCard` también recibe la animación de entrada (`[data-group] dl > div` en `globals.css`). El hover no debe
   usar `transform` en la misma propiedad sin probarlo con la entrada; `translate` o un envoltorio interno evita el choque.
 

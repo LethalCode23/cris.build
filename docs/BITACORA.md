@@ -82,3 +82,10 @@ regenera `next dev`), `DESIGN.md`, `docs/README.md` (índice), `docs/ARQUITECTUR
   decididas vigentes (entrada en `<html data-intro>`, poster no se pinta tras el video, `notFound()`). Se quitaron las
   reglas de slugs y de la base visual de SweetNest.
 - `README.md` (público) y `docs/README.md` apuntan a los archivos que existen. DT-006 resuelta.
+
+---
+
+## 2026-12-23 — La entrada del banner corre en cada carga
+
+- Decisión de Cristian: se quitó la marca de `sessionStorage` (`lib/heroIntro.ts`, `hooks/useHeroIntro.ts`). Movimiento
+  reducido, sin JS y el fallback de 3 s siguen igual.
