@@ -19,15 +19,16 @@ Bugs, atajos y pendientes conocidos. **Nunca se borran filas:** cuando una se re
 
 | ID | Prio | Área | Problema | Dónde | Workaround / siguiente paso | Detectado |
 |---|---|---|---|---|---|---|
-| DT-002 | 🟡 | CV | Falta el PDF de la hoja de vida | `public/cv/` | Subirlo cuando se haga la sección de hoja de vida | 2026-12-22 |
 | DT-004 | 🟡 | SEO | Favicon por defecto y sin imagen Open Graph | `src/app/favicon.ico`, `app/[lang]/layout.tsx` | Favicon propio + `opengraph-image` | 2026-12-22 |
-| DT-005 | 🟠 | Navegación | Menú, "Ver proyectos" y "Mejor jugada" apuntan a `#proyectos` y `#hoja-de-vida`, que todavía no existen | `components/layout/Header.tsx`, `content/{es,en}.ts` | `#proyectos` (2026-12-25) y `#hoja-de-vida` (2026-12-26) ya existen. Pasa a "Resueltas" en la revisión final (hoja de vida, bloque F) | 2026-12-22 |
 | DT-008 | 🟡 | Proyectos | Falta el enlace de la versión publicada de SweetNest | `content/projects/sweetnest.ts` | Cristian pasa el enlace. Los README de SweetNestUI y SweetNestApp dicen "no está desplegado": corregirlos también | 2026-12-25 |
+| DT-009 | 🟡 | Contenido | Faltan datos de Cristian: correo público, un logro en Somic y otro en Uniciencia, y los trabajos avícola, PQRS e inventarios | `docs/PERFIL.md`, `content/{es,en}.ts`, `constants/profile.ts` | Pasarlos a "Publicable" y de ahí a `content`. El correo va en `CONTACT.email`. Después, `npm run cv` | 2026-12-26 |
 
 ## Resueltas
 
 | ID | Problema | Solución | Resuelto | Ref. |
 |---|---|---|---|---|
+| DT-005 | Menú, "Ver proyectos" y "Mejor jugada" apuntaban a secciones que no existían | `#proyectos` y `#hoja-de-vida` existen y se llega a ellas desde el inicio y desde el caso | 2026-12-26 | Hoja de vida, bloques C y F |
+| DT-002 | Faltaba el PDF de la hoja de vida | `npm run cv` genera los dos idiomas con los datos de la página | 2026-12-26 | Hoja de vida, bloque E |
 | DT-007 | El menú en español entraba justo a 375 px y se salía a 360 px | Menos relleno en los enlaces, y un poco menos por debajo de 375 px. Revisar otra vez si se suman enlaces | 2026-12-25 | Proyectos, bloques C y E |
 | DT-006 | `CLAUDE.md`, `docs/README.md` y `README.md` describían la estructura, los tokens y las rutas anteriores | Reescritos según `DESIGN.md` y `docs/ARQUITECTURA.md`; reglas decididas al día (entrada del banner) | 2026-12-23 | commit docs |
 | DT-001 | Contenido de ejemplo inventado | Contenido real de "Publicable" de PERFIL.md, validado por `getContent` | 2026-12-22 | BITACORA |

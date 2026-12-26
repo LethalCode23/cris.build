@@ -8,6 +8,7 @@ Next.js 16 · React 19 · TypeScript · Tailwind CSS 4.
 ```bash
 npm install
 npm run dev     # http://localhost:3000 → /es
+npm run cv      # regenera los PDF de la hoja de vida (Node 22.18+ y Chrome)
 ```
 
 ## Editar el contenido
@@ -19,6 +20,7 @@ npm run dev     # http://localhost:3000 → /es
 | `src/content/types.ts` | La forma que debe tener el contenido |
 | `src/constants/profile.ts` | Lo que no cambia con el idioma: nombre, enlaces, rutas del video |
 | `public/hero/` | Video del banner y su poster |
+| `public/cv/` | PDF de la hoja de vida. No se editan a mano: salen de `npm run cv` |
 
 El build falla si falta un idioma o queda un texto vacío o marcado como pendiente.
 

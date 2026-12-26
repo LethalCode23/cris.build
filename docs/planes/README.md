@@ -16,7 +16,7 @@ Al terminar un plan: `git mv` a `completados/`, actualizar esta tabla y anotar e
 ### En curso
 | Plan | Qué falta |
 |---|---|
-| [`hoja-de-vida.md`](en-curso/hoja-de-vida.md) | A, B, C y D ✅. Siguen E (Cristian, PDF) y F (Claude, revisión), después de la revisión de Cristian. El correo y los otros trabajos no frenan |
+| [`hoja-de-vida.md`](en-curso/hoja-de-vida.md) | A, B, C, D, E y F ✅. Solo falta la revisión de Cristian para cerrar en `completados/`. Los datos que faltan pasaron a DT-009 |
 
 ### Pendientes
 _(ninguno)_

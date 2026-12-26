@@ -229,3 +229,18 @@ regenera `next dev`), `DESIGN.md`, `docs/README.md` (índice), `docs/ARQUITECTUR
 - `ui/Button` y `ui/TextLink` usan `<a>` para URLs externas o `mailto:` y aceptan `externalLabel` para anunciar `(sitio externo)`
   / `(external site)` al lector de pantalla con `sr-only`.
 - Verificado: `npm run lint`, `npm run build` y HTML prerenderizado en `/es`, `/en` y `/[lang]/projects/sweetnest` sin errores.
+
+---
+
+## 2026-12-26 — Hoja de vida, bloques E y F (Claude)
+
+- Revisión de D: los enlaces a los repos y al test también avisan que son externos, y en la página del caso el contacto y el
+  pie quedan del mismo ancho que el texto.
+- PDF en español e inglés (`public/cv/`), por decisión de Cristian los hizo Claude. Los genera `npm run cv`
+  (`scripts/generate-cv.mjs`) con los mismos datos de la página: una hoja, una columna y texto seleccionable, sin correo ni
+  teléfono. "Descargar PDF" ya aparece.
+- Chrome a 360, 375, 768, 1280 y 1920 px en los dos idiomas, inicio y caso: sin scroll horizontal ni textos cortados, y todos
+  los enlaces de 44 px o más. Teclado completo con foco visible: 17 de 17 en el inicio y 12 de 12 en el caso.
+- Lighthouse en celular (rendimiento / accesibilidad): `/es` 98/100, `/en` 97/100, caso 93/100 en español y 100/100 en
+  inglés. CLS 0 en todas.
+- Sin correos personales en los archivos ni en los commits. DT-002 y DT-005 resueltas. DT-009 reúne los datos que faltan.

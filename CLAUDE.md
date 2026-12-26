@@ -21,6 +21,7 @@ Host Grotesk, solo modo oscuro. Sin backend: el contenido es TypeScript en `src/
 npm run dev      # http://localhost:3000 → /es
 npm run build
 npm run lint
+npm run cv       # regenera los PDF de public/cv/ (necesita Chrome)
 ```
 Verificación de cualquier cambio = `npm run build` + `npm run lint` (baseline: 0 problemas).
 
@@ -34,12 +35,13 @@ Leerla antes de crear archivos. Resumen para ubicarse:
 - **Contenido:** `src/content/{es,en}.ts` (`satisfies SiteContent`), proyectos en `src/content/projects/` con los dos
   idiomas obligatorios. Tipos en `src/content/types.ts`. `getContent` rompe el build si hay textos vacíos o pendientes.
   Datos que no cambian con el idioma (nombre, enlaces, video) en `src/constants/profile.ts`.
+  Si cambia un dato de la hoja de vida, correr `npm run cv`: el PDF sale del mismo contenido.
 - **Ningún texto visible se escribe dentro de un componente:** sale de `content`.
 - **Idiomas:** `lib/i18n.ts` (`locales`, `isLocale`). Layout raíz en `app/[lang]/layout.tsx`.
 - **Rutas dinámicas:** `params` es una `Promise` (`await params`), tipar con `PageProps<"/ruta">` / `LayoutProps<"/ruta">`.
   Con Cache Components no existe `dynamicParams`: `generateStaticParams` + `notFound()`.
 - **Servidor por defecto.** `"use client"` solo en el componente que envuelve una animación o interacción
-  (hoy: `components/hero/HeroStage.tsx`). Un hook por animación en `hooks/`, con todos sus tiempos adentro.
+  (hoy: `components/hero/HeroStage.tsx` y `components/projects/PlayBoard.tsx`). Un hook por animación en `hooks/`, con todos sus tiempos adentro.
 - **Estilos:** fuente de verdad visual **[`DESIGN.md`](DESIGN.md)**. Tokens en `src/styles/tokens.css` (`background`,
   `surface`, `border`, `foreground`, `muted`, `brand`…); los colores de Tailwind están desactivados (`--color-*: initial`).
   Nada de hex sueltos. `glass` solo en lo que flota; `bg-hero` solo detrás del video. Clases condicionales con `cn()`

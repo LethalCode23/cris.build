@@ -10,13 +10,13 @@ Referencias: [`DESIGN.md`](../../../DESIGN.md) y [`ARQUITECTURA.md`](../../ARQUI
 
 | Bloque | Dueño | Estado | Contenido |
 |---|---|---|---|
-| 0 | Cristian | ⏳ en paralelo | Datos que faltan. No frena A, B ni C |
+| 0 | Cristian | ✅ 2026-12-26 | Datos. Los que faltan pasaron a DT-009 |
 | A | Claude | ✅ 2026-12-26 | Ajustes de Proyectos, rol nuevo, contenido y tipos |
 | B | Antigravity | ✅ 2026-12-26 | "Trabajo en empresas", dentro de Proyectos |
 | C | Claude | ✅ 2026-12-26 | Sección de hoja de vida |
 | D | Antigravity | ✅ 2026-12-26 | Contacto y pie de página |
-| E | Cristian | ⏳ siguiente | PDF en español e inglés |
-| F | Claude | ⬜ pendiente | Revisión en celular, teclado y velocidad |
+| E | Claude | ✅ 2026-12-26 | PDF en español e inglés |
+| F | Claude | ✅ 2026-12-26 | Revisión en celular, teclado y velocidad |
 
 ✅ hecho (con fecha) · ⏳ siguiente · ⬜ pendiente. Detalle de lo hecho → `docs/BITACORA.md`.
 
@@ -230,20 +230,29 @@ Notas de cierre:
 - El ancla es `#contacto` en los dos idiomas, tanto en el inicio como en el caso.
 - **Para F:** `Button` y `TextLink` ya soportan `externalLabel`; si se quiere extender el aviso de sitio externo a los repos y al test de SweetNest, basta con pasarles `content.contact.external`.
 
-## Bloque E (Cristian): PDF
+## Bloque E (Claude): PDF
 
-- [ ] `public/cv/cristian-diaz-es.pdf` y `public/cv/cristian-diaz-en.pdf` (DT-002)
-- [ ] Una página, con texto que se pueda seleccionar, para que lo lean los filtros automáticos
-- [ ] Los mismos datos y fechas que la página y LinkedIn
+- [x] `public/cv/cristian-diaz-es.pdf` y `public/cv/cristian-diaz-en.pdf` (DT-002)
+- [x] Una página, con texto que se pueda seleccionar, para que lo lean los filtros automáticos
+- [x] Los mismos datos y fechas que la página y LinkedIn
+
+Notas de cierre:
+- Lo hizo Claude por decisión de Cristian. Los genera `npm run cv`: si cambia un dato, se corre de nuevo.
+- Lleva las mismas cinco tecnologías por trabajo que la página. La sección de habilidades cubre el resto.
 
 ## Bloque F (Claude): revisión
 
-- [ ] 360, 375, 768, 1280 y 1920 px, en los dos idiomas
-- [ ] Teclado completo y foco visible
-- [ ] Los PDF abren en celular
-- [ ] Lighthouse en celular: 90 o más en rendimiento y 100 en accesibilidad, en el inicio y en el caso
-- [ ] Ningún nombre interno, cifra ni captura de las empresas en el código ni en los documentos
-- [ ] DT-005 y DT-002 a "Resueltas"
+- [x] 360, 375, 768, 1280 y 1920 px, en los dos idiomas
+- [x] Teclado completo y foco visible
+- [x] Los PDF se descargan desde el botón. **Cristian:** abrirlos en un celular real
+- [x] Lighthouse en celular: 90 o más en rendimiento y 100 en accesibilidad, en el inicio y en el caso
+- [x] Ningún nombre interno, cifra ni captura de las empresas en el código ni en los documentos
+- [x] DT-005 y DT-002 a "Resueltas"
+- [ ] **Cristian:** revisión visual de la página y lectura de los dos PDF
+
+Notas de cierre:
+- Lighthouse en celular (rendimiento / accesibilidad): `/es` 98/100, `/en` 97/100, caso 93/100 y 100/100.
+- Lo que falta del bloque 0 pasó a DT-009.
 
 ## Por fuera de este plan
 
