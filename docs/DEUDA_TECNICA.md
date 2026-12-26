@@ -21,7 +21,7 @@ Bugs, atajos y pendientes conocidos. **Nunca se borran filas:** cuando una se re
 |---|---|---|---|---|---|---|
 | DT-004 | 🟡 | SEO | Favicon por defecto y sin imagen Open Graph | `src/app/favicon.ico`, `app/[lang]/layout.tsx` | Favicon propio + `opengraph-image` | 2026-12-22 |
 | DT-008 | 🟡 | Proyectos | Falta el enlace de la versión publicada de SweetNest | `content/projects/sweetnest.ts` | Cristian pasa el enlace. Los README de SweetNestUI y SweetNestApp dicen "no está desplegado": corregirlos también | 2026-12-25 |
-| DT-009 | 🟡 | Contenido | Faltan datos de Cristian: correo público, un logro en Somic y otro en Uniciencia, y los trabajos avícola, PQRS e inventarios | `docs/PERFIL.md`, `content/{es,en}.ts`, `constants/profile.ts` | Pasarlos a "Publicable" y de ahí a `content`. El correo va en `CONTACT.email`. Después, `npm run cv` | 2026-12-26 |
+| DT-009 | 🟡 | Contenido | Faltan datos de Cristian: correo público, un logro en Somic y otro en Uniciencia, los trabajos avícola, PQRS e inventarios, y el permiso de la empresa para contar como jugada completa el trabajo sin conexión | `docs/PERFIL.md`, `content/{es,en}.ts`, `constants/profile.ts` | Pasarlos a "Publicable" y de ahí a `content`. El correo va en `CONTACT.email`. Después, `npm run cv` | 2026-12-26 |
 
 ## Resueltas
 

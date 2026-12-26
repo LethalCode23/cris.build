@@ -53,6 +53,8 @@ Se escriben en `docs/PERFIL.md` y de ahí pasan a `src/content/`.
 - [x] LinkedIn
 - [x] Estudios e inglés
 - [x] Logro y trabajo reciente: autoventa y entregas
+Lo que sigue sin marcar pasó a DT-009:
+
 - [ ] Correo público, nuevo y profesional
 - [ ] **Proyecto avícola:** empresa, qué problema resolvía, qué construí, mi parte y tecnologías
 - [ ] **PQRS (Uniciencia):** qué problema resolvía, qué construí, mi parte y tecnologías
@@ -248,7 +250,7 @@ Notas de cierre:
 - [x] Lighthouse en celular: 90 o más en rendimiento y 100 en accesibilidad, en el inicio y en el caso
 - [x] Ningún nombre interno, cifra ni captura de las empresas en el código ni en los documentos
 - [x] DT-005 y DT-002 a "Resueltas"
-- [ ] **Cristian:** revisión visual de la página y lectura de los dos PDF
+- [x] **Cristian:** revisión visual de la página y lectura de los dos PDF (2026-12-26). Quedó bien
 
 Notas de cierre:
 - Lighthouse en celular (rendimiento / accesibilidad): `/es` 98/100, `/en` 97/100, caso 93/100 y 100/100.

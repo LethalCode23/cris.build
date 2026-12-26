@@ -183,7 +183,7 @@ regenera `next dev`), `DESIGN.md`, `docs/README.md` (índice), `docs/ARQUITECTUR
 
 ## 2026-12-26 — Hoja de vida, bloque A (Claude)
 
-- Plan [`hoja-de-vida.md`](./planes/en-curso/hoja-de-vida.md) en curso.
+- Plan [`hoja-de-vida.md`](./planes/completados/hoja-de-vida.md) en curso.
 - Ajustes de Proyectos: los bordes del video se funden con el fondo, la pizarra del caso queda al lado de los movimientos
   desde `lg` y la tarjeta del inicio muestra solo Java, Spring Boot y React.
 - Rol nuevo, "Desarrollador backend y móvil", con el resumen y los datos de Juego. Apellido en los títulos de página.
@@ -244,3 +244,11 @@ regenera `next dev`), `DESIGN.md`, `docs/README.md` (índice), `docs/ARQUITECTUR
 - Lighthouse en celular (rendimiento / accesibilidad): `/es` 98/100, `/en` 97/100, caso 93/100 en español y 100/100 en
   inglés. CLS 0 en todas.
 - Sin correos personales en los archivos ni en los commits. DT-002 y DT-005 resueltas. DT-009 reúne los datos que faltan.
+
+---
+
+## 2026-12-26 — Hoja de vida cerrada
+
+- Cristian confirmó que todo quedó bien en su revisión. El plan pasa a
+  [`planes/completados/hoja-de-vida.md`](./planes/completados/hoja-de-vida.md).
+- Siguen abiertas DT-004 (favicon e imagen para compartir), DT-008 (enlace publicado de SweetNest) y DT-009 (datos que faltan).

@@ -14,9 +14,7 @@ Al terminar un plan: `git mv` a `completados/`, actualizar esta tabla y anotar e
 ## Índice (actualizado 2026-12-26)
 
 ### En curso
-| Plan | Qué falta |
-|---|---|
-| [`hoja-de-vida.md`](en-curso/hoja-de-vida.md) | A, B, C, D, E y F ✅. Solo falta la revisión de Cristian para cerrar en `completados/`. Los datos que faltan pasaron a DT-009 |
+_(ninguno)_
 
 ### Pendientes
 _(ninguno)_
@@ -24,5 +22,6 @@ _(ninguno)_
 ### Completados
 | Plan | Cerrado |
 |---|---|
+| [`hoja-de-vida.md`](completados/hoja-de-vida.md) | 2026-12-26 |
 | [`proyectos.md`](completados/proyectos.md) | 2026-12-26 |
 | [`banner-inicio.md`](completados/banner-inicio.md) | 2026-12-25 |
