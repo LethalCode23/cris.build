@@ -1,20 +1,25 @@
 "use client";
 
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { StatGroup, StatGroupId } from "@/content/types";
 import { useHeroIntro } from "@/hooks/useHeroIntro";
+import { cn } from "@/lib/utils";
+import { HeroArc } from "./HeroArc";
 import { HeroVideo } from "./HeroVideo";
 import { StatCard } from "./StatCard";
 import { StatTabs } from "./StatTabs";
 
 type Props = {
-  name: string;
   groups: StatGroup[];
   tabsLabel: string;
   poster: string;
   /** Ruta del video de la entrada. */
   video: string;
   header: React.ReactNode;
+  /** Cinta de tecnologías. */
+  strip: React.ReactNode;
+  /** Nombre, rol, frase y botones: se arman en el servidor. */
+  children: React.ReactNode;
 };
 
 type Phase = "idle" | "exiting" | "entering";
@@ -24,15 +29,15 @@ const ENTER_MS = 350;
 const STAGGER_MS = 60;
 
 function formatAnnouncement(group: StatGroup): string {
-  const stats = [...group.left, ...group.right].map((s) => `${s.label}: ${s.value}`).join(". ");
+  const stats = group.stats.map((s) => `${s.label}: ${s.value}`).join(". ");
   return `${group.name}. ${stats}.`;
 }
 
 /**
- * Escenario del banner y único componente de cliente.
+ * Escenario del banner y su único componente de cliente.
  * Guarda el grupo activo de datos y coordina la transición de pestañas. La entrada con video la lleva `useHeroIntro`.
  */
-export function HeroStage({ name, groups, tabsLabel, poster, video, header }: Props) {
+export function HeroStage({ groups, tabsLabel, poster, video, header, strip, children }: Props) {
   const initialId: StatGroupId = (groups.find((g) => g.id === "profile") ?? groups[0]).id;
 
   const [activeId, setActiveId] = useState<StatGroupId>(initialId);
@@ -40,7 +45,6 @@ export function HeroStage({ name, groups, tabsLabel, poster, video, header }: Pr
   const [phase, setPhase] = useState<Phase>("idle");
   const [announcement, setAnnouncement] = useState("");
 
-  const statsRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const introStyle = useHeroIntro(videoRef, video);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -50,39 +54,6 @@ export function HeroStage({ name, groups, tabsLabel, poster, video, header }: Pr
       if (timerRef.current) clearTimeout(timerRef.current);
     };
   }, []);
-
-  // Debajo de lg los datos están en flujo: reserva el alto del grupo más alto para que nada salte al cambiar.
-  useLayoutEffect(() => {
-    const container = statsRef.current;
-    if (!container) return;
-
-    const measure = () => {
-      if (window.matchMedia("(min-width: 1024px)").matches) {
-        container.style.removeProperty("--stats-h");
-        return;
-      }
-
-      const panels = container.querySelectorAll<HTMLElement>("[data-group]");
-      let maxHeight = 0;
-
-      panels.forEach((panel) => {
-        const wasHidden = panel.hidden;
-        if (wasHidden) panel.hidden = false;
-        const height = panel.getBoundingClientRect().height;
-        if (height > maxHeight) maxHeight = height;
-        if (wasHidden) panel.hidden = true;
-      });
-
-      if (maxHeight > 0) {
-        container.style.setProperty("--stats-h", `${Math.ceil(maxHeight)}px`);
-      }
-    };
-
-    measure();
-    void document.fonts?.ready.then(measure);
-    window.addEventListener("resize", measure);
-    return () => window.removeEventListener("resize", measure);
-  }, [groups]);
 
   const handleSelect = useCallback(
     (nextId: StatGroupId) => {
@@ -106,7 +77,7 @@ export function HeroStage({ name, groups, tabsLabel, poster, video, header }: Pr
         return;
       }
 
-      const cardCount = nextGroup ? nextGroup.left.length + nextGroup.right.length : 4;
+      const cardCount = nextGroup ? nextGroup.stats.length : 3;
       const totalEnterMs = ENTER_MS + Math.max(0, cardCount - 1) * STAGGER_MS;
 
       if (renderedId === nextId) {
@@ -132,80 +103,55 @@ export function HeroStage({ name, groups, tabsLabel, poster, video, header }: Pr
   );
 
   return (
-    <>
-      <div
-        style={introStyle}
-        className="relative mx-auto max-w-[1600px] [--hero-h:min(72svh,540px)] lg:[--hero-h:clamp(560px,calc(100svh-8rem),860px)]"
-      >
-        <div className="relative h-(--hero-h) overflow-hidden rounded-panel bg-hero">
-          <HeroVideo poster={poster} videoRef={videoRef} />
+    <div
+      style={introStyle}
+      className="relative mx-auto max-w-[1600px] [--hero-h:clamp(560px,calc(100svh-6rem),760px)] xl:[--hero-h:clamp(620px,calc(100svh-2rem),900px)]"
+    >
+      <div className="absolute inset-x-2 top-2 z-20 sm:inset-x-4 sm:top-4 xl:inset-x-[42px] xl:top-6">{header}</div>
+
+      <div className="relative h-(--hero-h) overflow-hidden rounded-panel bg-background">
+        <HeroVideo poster={poster} videoRef={videoRef} />
+        <HeroArc />
+        <div className="absolute inset-x-5 bottom-5 sm:inset-x-8 sm:bottom-8 xl:right-auto xl:bottom-[104px] xl:left-[42px]">
+          {children}
+        </div>
+      </div>
+
+      {/* Datos: debajo del panel, y a la derecha de la foto desde xl. */}
+      <div className="mt-5 xl:absolute xl:right-[42px] xl:bottom-[100px] xl:z-10 xl:mt-0 xl:w-[clamp(15.75rem,19vw,18.75rem)]">
+        <div data-intro-item="tabs" className="flex max-xl:justify-center">
+          <StatTabs groups={groups} activeId={activeId} label={tabsLabel} onSelect={handleSelect} />
         </div>
 
-        <div className="absolute inset-x-2 top-2 z-20 sm:inset-x-4 sm:top-4">{header}</div>
-
-        {/* Datos: dos columnas bajo la placa en celular; a los lados del video desde lg. */}
-        <div
-          ref={statsRef}
-          className="mt-[calc(var(--text-name)/2_+_12px_+_1.25rem)] min-h-(--stats-h,0px) lg:pointer-events-none lg:absolute lg:inset-x-0 lg:top-0 lg:z-10 lg:mt-0 lg:h-(--hero-h) lg:min-h-0"
-        >
+        {/* Los grupos comparten celda: el espacio es siempre el del más alto y nada salta al cambiar. */}
+        <div className="mt-3 grid">
           {groups.map((group) => {
             const isRendered = group.id === renderedId;
             return (
-              <div
+              <dl
                 key={group.id}
-                hidden={!isRendered}
                 data-group={group.id}
+                data-active={isRendered ? "" : undefined}
                 data-phase={isRendered && phase !== "idle" ? phase : undefined}
-                className="[[hidden]]:hidden not-[[hidden]]:grid grid-cols-2 grid-rows-[auto_auto] content-start gap-3 not-[[hidden]]:lg:flex lg:h-full lg:items-center lg:justify-between lg:px-8"
+                className={cn(
+                  "col-start-1 row-start-1 grid content-start gap-2.5 md:max-xl:auto-cols-fr md:max-xl:grid-flow-col",
+                  !isRendered && "invisible",
+                )}
               >
-                <dl
-                  data-side="left"
-                  className="pointer-events-auto row-span-2 grid grid-rows-subgrid lg:flex lg:w-[clamp(13rem,19vw,17.5rem)] lg:flex-col lg:gap-3"
-                >
-                  {group.left.map((stat) => (
-                    <StatCard key={stat.label} stat={stat} />
-                  ))}
-                </dl>
-                <dl
-                  data-side="right"
-                  style={
-                    {
-                      "--side-delay": `${group.left.length * STAGGER_MS}ms`,
-                      "--intro-offset": group.left.length,
-                    } as CSSProperties
-                  }
-                  className="pointer-events-auto row-span-2 grid grid-rows-subgrid lg:flex lg:w-[clamp(13rem,19vw,17.5rem)] lg:flex-col lg:gap-3"
-                >
-                  {group.right.map((stat) => (
-                    <StatCard key={stat.label} stat={stat} />
-                  ))}
-                </dl>
-              </div>
+                {group.stats.map((stat) => (
+                  <StatCard key={stat.label} stat={stat} />
+                ))}
+              </dl>
             );
           })}
         </div>
-
-        <div
-          data-intro-item="name"
-          className="glass absolute top-(--hero-h) left-1/2 z-10 -translate-x-1/2 -translate-y-1/2 rounded-card px-6 py-3 lg:px-10"
-        >
-          <h1 id="hero-name" className="text-name font-semibold whitespace-nowrap">
-            {name}
-          </h1>
-        </div>
       </div>
 
-      <div
-        data-intro-item="tabs"
-        style={introStyle}
-        className="mt-6 flex justify-center lg:mt-[calc(var(--text-name)/2_+_12px_+_1.75rem)]"
-      >
-        <StatTabs groups={groups} activeId={activeId} label={tabsLabel} onSelect={handleSelect} />
-      </div>
+      <div className="mt-6 xl:absolute xl:inset-x-[20%] xl:bottom-4 xl:z-10 xl:mt-0">{strip}</div>
 
       <p className="sr-only" aria-live="polite" aria-atomic="true">
         {announcement}
       </p>
-    </>
+    </div>
   );
 }

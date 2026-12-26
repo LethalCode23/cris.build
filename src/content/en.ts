@@ -4,7 +4,7 @@ import type { SiteContent } from "./types";
 // (experience, education, skill areas) are translated here without adding data.
 export const en = {
   profile: {
-    role: "Backend & mobile engineer",
+    role: "Software engineer",
     location: "Colombia",
     experience: "5 years in enterprise software, since September 2021",
     specialty: "Java, .NET and Android",
@@ -16,43 +16,42 @@ export const en = {
   nav: {
     label: "Main",
     home: "cris.build, home",
+    start: "Home",
     projects: "Projects",
     resume: "Résumé",
+    contact: "Contact",
     switchLanguage: "View in Spanish",
   },
   hero: {
     tabsLabel: "What to show",
     cta: "See projects",
+    techLabel: "Technologies I work with",
     groups: [
       {
         id: "profile",
         name: "Profile",
-        left: [
-          { label: "Position", value: "Backend & mobile engineer" },
-          { label: "Based in", value: "Colombia" },
-        ],
-        right: [
-          { label: "Experience", value: "5 years in enterprise software" },
-          { label: "Now at", value: "Incubadora Santander (Kikes)" },
+        stats: [
+          { icon: "location", label: "Based in", value: "Colombia" },
+          { icon: "company", label: "Now at", value: "Incubadora Santander (Kikes)" },
+          { icon: "experience", label: "Experience", value: "5 years in enterprise software" },
         ],
       },
       {
         id: "game",
         name: "Game",
-        left: [
-          { label: "Strengths", value: "Java, .NET and Android" },
-          { label: "Data", value: "SQL Server, MySQL and Sybase" },
-        ],
-        right: [
-          { label: "Also", value: "APIs, data sync and cloud" },
-          { label: "Best play", value: "SweetNest", href: "#proyectos" },
+        stats: [
+          { icon: "code", label: "Strengths", value: "Java, .NET and Android" },
+          { icon: "data", label: "Data", value: "SQL Server, MySQL and Sybase" },
+          { icon: "play", label: "Best play", value: "SweetNest", href: "#proyectos" },
         ],
       },
       {
         id: "off-pitch",
-        name: "Off the pitch",
-        left: [{ label: "Sport", value: "Football" }],
-        right: [{ label: "Hobby", value: "Video games" }],
+        name: "Off pitch",
+        stats: [
+          { icon: "sport", label: "Sport", value: "Football" },
+          { icon: "games", label: "Hobby", value: "Video games" },
+        ],
       },
     ],
   },
@@ -90,7 +89,7 @@ export const en = {
   },
   resumeSection: {
     title: "Résumé",
-    downloadPdf: "Download PDF",
+    downloadPdf: "Download résumé",
     present: "present",
     experience: "Experience",
     stack: "Technologies",

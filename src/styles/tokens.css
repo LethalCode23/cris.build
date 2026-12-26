@@ -18,8 +18,8 @@
   --radius-card: 20px;
   --radius-panel: 28px;
 
-  --text-name: clamp(3.5rem, 12vw, 9rem);
-  --text-name--line-height: 1;
+  --text-name: clamp(4.5rem, 20vw, 7.5rem);
+  --text-name--line-height: 0.9;
   --text-name--letter-spacing: -0.055em;
 }
 

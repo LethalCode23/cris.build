@@ -2,48 +2,54 @@ import type { HeroContent } from "@/content/types";
 import { Button } from "@/components/ui/Button";
 import { TextLink } from "@/components/ui/TextLink";
 import { HeroStage } from "./HeroStage";
+import { TechStrip } from "./TechStrip";
 
 type Props = {
   name: string;
+  role: string;
   headline: string;
   hero: HeroContent;
   contactLabel: string;
   poster: string;
-  /** Video de la entrada (bloque C). */
+  /** Video de la entrada. */
   video: string;
+  tech: { name: string; logo: string }[];
   /** El menú lo arma la página (una sección no importa otra) y flota sobre el panel. */
   header: React.ReactNode;
 };
 
 /*
- * Medidas:
- * --hero-h  alto del panel. Celular: hasta 540 px. Desde lg: alto de pantalla menos el espacio de la placa.
- * La placa del nombre queda centrada sobre el borde inferior del panel; su mitad baja ocupa
- * calc(var(--text-name) / 2 + 12px) por debajo, y lo que sigue deja ese espacio (más el aire propio).
+ * Medidas, todas a partir de --hero-h (alto del panel, en HeroStage):
+ * - La foto mide lo que mide el panel, así que los hombros quedan a 0.285 de ese alto desde el centro y los codos a 0.335.
+ * - Desde `xl` el nombre ocupa el espacio entre el borde y el hombro (mide unas 3.03 veces su letra) y la frase, hasta el codo.
  * Las clases van escritas completas: Tailwind no ve clases armadas en tiempo de ejecución.
  */
-
-export function Hero({ name, headline, hero, contactLabel, poster, video, header }: Props) {
+export function Hero({ name, role, headline, hero, contactLabel, poster, video, tech, header }: Props) {
   return (
-    <section aria-labelledby="hero-name" className="overflow-x-clip px-3 pt-3 pb-16 sm:px-4 sm:pt-4">
+    <section aria-labelledby="hero-name" className="overflow-x-clip px-3 pt-3 pb-12 sm:px-4 sm:pt-4 xl:pb-4">
       <HeroStage
-        name={name}
         groups={hero.groups}
         tabsLabel={hero.tabsLabel}
         poster={poster}
         video={video}
         header={header}
-      />
-
-      <div className="mx-auto mt-10 flex max-w-[1600px] flex-col items-center gap-6 text-center lg:flex-row lg:justify-center lg:gap-12 lg:text-left">
-        <p className="max-w-[30ch] text-[clamp(1.5rem,2.2vw,1.75rem)] leading-[1.2] font-semibold tracking-[-0.02em]">
+        strip={<TechStrip items={tech} label={hero.techLabel} />}
+      >
+        <h1
+          id="hero-name"
+          className="-ml-[0.025em] text-name font-semibold whitespace-nowrap xl:[--text-name:min(150px,calc((50vw-0.285*var(--hero-h)-3.6rem)/3.03))]"
+        >
+          {name}
+        </h1>
+        <p className="mt-3 text-[22px] leading-[1.3] font-semibold tracking-[-0.01em] xl:mt-4 xl:text-[26px]">{role}</p>
+        <p className="mt-2 max-w-[34ch] text-[18px] leading-[1.45] xl:max-w-[min(27.5rem,calc(50vw-0.335*var(--hero-h)-3.5rem))] xl:text-[20px]">
           {headline}
         </p>
-        <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
+        <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2">
           <Button href="#proyectos">{hero.cta}</Button>
           <TextLink href="#contacto">{contactLabel}</TextLink>
         </div>
-      </div>
+      </HeroStage>
     </section>
   );
 }

@@ -28,77 +28,43 @@
   }
 }
 
-/* Cambio de pestañas del banner: salida en 150 ms y entrada desde cada lado en 350 ms (+60 ms). */
-@keyframes hero-stat-out-left {
-  from {
-    opacity: 1;
-    transform: translateX(0);
-  }
-  to {
-    opacity: 0;
-    transform: translateX(-12px);
-  }
-}
-
-@keyframes hero-stat-out-right {
-  from {
-    opacity: 1;
-    transform: translateX(0);
-  }
+/* Cambio de pestañas del banner: los datos salen en 150 ms y entran desde la derecha en 350 ms (+60 ms cada uno). */
+@keyframes hero-stat-out {
   to {
     opacity: 0;
     transform: translateX(12px);
   }
 }
 
-@keyframes hero-stat-in-left {
-  from {
-    opacity: 0;
-    transform: translateX(-16px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-@keyframes hero-stat-in-right {
+@keyframes hero-stat-in {
   from {
     opacity: 0;
     transform: translateX(16px);
   }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
 }
 
-[data-phase="exiting"] dl[data-side="left"] > div {
-  animation: hero-stat-out-left 150ms ease-in both;
+[data-stat-card] {
+  --i: 0;
 }
 
-[data-phase="exiting"] dl[data-side="right"] > div {
-  animation: hero-stat-out-right 150ms ease-in both;
+[data-stat-card]:nth-child(2) {
+  --i: 1;
 }
 
-[data-phase="entering"] dl > div:nth-child(1) {
-  --card-delay: var(--side-delay, 0ms);
+[data-stat-card]:nth-child(3) {
+  --i: 2;
 }
 
-[data-phase="entering"] dl > div:nth-child(2) {
-  --card-delay: calc(var(--side-delay, 0ms) + 60ms);
+[data-phase="exiting"] [data-stat-card] {
+  animation: hero-stat-out 150ms ease-in both;
 }
 
-[data-phase="entering"] dl[data-side="left"] > div {
-  animation: hero-stat-in-left 350ms cubic-bezier(0.22, 1, 0.36, 1) var(--card-delay, 0ms) both;
-}
-
-[data-phase="entering"] dl[data-side="right"] > div {
-  animation: hero-stat-in-right 350ms cubic-bezier(0.22, 1, 0.36, 1) var(--card-delay, 0ms) both;
+[data-phase="entering"] [data-stat-card] {
+  animation: hero-stat-in 350ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i) * 60ms) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  [data-phase] dl[data-side] > div {
+  [data-phase] [data-stat-card] {
     animation: none;
   }
 }
@@ -120,36 +86,23 @@
   }
 }
 
-/* Qué se anima y cuándo: la placa, cada dato (izquierda y luego derecha) y las pestañas. */
-[data-intro-item="name"] {
-  --intro-delay: var(--intro-name);
-}
-
+/* Qué se anima y cuándo: las pestañas y cada dato del grupo activo. El nombre, la frase y los botones se ven siempre. */
 [data-intro-item="tabs"] {
   --intro-delay: var(--intro-tabs);
 }
 
-[data-group] dl > div {
-  --intro-i: 0;
-  --intro-delay: calc(var(--intro-stats) + (var(--intro-offset, 0) + var(--intro-i)) * var(--intro-step));
+[data-group][data-active] [data-stat-card] {
+  --intro-delay: calc(var(--intro-stats) + var(--i) * var(--intro-step));
 }
 
-[data-group] dl > div:nth-child(2) {
-  --intro-i: 1;
-}
-
-[data-group] dl > div:nth-child(3) {
-  --intro-i: 2;
-}
-
-/* waiting: el video carga. Solo se ve el degradado; las piezas no se ven ni se pueden enfocar. */
-[data-intro="waiting"] :is([data-intro-item], [data-group] dl > div) {
+/* waiting: el video carga. Las piezas no se ven ni se pueden enfocar. */
+[data-intro="waiting"] :is([data-intro-item], [data-group][data-active] [data-stat-card]) {
   opacity: 0;
   visibility: hidden;
 }
 
 /* playing: corre el video y entran las piezas, cada una a su tiempo. */
-[data-intro="playing"] :is([data-intro-item], [data-group] dl > div) {
+[data-intro="playing"] :is([data-intro-item], [data-group][data-active] [data-stat-card]) {
   animation: intro-rise var(--intro-duration) cubic-bezier(0.22, 1, 0.36, 1) var(--intro-delay) both;
 }
 

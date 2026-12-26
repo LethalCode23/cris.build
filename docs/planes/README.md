@@ -14,10 +14,14 @@ Al terminar un plan: `git mv` a `completados/`, actualizar esta tabla y anotar e
 ## Índice (actualizado 2026-12-26)
 
 ### En curso
-_(ninguno)_
+| Plan | Estado |
+|---|---|
+| [`banner-v2.md`](en-curso/banner-v2.md) | Bloque A hecho, falta la revisión de Cristian. Sigue el B |
 
 ### Pendientes
-_(ninguno)_
+| Plan | Estado |
+|---|---|
+| Logros, segunda ronda (`docs/LOGROS.md`, local: tiene notas privadas y no se sube) | En espera del banner. El rol nuevo ya se aplicó |
 
 ### Completados
 | Plan | Cerrado |

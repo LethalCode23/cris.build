@@ -8,8 +8,12 @@ import type { Locale } from "@/lib/i18n";
 /** "AAAA-MM". */
 export type YearMonth = `${number}-${number}`;
 
+/** Icono de un dato. El dibujo de cada uno está en `components/hero/StatCard.tsx`. */
+export type StatIcon = "location" | "company" | "experience" | "code" | "data" | "play" | "sport" | "games";
+
 /** Un dato del banner. Con `href`, el valor es un link. */
 export type Stat = {
+  icon: StatIcon;
   label: string;
   value: string;
   href?: string;
@@ -21,8 +25,8 @@ export type StatGroup = {
   id: StatGroupId;
   /** Texto de la pestaña: "Perfil". */
   name: string;
-  left: Stat[];
-  right: Stat[];
+  /** Máximo tres: así las pestañas no cambian de lugar. */
+  stats: Stat[];
 };
 
 export type HeroContent = {
@@ -30,14 +34,19 @@ export type HeroContent = {
   /** Nombre accesible del grupo de pestañas. */
   tabsLabel: string;
   cta: string;
+  /** Nombre accesible de la cinta de tecnologías. */
+  techLabel: string;
 };
 
 export type NavContent = {
   /** Nombre accesible del menú. */
   label: string;
+  /** Nombre accesible de la marca. */
   home: string;
+  start: string;
   projects: string;
   resume: string;
+  contact: string;
   /** Nombre accesible del cambio de idioma: "Ver en inglés". */
   switchLanguage: string;
 };

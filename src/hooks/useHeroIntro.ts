@@ -7,14 +7,12 @@ import { useEffect, type CSSProperties, type RefObject } from "react";
  * Cuentan desde el evento `playing` del video, no desde la carga de la página.
  */
 const TIMINGS = {
-  /** Sube la placa con el nombre. */
-  nameMs: 2100,
+  /** Aparecen las pestañas. */
+  tabsMs: 2500,
   /** Entra el primer dato. */
   statsMs: 2700,
-  /** Separación entre un dato y el siguiente: izquierda y luego derecha. */
-  stepMs: 250,
-  /** Aparecen las pestañas. */
-  tabsMs: 3800,
+  /** Separación entre un dato y el siguiente. */
+  stepMs: 200,
   /** Duración de cada aparición. */
   durationMs: 600,
   /** Si el video no empieza a correr en este tiempo (bloqueado, lento o con error), todo pasa a su lugar. */
@@ -83,7 +81,7 @@ export function useHeroIntro(videoRef: RefObject<HTMLVideoElement | null>, src: 
       setIntro("playing");
       doneTimer = setTimeout(() => {
         setIntro("done");
-      }, TIMINGS.tabsMs + TIMINGS.durationMs);
+      }, TIMINGS.statsMs + 2 * TIMINGS.stepMs + TIMINGS.durationMs);
     };
 
     const timeout = setTimeout(fallback, TIMINGS.timeoutMs);
@@ -109,7 +107,6 @@ export function useHeroIntro(videoRef: RefObject<HTMLVideoElement | null>, src: 
   }, [videoRef, src]);
 
   return {
-    "--intro-name": `${TIMINGS.nameMs}ms`,
     "--intro-stats": `${TIMINGS.statsMs}ms`,
     "--intro-step": `${TIMINGS.stepMs}ms`,
     "--intro-tabs": `${TIMINGS.tabsMs}ms`,

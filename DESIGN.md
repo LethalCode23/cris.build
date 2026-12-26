@@ -35,11 +35,19 @@ Solo modo oscuro.
 ## Degradado
 
 Uno solo en toda la página: `bg-hero`, detrás de la foto. No va en textos, botones ni tarjetas.
-Sus cortes (`brand` 0 %, `brand-deep` 62 %, `brand-night` 100 %) son los del fondo del video: el video ocupa el alto del panel y, desde `lg`, sus bordes se funden con una máscara para que no se note el corte.
+Abajo, el panel del banner se funde con `background`: ahí van el texto y la cinta.
+Sus cortes (`brand` 0 %, `brand-deep` 62 %, `brand-night` 100 %) son los del fondo del video: el video ocupa el alto del panel, sube con el degradado un 5.8 % y, desde `lg`, sus bordes se funden con una máscara para que no se note el corte.
 
 ## Vidrio
 
-Clase `glass`. Solo en lo que flota sobre otra cosa: el menú, la placa del nombre y los datos de la formación. Sobre fondo liso se usa `surface`: en celular los datos van debajo del video y pasan a `surface`; las pestañas siempre van en `surface`.
+Clase `glass`. Solo en lo que flota sobre otra cosa: el menú, el cambio de idioma, las pestañas y los datos del banner. Sobre fondo liso se usa `surface`: debajo de `xl` (1280 px) las pestañas y los datos van fuera del panel y pasan a `surface`, igual que el menú en la página de un caso.
+
+## Banner
+
+- El nombre va directo sobre la foto, sin placa. Desde `xl` ocupa el espacio entre el borde y el hombro; por debajo va sobre el fundido.
+- **El arco es un pase:** sale del nombre y llega a los datos. Nunca cruza la cara. Solo desde `xl`.
+- Iconos de línea (`lucide-react`) en `brand-soft`, solo en los datos.
+- Logos de tecnologías en un solo color (`foreground`), nunca en los colores de cada marca.
 
 ## Tipografía
 
@@ -47,14 +55,15 @@ Clase `glass`. Solo en lo que flota sobre otra cosa: el menú, la placa del nomb
 
 | Uso | Tamaño | Grosor | Interlineado | Espaciado |
 | :--- | :--- | :--- | :--- | :--- |
-| Nombre (`text-name`) | 56 a 144 px | 600 | 1 | -0.055em |
+| Nombre (`text-name`) | 72 a 150 px | 600 | 0.9 | -0.055em |
 | Título de sección | 32 a 48 px | 600 | 1.1 | -0.035em |
 | Título de proyecto | 24 a 28 px | 600 | 1.2 | -0.02em |
 | Título de una fila (trabajo o cargo) | 20 px | 600 | 1.3 | -0.01em |
 | Texto | 17 px | 400 | 1.6 | 0 |
 | Datos y botones | 16 a 18 px | 600 | 1.3 | 0 |
 | Etiqueta de un dato | 14 px | 400 | 1.4 | 0 |
-| Frase principal | 24 a 28 px | 600 | 1.2 | -0.02em |
+| Rol en el banner | 22 a 26 px | 600 | 1.3 | -0.01em |
+| Frase principal | 18 a 20 px | 400 | 1.45 | 0 |
 
 - Mayúscula solo al inicio, sin textos completos en mayúsculas.
 - Los párrafos no pasan de 65 caracteres por línea. En Host Grotesk eso es `max-w-[45ch]`: `ch` mide el cero, que es más ancho que la letra promedio.
@@ -72,7 +81,7 @@ Bordes de 1 px. Botones y links de mínimo 44 px de alto.
 ## Animación
 
 - Una pieza fuerte: la entrada del inicio, unos 4 segundos (lo que dura el video), en cada carga de la página.
-- Orden: cancha, foto, nombre, datos uno por uno, pestañas. Solo el panel hace la entrada: el menú, la frase y el botón se ven desde el primer momento.
+- Orden: cancha, foto, pestañas, datos uno por uno. El menú, el nombre, la frase y los botones se ven desde el primer momento.
 - Tiempos en `src/hooks/useHeroIntro.ts`; cuentan desde que el video empieza a correr.
 - Lo demás solo responde a lo que hace la persona.
 - Con `prefers-reduced-motion`, todo aparece en su lugar, sin moverse.
@@ -101,8 +110,8 @@ Bordes de 1 px. Botones y links de mínimo 44 px de alto.
   --radius-card: 20px;
   --radius-panel: 28px;
 
-  --text-name: clamp(3.5rem, 12vw, 9rem);
-  --text-name--line-height: 1;
+  --text-name: clamp(4.5rem, 20vw, 7.5rem);
+  --text-name--line-height: 0.9;
   --text-name--letter-spacing: -0.055em;
 }
 

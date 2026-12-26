@@ -3,7 +3,7 @@ import type { SiteContent } from "./types";
 // Fuente: docs/PERFIL.md → "Publicable". No agregar nada que no esté allá.
 export const es = {
   profile: {
-    role: "Desarrollador backend y móvil",
+    role: "Ingeniero de software",
     location: "Colombia",
     experience: "5 años en software empresarial, desde septiembre de 2021",
     specialty: "Java, .NET y Android",
@@ -15,45 +15,42 @@ export const es = {
   nav: {
     label: "Principal",
     home: "cris.build, inicio",
+    start: "Inicio",
     projects: "Proyectos",
     resume: "Hoja de vida",
+    contact: "Contacto",
     switchLanguage: "Ver en inglés",
   },
   hero: {
     tabsLabel: "Qué datos ver",
     cta: "Ver proyectos",
+    techLabel: "Tecnologías con las que trabajo",
     groups: [
       {
         id: "profile",
         name: "Perfil",
-        left: [
-          { label: "Posición", value: "Desarrollador backend y móvil" },
-          { label: "Ubicación", value: "Colombia" },
-        ],
-        right: [
-          { label: "Experiencia", value: "5 años en software empresarial" },
-          { label: "Hoy en", value: "Incubadora Santander (Kikes)" },
+        stats: [
+          { icon: "location", label: "Ubicación", value: "Colombia" },
+          { icon: "company", label: "Hoy en", value: "Incubadora Santander (Kikes)" },
+          { icon: "experience", label: "Experiencia", value: "5 años en software empresarial" },
         ],
       },
       {
         id: "game",
         name: "Juego",
-        left: [
-          { label: "Fuertes", value: "Java, .NET y Android" },
-          { label: "Datos", value: "SQL Server, MySQL y Sybase" },
-        ],
-        right: [
-          { label: "También", value: "APIs, sincronización y nube" },
-          // Apunta a la sección de proyectos hasta que exista la página del caso.
-          { label: "Mejor jugada", value: "SweetNest", href: "#proyectos" },
+        stats: [
+          { icon: "code", label: "Fuertes", value: "Java, .NET y Android" },
+          { icon: "data", label: "Datos", value: "SQL Server, MySQL y Sybase" },
+          { icon: "play", label: "Mejor jugada", value: "SweetNest", href: "#proyectos" },
         ],
       },
       {
         id: "off-pitch",
-        name: "Fuera de la cancha",
-        // PERFIL.md: "Fútbol y videojuegos", dividido en dos datos (etiquetas por aprobar).
-        left: [{ label: "Deporte", value: "Fútbol" }],
-        right: [{ label: "Pasatiempo", value: "Videojuegos" }],
+        name: "Fuera",
+        stats: [
+          { icon: "sport", label: "Deporte", value: "Fútbol" },
+          { icon: "games", label: "Pasatiempo", value: "Videojuegos" },
+        ],
       },
     ],
   },
@@ -91,7 +88,7 @@ export const es = {
   },
   resumeSection: {
     title: "Hoja de vida",
-    downloadPdf: "Descargar PDF",
+    downloadPdf: "Descargar CV",
     present: "hoy",
     experience: "Experiencia",
     stack: "Tecnologías",

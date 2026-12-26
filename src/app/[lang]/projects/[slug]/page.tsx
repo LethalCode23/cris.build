@@ -4,7 +4,7 @@ import { Contact } from "@/components/layout/Contact";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { CaseStudy } from "@/components/projects/CaseStudy";
-import { CONTACT, PERSON, SITE } from "@/constants/profile";
+import { CONTACT, PERSON, RESUME_PDF, SITE } from "@/constants/profile";
 import { getContent } from "@/lib/getContent";
 import { defaultLocale, isLocale, locales } from "@/lib/i18n";
 
@@ -35,7 +35,13 @@ export default async function Page({ params }: PageProps<"/[lang]/projects/[slug
   return (
     <>
       <div className="mx-auto max-w-[1600px] px-3 pt-3 sm:px-4 sm:pt-4">
-        <Header lang={lang} brand={SITE.brand} nav={content.nav} path={`/projects/${slug}`} />
+        <Header
+          lang={lang}
+          brand={SITE.brand}
+          nav={content.nav}
+          cv={{ href: RESUME_PDF[lang], label: content.resumeSection.downloadPdf }}
+          path={`/projects/${slug}`}
+        />
       </div>
       <main>
         <CaseStudy

@@ -6,6 +6,7 @@ import { Header } from "@/components/layout/Header";
 import { Projects } from "@/components/projects/Projects";
 import { Resume } from "@/components/resume/Resume";
 import { CONTACT, HERO_MEDIA, PERSON, RESUME_PDF, SITE } from "@/constants/profile";
+import { TECH_LOGOS } from "@/constants/techLogos";
 import { getContent } from "@/lib/getContent";
 import { isLocale } from "@/lib/i18n";
 
@@ -20,12 +21,22 @@ export default async function Page({ params }: PageProps<"/[lang]">) {
       <main>
         <Hero
           name={PERSON.name}
+          role={content.profile.role}
           headline={content.headline}
           hero={content.hero}
           contactLabel={content.contact.link}
           poster={HERO_MEDIA.poster}
           video={HERO_MEDIA.video}
-          header={<Header lang={lang} brand={SITE.brand} nav={content.nav} floating />}
+          tech={TECH_LOGOS}
+          header={
+            <Header
+              lang={lang}
+              brand={SITE.brand}
+              nav={content.nav}
+              cv={{ href: RESUME_PDF[lang], label: content.resumeSection.downloadPdf }}
+              floating
+            />
+          }
         />
         <Projects
           lang={lang}

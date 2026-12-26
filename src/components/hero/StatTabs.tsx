@@ -15,7 +15,7 @@ type Props = {
  */
 export function StatTabs({ groups, activeId, label, onSelect }: Props) {
   return (
-    <div role="group" aria-label={label} className="inline-flex gap-1 rounded-full border border-border bg-surface p-1">
+    <div role="group" aria-label={label} className="inline-flex gap-1 rounded-full border border-border bg-surface p-1 xl:glass">
       {groups.map((group) => {
         const active = group.id === activeId;
         return (
@@ -25,7 +25,7 @@ export function StatTabs({ groups, activeId, label, onSelect }: Props) {
             aria-pressed={active}
             onClick={() => onSelect(group.id)}
             className={cn(
-              "min-h-11 cursor-pointer rounded-full px-3.5 text-[16px] leading-[1.3] font-semibold whitespace-nowrap sm:px-5",
+              "min-h-11 cursor-pointer rounded-full px-4 xl:max-[1439px]:px-3 text-[16px] leading-[1.3] font-semibold whitespace-nowrap",
               "transition-colors duration-200",
               active ? "bg-brand text-background" : "text-muted hover:text-foreground",
             )}

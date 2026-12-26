@@ -292,3 +292,14 @@ regenera `next dev`), `DESIGN.md`, `docs/README.md` (índice), `docs/ARQUITECTUR
 - Cristian confirmó que todo quedó bien en su revisión. El plan se queda en `docs/LOGROS.md`, que es local.
 - Siguen abiertas DT-004 (favicon e imagen para compartir), DT-008 (enlace publicado de SweetNest), DT-009 (correo y permiso
   para la segunda jugada) y DT-010 (rendimiento variable del inicio).
+
+---
+
+## 2026-12-26 — Banner v2, bloque A (Claude)
+
+- Plan: [`planes/en-curso/banner-v2.md`](./planes/en-curso/banner-v2.md), a partir de una maqueta de Cristian.
+- Todo queda dentro del panel: nombre sin placa, rol, frase y botones a la izquierda; pestañas y tres datos con icono a la
+  derecha; arco entre los dos, y cinta de tecnologías abajo. Debajo de 1280 px los datos y la cinta van después del panel.
+- Menú nuevo desde 1280 px, con Inicio, Contacto y "Descargar CV". También en la página del caso.
+- El rol pasa a "Ingeniero de software" en la página, los títulos y los PDF.
+- `docs/LOGROS*.md` en `.gitignore`. La segunda ronda de logros espera a que se cierre el banner.
