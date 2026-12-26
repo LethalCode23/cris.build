@@ -3,7 +3,7 @@
 import { useLayoutEffect, useRef, type CSSProperties, type RefObject } from "react";
 
 /**
- * Todos los tiempos de la pizarra (docs/planes/en-curso/proyectos.md → Bloque D).
+ * Todos los tiempos de la pizarra (docs/planes/completados/proyectos.md → Bloque D).
  * Cuentan desde que la pizarra entra en pantalla; duración total: 1560 ms (≤ 2 s).
  */
 const TIMINGS = {

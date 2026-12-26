@@ -120,7 +120,7 @@ regenera `next dev`), `DESIGN.md`, `docs/README.md` (índice), `docs/ARQUITECTUR
 
 ## 2026-12-25 — Proyectos, bloques 0 y A (Claude)
 
-- Plan [`proyectos.md`](./planes/en-curso/proyectos.md) en curso. Cristian aprobó la jugada principal, "Mi parte" y "Qué haría
+- Plan [`proyectos.md`](./planes/completados/proyectos.md) en curso. Cristian aprobó la jugada principal, "Mi parte" y "Qué haría
   distinto hoy". La jugada se comparó con el código de `SweetNestApp`. Falta el enlace de la versión publicada (DT-008).
 - Contenido en es y en: `mainPlay`, `role` y `next` en cada proyecto, y `projectsSection` con los textos de la sección y del caso.
 
@@ -170,3 +170,11 @@ regenera `next dev`), `DESIGN.md`, `docs/README.md` (índice), `docs/ARQUITECTUR
   Teclado completo con foco visible en las dos páginas. Animación una sola vez; sin JS y con movimiento reducido sale dibujada.
 - Lighthouse en celular (rendimiento / accesibilidad): `/es` 97/100, `/en` 98/100, caso 100/100 en los dos idiomas. CLS 0.
 - El menú entra a 360 px: DT-007 resuelta.
+
+---
+
+## 2026-12-26 — Proyectos cerrado
+
+- Cristian confirmó que todo quedó bien en su revisión y que la animación de la pizarra se queda. El plan pasa a
+  [`planes/completados/proyectos.md`](./planes/completados/proyectos.md).
+- Siguen abiertas DT-005 (`#hoja-de-vida` no existe) y DT-008 (enlace publicado de SweetNest).

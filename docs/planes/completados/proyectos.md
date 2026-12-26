@@ -39,7 +39,7 @@ y revisión visual de Cristian antes del siguiente.
 - [x] No evalué otras soluciones para la doble reserva: el caso no lleva "Lo que descarté"
 - [x] Aprobar el texto de "Qué haría distinto hoy" (bloque A)
 - [x] Nombre del programa: Professional Developer
-- [ ] Opcional: dos o tres capturas de la aplicación, sin datos de personas reales. No frenan ningún bloque
+- [ ] Opcional: dos o tres capturas de la aplicación, sin datos de personas reales. No se hicieron; no frenan el cierre
 - [x] Versión publicada: el enlace queda pendiente (DT-008). Por ahora el caso enlaza solo al código
 
 ## Bloque A (Claude): contenido y tipos
@@ -195,7 +195,7 @@ Notas de cierre:
 - [x] Links directos: `/es/projects/sweetnest` y `/en/projects/sweetnest`
 - [x] Lighthouse en celular: 90 o más en rendimiento y 100 en accesibilidad, en el inicio y en el caso
 - [x] DT-005: resuelta en lo que toca a proyectos. Sigue en "Abiertas" por `#hoja-de-vida`
-- [ ] **Cristian:** revisión visual, sobre todo si la animación explica mejor que el dibujo quieto (si no, se quita)
+- [x] **Cristian:** revisión visual (2026-12-26). Todo bien; la animación se queda
 
 Notas de cierre:
 - Lo hizo Claude por decisión de Cristian. Lighthouse en celular (rendimiento / accesibilidad): `/es` 97/100, `/en` 98/100
