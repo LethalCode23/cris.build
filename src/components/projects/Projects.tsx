@@ -1,16 +1,18 @@
-import type { ProjectsContent } from "@/content/types";
+import type { ProjectsContent, WorkItem } from "@/content/types";
 import type { LocalizedProject } from "@/lib/getContent";
 import type { Locale } from "@/lib/i18n";
 import { FeaturedProject } from "./FeaturedProject";
+import { WorkList } from "./WorkList";
 
 type Props = {
   lang: Locale;
   projects: LocalizedProject[];
+  work: WorkItem[];
   text: ProjectsContent;
 };
 
-/** Sección de proyectos. Los próximos entran en la misma lista. */
-export function Projects({ lang, projects, text }: Props) {
+/** Sección de proyectos y trabajos hechos en empresas. */
+export function Projects({ lang, projects, work, text }: Props) {
   return (
     <section id="proyectos" aria-labelledby="projects-title" className="scroll-mt-8 px-3 pt-8 pb-24 sm:px-4">
       <div className="mx-auto max-w-[1600px]">
@@ -30,6 +32,7 @@ export function Projects({ lang, projects, text }: Props) {
             />
           ))}
         </div>
+        <WorkList items={work} text={text.work} />
       </div>
     </section>
   );

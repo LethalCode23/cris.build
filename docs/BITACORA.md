@@ -191,3 +191,14 @@ regenera `next dev`), `DESIGN.md`, `docs/README.md` (índice), `docs/ARQUITECTUR
   `CONTACT` en `constants/profile.ts` y `formatMonth` en `lib/dates.ts`.
 - Verificado en Chrome a 360, 375, 768, 1280 y 1920 px en los dos idiomas: sin scroll horizontal ni textos cortados. Lint y
   build limpios.
+
+---
+
+## 2026-12-26 — Hoja de vida, bloque B (Antigravity)
+
+- Subsección "Trabajo en empresas" (`WorkList`, `WorkItem`) debajo de SweetNest dentro de `#proyectos`, conectada desde
+  `app/[lang]/page.tsx` → `Projects` con `content.work` y `content.projectsSection.work`.
+- Componentes de servidor sin tarjetas, vidrio, colores de jugada ni pizarra: filas separadas con línea `border`, año encima
+  del título en celular y en columna izquierda desde `sm`, etiquetas `Problema` y `Solución` en `<dl>`, y rol junto a las
+  tecnologías al cierre. Con la lista vacía no se renderiza nada.
+- Verificado: `npm run lint`, `npm run build` y HTML prerenderizado en `/es` y `/en` sin errores.

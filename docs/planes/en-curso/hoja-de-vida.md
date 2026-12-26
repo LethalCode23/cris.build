@@ -12,8 +12,8 @@ Referencias: [`DESIGN.md`](../../../DESIGN.md) y [`ARQUITECTURA.md`](../../ARQUI
 |---|---|---|---|
 | 0 | Cristian | ⏳ en paralelo | Datos que faltan. No frena A, B ni C |
 | A | Claude | ✅ 2026-12-26 | Ajustes de Proyectos, rol nuevo, contenido y tipos |
-| B | Antigravity | ⏳ siguiente | "Trabajo en empresas", dentro de Proyectos |
-| C | Claude | ⬜ pendiente | Sección de hoja de vida |
+| B | Antigravity | ✅ 2026-12-26 | "Trabajo en empresas", dentro de Proyectos |
+| C | Claude | ⏳ siguiente | Sección de hoja de vida |
 | D | Antigravity | ⬜ pendiente | Contacto y pie de página |
 | E | Cristian | ⬜ pendiente | PDF en español e inglés |
 | F | Claude | ⬜ pendiente | Revisión en celular, teclado y velocidad |
@@ -158,13 +158,18 @@ Primer trabajo, listo para publicar:
 | Mi parte | Lo hice solo. | I built it on my own. |
 | Tecnologías | Java, Android, Room, Retrofit | Java, Android, Room, Retrofit |
 
-- [ ] `<h3>` "Trabajo en empresas" debajo de SweetNest, en la misma sección `#proyectos`
-- [ ] Filas separadas con una línea, sin tarjetas ni vidrio. En celular, el año encima del título
-- [ ] Sin rojo, verde ni pizarra: esos son de las jugadas
-- [ ] Funciona igual con un trabajo que con cuatro: PQRS, inventarios y avícola entran después sin tocar el componente
-- [ ] Con la lista vacía, no aparece ni el título
+- [x] `<h3>` "Trabajo en empresas" debajo de SweetNest, en la misma sección `#proyectos`
+- [x] Filas separadas con una línea, sin tarjetas ni vidrio. En celular, el año encima del título
+- [x] Sin rojo, verde ni pizarra: esos son de las jugadas
+- [x] Funciona igual con un trabajo que con cuatro: PQRS, inventarios y avícola entran después sin tocar el componente
+- [x] Con la lista vacía, no aparece ni el título
 
 **Listo cuando:** se entiende que el código es privado y qué resolví, sin leer dos veces.
+
+Notas de cierre:
+- **Archivo fuera de la lista:** `src/app/[lang]/page.tsx` (pasa `content.work` por props a `Projects`, según la regla 2 de `docs/ARQUITECTURA.md`).
+- `WorkList` y `WorkItem` son componentes de servidor puros. Con `items.length === 0`, `WorkList` devuelve `null` y no pinta ni el `<h3>` ni los bordes.
+- En celular (`< 640 px`) el periodo va encima del título y las etiquetas `Problema` / `Solución` encima de su texto; desde `sm` pasan a columnas alineadas, con `max-w-[45ch]` en los párrafos.
 
 ## Bloque C (Claude): hoja de vida
 
