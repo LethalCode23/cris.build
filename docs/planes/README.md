@@ -16,7 +16,7 @@ Al terminar un plan: `git mv` a `completados/`, actualizar esta tabla y anotar e
 ### En curso
 | Plan | Qué falta |
 |---|---|
-| [`hoja-de-vida.md`](en-curso/hoja-de-vida.md) | A, B y C ✅. Sigue D (Antigravity), después de la revisión de Cristian. El correo y los otros trabajos no frenan |
+| [`hoja-de-vida.md`](en-curso/hoja-de-vida.md) | A, B, C y D ✅. Siguen E (Cristian, PDF) y F (Claude, revisión), después de la revisión de Cristian. El correo y los otros trabajos no frenan |
 
 ### Pendientes
 _(ninguno)_

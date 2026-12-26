@@ -14,8 +14,8 @@ Referencias: [`DESIGN.md`](../../../DESIGN.md) y [`ARQUITECTURA.md`](../../ARQUI
 | A | Claude | ✅ 2026-12-26 | Ajustes de Proyectos, rol nuevo, contenido y tipos |
 | B | Antigravity | ✅ 2026-12-26 | "Trabajo en empresas", dentro de Proyectos |
 | C | Claude | ✅ 2026-12-26 | Sección de hoja de vida |
-| D | Antigravity | ⏳ siguiente | Contacto y pie de página |
-| E | Cristian | ⬜ pendiente | PDF en español e inglés |
+| D | Antigravity | ✅ 2026-12-26 | Contacto y pie de página |
+| E | Cristian | ⏳ siguiente | PDF en español e inglés |
 | F | Claude | ⬜ pendiente | Revisión en celular, teclado y velocidad |
 
 ✅ hecho (con fecha) · ⏳ siguiente · ⬜ pendiente. Detalle de lo hecho → `docs/BITACORA.md`.
@@ -217,13 +217,18 @@ Archivos: `src/components/layout/{Contact,Footer}.tsx`, `src/components/hero/Her
 - **ES:** ¿Tienes un sistema o una app por construir? Hablemos.
 - **EN:** Got a system or an app to build? Let's talk.
 
-- [ ] Mientras no haya correo, el botón principal es LinkedIn. Con correo, "Escríbeme" (`mailto:`) y el correo como texto
-- [ ] Enlace de contacto en el banner, al lado de "Ver proyectos" y con menos peso
-- [ ] El contacto también cierra la página del caso: a un reclutador le puede llegar solo ese link
-- [ ] Pie con Cristian Díaz, el año, LinkedIn, GitHub y el código de esta página
-- [ ] Los links externos avisan que lo son al lector de pantalla
+- [x] Mientras no haya correo, el botón principal es LinkedIn. Con correo, "Escríbeme" (`mailto:`) y el correo como texto
+- [x] Enlace de contacto en el banner, al lado de "Ver proyectos" y con menos peso
+- [x] El contacto también cierra la página del caso: a un reclutador le puede llegar solo ese link
+- [x] Pie con Cristian Díaz, el año, LinkedIn, GitHub y el código de esta página
+- [x] Los links externos avisan que lo son al lector de pantalla
 
 **Listo cuando:** desde cualquier página se me puede escribir en dos toques.
+
+Notas de cierre:
+- **Archivos fuera de la lista:** `src/constants/profile.ts` (`SITE.year` y `SITE.sourceCode`, para mantener los datos fijos fuera de los componentes y evitar `new Date()` en tiempo de render con Cache Components) y `src/components/ui/{Button,TextLink}.tsx` (`<a>` para enlaces externos o `mailto:` y `externalLabel` opcional con `<span className="sr-only">`, siguiendo la regla 3 de `docs/ARQUITECTURA.md`).
+- El ancla es `#contacto` en los dos idiomas, tanto en el inicio como en el caso.
+- **Para F:** `Button` y `TextLink` ya soportan `externalLabel`; si se quiere extender el aviso de sitio externo a los repos y al test de SweetNest, basta con pasarles `content.contact.external`.
 
 ## Bloque E (Cristian): PDF
 

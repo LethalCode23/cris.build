@@ -1,9 +1,11 @@
 import { notFound } from "next/navigation";
 import { Hero } from "@/components/hero/Hero";
+import { Contact } from "@/components/layout/Contact";
+import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { Projects } from "@/components/projects/Projects";
 import { Resume } from "@/components/resume/Resume";
-import { HERO_MEDIA, PERSON, RESUME_PDF, SITE } from "@/constants/profile";
+import { CONTACT, HERO_MEDIA, PERSON, RESUME_PDF, SITE } from "@/constants/profile";
 import { getContent } from "@/lib/getContent";
 import { isLocale } from "@/lib/i18n";
 
@@ -14,27 +16,38 @@ export default async function Page({ params }: PageProps<"/[lang]">) {
   const content = getContent(lang);
 
   return (
-    <main>
-      <Hero
-        name={PERSON.name}
-        headline={content.headline}
-        hero={content.hero}
-        poster={HERO_MEDIA.poster}
-        video={HERO_MEDIA.video}
-        header={<Header lang={lang} brand={SITE.brand} nav={content.nav} floating />}
-      />
-      <Projects lang={lang} projects={content.projects} work={content.work} text={content.projectsSection} />
-      <Resume
-        lang={lang}
+    <>
+      <main>
+        <Hero
+          name={PERSON.name}
+          headline={content.headline}
+          hero={content.hero}
+          contactLabel={content.contact.link}
+          poster={HERO_MEDIA.poster}
+          video={HERO_MEDIA.video}
+          header={<Header lang={lang} brand={SITE.brand} nav={content.nav} floating />}
+        />
+        <Projects lang={lang} projects={content.projects} work={content.work} text={content.projectsSection} />
+        <Resume
+          lang={lang}
+          name={PERSON.fullName}
+          summary={content.summary}
+          experience={content.experience}
+          skills={content.skills}
+          education={content.education}
+          languages={content.languages}
+          pdf={RESUME_PDF[lang]}
+          text={content.resumeSection}
+        />
+        <Contact contact={CONTACT} text={content.contact} />
+      </main>
+      <Footer
         name={PERSON.fullName}
-        summary={content.summary}
-        experience={content.experience}
-        skills={content.skills}
-        education={content.education}
-        languages={content.languages}
-        pdf={RESUME_PDF[lang]}
-        text={content.resumeSection}
+        year={SITE.year}
+        contact={CONTACT}
+        sourceCode={SITE.sourceCode}
+        text={content.contact}
       />
-    </main>
+    </>
   );
 }

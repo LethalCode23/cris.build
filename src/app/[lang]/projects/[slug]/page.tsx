@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Contact } from "@/components/layout/Contact";
+import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { CaseStudy } from "@/components/projects/CaseStudy";
-import { PERSON, SITE } from "@/constants/profile";
+import { CONTACT, PERSON, SITE } from "@/constants/profile";
 import { getContent } from "@/lib/getContent";
 import { defaultLocale, isLocale, locales } from "@/lib/i18n";
 
@@ -37,7 +39,15 @@ export default async function Page({ params }: PageProps<"/[lang]/projects/[slug
       </div>
       <main>
         <CaseStudy project={project} text={content.projectsSection} backHref={`/${lang}#proyectos`} />
+        <Contact contact={CONTACT} text={content.contact} />
       </main>
+      <Footer
+        name={PERSON.fullName}
+        year={SITE.year}
+        contact={CONTACT}
+        sourceCode={SITE.sourceCode}
+        text={content.contact}
+      />
     </>
   );
 }

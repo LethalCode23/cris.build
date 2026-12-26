@@ -215,3 +215,17 @@ regenera `next dev`), `DESIGN.md`, `docs/README.md` (índice), `docs/ARQUITECTUR
 - El botón del PDF se probó con un archivo temporal. No aparece hasta que `RESUME_PDF` tenga la ruta (bloque E, DT-002).
 - Verificado en Chrome a 360, 375, 768, 1280 y 1920 px en los dos idiomas: sin scroll horizontal ni textos cortados. Lint y
   build limpios.
+
+---
+
+## 2026-12-26 — Hoja de vida, bloque D (Antigravity)
+
+- Sección `#contacto` (`layout/Contact.tsx`) y pie de página (`layout/Footer.tsx`) al cierre del inicio y de la página del
+  caso. Mientras `CONTACT.email` no esté definido, el botón principal abre LinkedIn; cuando exista, pasa a "Escríbeme"
+  (`mailto:`) junto al correo como texto seleccionable.
+- Enlace `Contacto` (`TextLink` a `#contacto`) en el banner al lado de "Ver proyectos", con menor peso visual y ≥ 44 px.
+- Pie con `Cristian Díaz · 2026`, LinkedIn, GitHub y el código del sitio (`SITE.year` y `SITE.sourceCode` en
+  `constants/profile.ts`).
+- `ui/Button` y `ui/TextLink` usan `<a>` para URLs externas o `mailto:` y aceptan `externalLabel` para anunciar `(sitio externo)`
+  / `(external site)` al lector de pantalla con `sr-only`.
+- Verificado: `npm run lint`, `npm run build` y HTML prerenderizado en `/es`, `/en` y `/[lang]/projects/sweetnest` sin errores.

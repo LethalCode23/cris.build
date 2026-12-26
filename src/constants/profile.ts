@@ -12,6 +12,8 @@ export const PERSON = {
 
 export const SITE = {
   brand: "cris.build",
+  year: 2026,
+  sourceCode: "https://github.com/LethalCode23/cris.build",
 } as const;
 
 /** Sin `email`, el contacto principal es LinkedIn. */
