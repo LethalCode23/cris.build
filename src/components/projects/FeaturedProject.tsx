@@ -13,7 +13,7 @@ type Props = {
 
 /** Proyecto destacado: qué es, la jugada principal con su pizarra, el link al caso y el código. */
 export function FeaturedProject({ project, text, caseHref }: Props) {
-  const { mainPlay, stack } = project;
+  const { mainPlay, mainStack } = project;
 
   return (
     <article className="grid gap-10 rounded-panel border border-border bg-surface p-6 sm:p-10 lg:grid-cols-2 lg:items-center lg:gap-16 lg:p-14">
@@ -30,7 +30,7 @@ export function FeaturedProject({ project, text, caseHref }: Props) {
         <p className="mt-2 max-w-[45ch]">{mainPlay.result}</p>
 
         <p className="mt-8 max-w-[45ch] text-[16px] text-muted">
-          {[...stack.backend, ...stack.frontend].join(", ")}
+          {mainStack.join(", ")}
         </p>
 
         <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">

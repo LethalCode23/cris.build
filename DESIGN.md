@@ -35,7 +35,7 @@ Solo modo oscuro.
 ## Degradado
 
 Uno solo en toda la página: `bg-hero`, detrás de la foto. No va en textos, botones ni tarjetas.
-Sus cortes (`brand` 0 %, `brand-deep` 62 %, `brand-night` 100 %) son los del fondo del video: el video ocupa el alto del panel y a los lados no se nota el corte.
+Sus cortes (`brand` 0 %, `brand-deep` 62 %, `brand-night` 100 %) son los del fondo del video: el video ocupa el alto del panel y, desde `lg`, sus bordes se funden con una máscara para que no se note el corte.
 
 ## Vidrio
 

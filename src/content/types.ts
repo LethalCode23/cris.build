@@ -148,6 +148,8 @@ export type Project = {
   slug: string;
   repos: { label: string; href: string }[];
   stack: { frontend: string[]; backend: string[] };
+  /** Las que se ven en la tarjeta del inicio. La lista completa va en el caso. */
+  mainStack: string[];
   /** Los dos idiomas son obligatorios: si falta uno, TypeScript no compila. */
   text: Record<Locale, ProjectText>;
 };

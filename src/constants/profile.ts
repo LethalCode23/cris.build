@@ -16,10 +16,10 @@ export const LINKS = {
     "https://github.com/LethalCode23/SweetNestApp/blob/main/src/test/java/com/dh/demo/ReservasConcurrencyTests.java",
 } as const;
 
-/** Video del banner: 1280×720, 4,08 s, sin audio. El poster es su último fotograma. */
+/** Video del banner: 1920×1080, 4,08 s, sin audio. El poster es su último fotograma. */
 export const HERO_MEDIA = {
   video: "/hero/hero.mp4",
   poster: "/hero/hero-poster.webp",
-  width: 1280,
-  height: 720,
+  width: 1920,
+  height: 1080,
 } as const;

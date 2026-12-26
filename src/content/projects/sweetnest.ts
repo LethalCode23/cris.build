@@ -12,6 +12,7 @@ export const sweetnest = {
     frontend: ["React", "Vite", "Material UI", "React Hook Form", "Yup"],
     backend: ["Java", "Spring Boot"],
   },
+  mainStack: ["Java", "Spring Boot", "React"],
   text: {
     es: {
       title: "SweetNest",

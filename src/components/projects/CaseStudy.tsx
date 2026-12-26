@@ -53,31 +53,40 @@ export function CaseStudy({ project, text, backHref }: Props) {
         <h3 className={`mt-6 ${labelClass}`}>{labels.problem}</h3>
         <p className="mt-1 max-w-[45ch]">{mainPlay.problem}</p>
 
-        <PlayBoard board={text.board} className="mt-8 max-w-[760px]" />
+        {/* Desde lg, la pizarra y su explicación se ven juntas. */}
+        <div className="mt-8 grid gap-10 lg:grid-cols-2 lg:items-start lg:gap-16">
+          <PlayBoard board={text.board} className="max-w-[760px]" />
 
-        <h3 className={`mt-10 ${labelClass}`}>{labels.steps}</h3>
-        <ol className="mt-3 grid max-w-[45ch] gap-3">
-          {mainPlay.steps.map((step, i) => (
-            <li key={step} className="flex gap-4">
-              <span aria-hidden="true" className="w-4 shrink-0 font-semibold text-muted">
-                {i + 1}
-              </span>
-              <span className="min-w-0">{step}</span>
-            </li>
-          ))}
-        </ol>
-
-        <h3 className={`mt-10 ${labelClass}`}>{labels.result}</h3>
-        <p className="mt-1 max-w-[45ch] font-semibold">{mainPlay.result}</p>
-
-        {mainPlay.proof && (
-          <>
-            <h3 className={`mt-10 ${labelClass}`}>{labels.proof}</h3>
-            <div className="max-w-[45ch]">
-              <TextLink href={mainPlay.proof.href}>{mainPlay.proof.label}</TextLink>
+          <div className="grid gap-10">
+            <div>
+              <h3 className={labelClass}>{labels.steps}</h3>
+              <ol className="mt-3 grid max-w-[45ch] gap-3">
+                {mainPlay.steps.map((step, i) => (
+                  <li key={step} className="flex gap-4">
+                    <span aria-hidden="true" className="w-4 shrink-0 font-semibold text-muted">
+                      {i + 1}
+                    </span>
+                    <span className="min-w-0">{step}</span>
+                  </li>
+                ))}
+              </ol>
             </div>
-          </>
-        )}
+
+            <div>
+              <h3 className={labelClass}>{labels.result}</h3>
+              <p className="mt-1 max-w-[45ch] font-semibold">{mainPlay.result}</p>
+            </div>
+
+            {mainPlay.proof && (
+              <div>
+                <h3 className={labelClass}>{labels.proof}</h3>
+                <div className="max-w-[45ch]">
+                  <TextLink href={mainPlay.proof.href}>{mainPlay.proof.label}</TextLink>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
       </section>
 
       {next && (
