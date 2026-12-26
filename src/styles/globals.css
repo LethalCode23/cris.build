@@ -321,6 +321,14 @@
   opacity: 0;
 }
 
+/*
+ * Antes de hidratar, los trazos esperan ocultos para no verse dibujados y borrarse. Usa el data-intro de
+ * lib/heroIntro.ts: sin JS no existe, con movimiento reducido es "done" y, si el JS falla, pasa a "done" a los 6 s.
+ */
+[data-intro="waiting"] [data-play-board]:not([data-play-state]) [data-play-stroke] {
+  opacity: 0;
+}
+
 [data-play-board][data-play-state="playing"] [data-play-stroke] {
   animation: play-stroke-draw var(--play-duration) cubic-bezier(0.22, 1, 0.36, 1) var(--play-delay) both;
 }

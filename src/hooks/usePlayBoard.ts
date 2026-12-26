@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, type CSSProperties, type RefObject } from "react";
+import { useLayoutEffect, useRef, type CSSProperties, type RefObject } from "react";
 
 /**
  * Todos los tiempos de la pizarra (docs/planes/en-curso/proyectos.md → Bloque D).
@@ -35,7 +35,8 @@ const VISIBILITY_THRESHOLD = 0.3;
 export function usePlayBoard(boardRef: RefObject<SVGSVGElement | null>): CSSProperties {
   const playedRef = useRef(false);
 
-  useEffect(() => {
+  // Antes de pintar: al navegar dentro del sitio, la pizarra no debe verse dibujada y borrarse después.
+  useLayoutEffect(() => {
     const svg = boardRef.current;
     if (!svg || playedRef.current) return;
 
@@ -69,6 +70,8 @@ export function usePlayBoard(boardRef: RefObject<SVGSVGElement | null>): CSSProp
     return () => {
       observer.disconnect();
       clearTimeout(doneTimer);
+      // Next conserva la página al salir: si quedara en "playing", el dibujo se repetiría al volver.
+      if (playedRef.current) svg.setAttribute("data-play-state", "done");
     };
   }, [boardRef]);
 

@@ -185,6 +185,8 @@ Notas de cierre:
 - `PlayBoard` pasa a `"use client"` (único componente de cliente de proyectos) y cada instancia observa su propio `<svg>` con `IntersectionObserver` (`threshold: 0.3`).
 - Secuencia de 1560 ms en `hooks/usePlayBoard.ts`: ambas reservas salen casi a la par (0 y 80 ms); la primera entra a la unidad y dibuja el círculo verde (600–960 ms), mientras la segunda frena frente al bloqueo (`stroke-dashoffset: 20.7`), rebota y cierra con los dos trazos de la equis roja (1240–1560 ms).
 - Sin JS no existe `data-play-state` en el SSR y el SVG aparece completo; con `prefers-reduced-motion` pasa directo a `done` sin ocultar ni animar trazos. Los textos, los puntos de origen y la cancha nunca esperan a la animación.
+- **Ajuste (Claude, 2026-12-25):** con JS lento la pizarra se veía dibujada y se borraba antes de animarse, y si se salía a
+  mitad del dibujo se repetía al volver. Los dos casos se reprodujeron y quedaron corregidos.
 
 ## Bloque E (Antigravity): revisión
 
