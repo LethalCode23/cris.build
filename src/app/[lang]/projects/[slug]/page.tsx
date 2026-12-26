@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/projects/[
   const project = getContent(lang).projects.find((p) => p.slug === slug);
   if (!project) return {};
   return {
-    title: `${project.title} · ${PERSON.name}`,
+    title: `${project.title} · ${PERSON.fullName}`,
     description: project.summary,
     alternates: { languages: Object.fromEntries(locales.map((l) => [l, `/${l}/projects/${slug}`])) },
   };

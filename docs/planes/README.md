@@ -14,7 +14,9 @@ Al terminar un plan: `git mv` a `completados/`, actualizar esta tabla y anotar e
 ## Índice (actualizado 2026-12-26)
 
 ### En curso
-_(ninguno)_
+| Plan | Qué falta |
+|---|---|
+| [`hoja-de-vida.md`](en-curso/hoja-de-vida.md) | A ✅. Sigue B (Antigravity), después de la revisión de Cristian. El correo y los otros trabajos no frenan |
 
 ### Pendientes
 _(ninguno)_

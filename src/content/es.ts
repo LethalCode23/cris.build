@@ -3,15 +3,15 @@ import type { SiteContent } from "./types";
 // Fuente: docs/PERFIL.md → "Publicable". No agregar nada que no esté allá.
 export const es = {
   profile: {
-    role: "Desarrollador backend",
+    role: "Desarrollador backend y móvil",
     location: "Colombia",
     experience: "5 años en software empresarial, desde septiembre de 2021",
-    specialty: "Java con Spring Boot y .NET",
+    specialty: "Java, .NET y Android",
     interests: "Fútbol y videojuegos",
   },
   headline: "Construyo sistemas empresariales y te cuento por qué los hice así.",
   summary:
-    "Ingeniero de sistemas con 5 años de experiencia en software empresarial. Empecé con aplicaciones web y móviles, y hoy trabajo en sistemas transaccionales y de logística. Mi fuerte son las APIs con Java y .NET, y también desarrollo aplicaciones nativas para Android.",
+    "Ingeniero de sistemas con 5 años de experiencia en software empresarial. Construyo APIs con Java y .NET, y módulos nativos de Android que siguen funcionando sin internet. Hoy trabajo en sistemas transaccionales y de logística.",
   nav: {
     label: "Principal",
     home: "cris.build, inicio",
@@ -27,7 +27,7 @@ export const es = {
         id: "profile",
         name: "Perfil",
         left: [
-          { label: "Posición", value: "Desarrollador backend" },
+          { label: "Posición", value: "Desarrollador backend y móvil" },
           { label: "Ubicación", value: "Colombia" },
         ],
         right: [
@@ -39,11 +39,11 @@ export const es = {
         id: "game",
         name: "Juego",
         left: [
-          { label: "Fuertes", value: "Java con Spring Boot y .NET" },
+          { label: "Fuertes", value: "Java, .NET y Android" },
           { label: "Datos", value: "SQL Server, MySQL y Sybase" },
         ],
         right: [
-          { label: "También", value: "Android con Kotlin" },
+          { label: "También", value: "APIs, sincronización y nube" },
           // Apunta a la sección de proyectos hasta que exista la página del caso.
           { label: "Mejor jugada", value: "SweetNest", href: "#proyectos" },
         ],
@@ -70,6 +70,12 @@ export const es = {
       accepted: "Se guarda",
       rejected: "Se rechaza",
     },
+    work: {
+      title: "Trabajo en empresas",
+      note: "Código privado: cuento la solución, no los detalles de la empresa.",
+      problem: "Problema",
+      solution: "Solución",
+    },
     caseStudy: {
       role: "Mi parte",
       stack: "Tecnologías",
@@ -82,6 +88,37 @@ export const es = {
       back: "Volver a proyectos",
     },
   },
+  resumeSection: {
+    title: "Hoja de vida",
+    downloadPdf: "Descargar PDF",
+    present: "hoy",
+    experience: "Experiencia",
+    stack: "Tecnologías",
+    skills: "Habilidades",
+    education: "Estudios",
+    languages: "Idiomas",
+  },
+  contact: {
+    title: "¿Tienes un sistema o una app por construir? Hablemos.",
+    link: "Contacto",
+    emailCta: "Escríbeme",
+    linkedin: "LinkedIn",
+    github: "GitHub",
+    sourceCode: "Código de esta página",
+    external: "sitio externo",
+  },
+  work: [
+    {
+      id: "offline-sales",
+      title: "Autoventa y entregas sin internet",
+      company: "Incubadora Santander (Kikes)",
+      period: "2026",
+      problem: "En ruta no siempre hay señal, y la venta no puede esperar.",
+      solution: "Todo se guarda primero en el celular y se envía cuando vuelve la señal. Cada registro lleva un identificador único, así que el servidor no lo duplica si llega dos veces.",
+      role: "Lo hice solo.",
+      stack: ["Java", "Android", "Room", "Retrofit"],
+    },
+  ],
   experience: [
     {
       company: "Incubadora Santander (Kikes)",
@@ -89,6 +126,8 @@ export const es = {
       start: "2026-07",
       summary:
         "Desarrollo y mantengo sistemas transaccionales, de logística y de operación masiva, e integro servicios en la nube.",
+      achievement:
+        "Construí solo los módulos de autoventa y entregas de una app nativa de Android. Permiten vender y entregar sin internet, y envían los datos cuando vuelve la señal, sin duplicarlos.",
       stack: [".NET (C#)", "Java", "Kotlin", "Android Studio", "Google Cloud Platform", "SQL Server", "Sybase", "Git", "GitLab"],
     },
     {
@@ -112,12 +151,29 @@ export const es = {
     },
   ],
   education: [
-    { title: "Ingeniero de Sistemas" },
-    { title: "Tecnólogo en Análisis y Desarrollo de Sistemas de Información" },
+    {
+      title: "Ingeniero de Sistemas",
+      institution: "UNICIENCIA, Bucaramanga",
+      period: "2022 – 2025",
+    },
+    {
+      title: "Professional Developer",
+      institution: "Digital House",
+      period: "2026",
+    },
+    {
+      title: "Tecnólogo en Análisis y Desarrollo de Sistemas de Información",
+      institution: "SENA",
+      period: "2020 – 2022",
+    },
+    {
+      title: "Desarrollo de aplicaciones móviles con Android y Java, 80 horas",
+      institution: "SENA",
+    },
   ],
   languages: [
     { name: "Español", level: "Nativo" },
-    { name: "Inglés", level: "B1" },
+    { name: "Inglés", level: "B1, en curso en la UIS" },
   ],
   skills: [
     { area: "Backend", items: ["Java (Spring Boot)", ".NET (C#)", "Node.js", "PHP (Laravel)"] },

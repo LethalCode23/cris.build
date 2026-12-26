@@ -1,8 +1,8 @@
 import type { Locale } from "@/lib/i18n";
 
 /**
- * Forma del contenido. Lo que en docs/PERFIL.md está como [PENDIENTE] no tiene campo aquí
- * (logros, institución y año de grado): agregarlo cuando exista el dato.
+ * Forma del contenido. Un campo opcional sin dato se omite: `getContent` rechaza los vacíos,
+ * los `undefined` y lo que en docs/PERFIL.md está como [PENDIENTE].
  */
 
 /** "AAAA-MM". */
@@ -49,6 +49,14 @@ export type ProjectsContent = {
   cta: string;
   code: string;
   board: PlayBoardContent;
+  /** Trabajos en empresas, debajo de los proyectos. */
+  work: {
+    title: string;
+    /** Aclara que el código es privado. */
+    note: string;
+    problem: string;
+    solution: string;
+  };
   caseStudy: {
     role: string;
     stack: string;
@@ -73,6 +81,50 @@ export type PlayBoardContent = {
   rejected: string;
 };
 
+/**
+ * Un trabajo hecho en una empresa. Solo la solución en palabras: nunca código, nombres internos, clientes ni cifras.
+ * Entra a la lista cuando tenga todos los campos.
+ */
+export type WorkItem = {
+  id: string;
+  title: string;
+  company: string;
+  period: string;
+  problem: string;
+  solution: string;
+  /** Mi parte. */
+  role: string;
+  /** Máximo cuatro. */
+  stack: string[];
+};
+
+/** Textos fijos de la hoja de vida. */
+export type ResumeContent = {
+  title: string;
+  downloadPdf: string;
+  /** Fin de un trabajo actual: "hoy". */
+  present: string;
+  experience: string;
+  stack: string;
+  skills: string;
+  education: string;
+  languages: string;
+};
+
+/** Textos fijos del contacto y el pie. Los datos están en `constants/profile.ts`. */
+export type ContactContent = {
+  title: string;
+  /** Enlace del banner al contacto. */
+  link: string;
+  /** Botón que abre el correo. */
+  emailCta: string;
+  linkedin: string;
+  github: string;
+  sourceCode: string;
+  /** Aviso para lectores de pantalla en los enlaces que salen de la página. */
+  external: string;
+};
+
 export type Experience = {
   company: string;
   role: string;
@@ -80,6 +132,8 @@ export type Experience = {
   /** Sin `end` = trabajo actual. */
   end?: YearMonth;
   summary: string;
+  /** Si existe, se muestra en lugar de `summary`. */
+  achievement?: string;
   /** Aclaración del periodo, si la hay. */
   note?: string;
   stack: string[];
@@ -87,6 +141,8 @@ export type Experience = {
 
 export type Education = {
   title: string;
+  institution?: string;
+  period?: string;
 };
 
 export type SpokenLanguage = {
@@ -112,6 +168,10 @@ export type SiteContent = {
   nav: NavContent;
   hero: HeroContent;
   projectsSection: ProjectsContent;
+  resumeSection: ResumeContent;
+  contact: ContactContent;
+  /** El más reciente, primero. */
+  work: WorkItem[];
   experience: Experience[];
   education: Education[];
   languages: SpokenLanguage[];

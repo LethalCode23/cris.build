@@ -178,3 +178,16 @@ regenera `next dev`), `DESIGN.md`, `docs/README.md` (índice), `docs/ARQUITECTUR
 - Cristian confirmó que todo quedó bien en su revisión y que la animación de la pizarra se queda. El plan pasa a
   [`planes/completados/proyectos.md`](./planes/completados/proyectos.md).
 - Siguen abiertas DT-005 (`#hoja-de-vida` no existe) y DT-008 (enlace publicado de SweetNest).
+
+---
+
+## 2026-12-26 — Hoja de vida, bloque A (Claude)
+
+- Plan [`hoja-de-vida.md`](./planes/en-curso/hoja-de-vida.md) en curso.
+- Ajustes de Proyectos: los bordes del video se funden con el fondo, la pizarra del caso queda al lado de los movimientos
+  desde `lg` y la tarjeta del inicio muestra solo Java, Spring Boot y React.
+- Rol nuevo, "Desarrollador backend y móvil", con el resumen y los datos de Juego. Apellido en los títulos de página.
+- Contenido en es y en para lo que sigue: logro en Kikes, estudios, primer trabajo en empresas, hoja de vida y contacto.
+  `CONTACT` en `constants/profile.ts` y `formatMonth` en `lib/dates.ts`.
+- Verificado en Chrome a 360, 375, 768, 1280 y 1920 px en los dos idiomas: sin scroll horizontal ni textos cortados. Lint y
+  build limpios.

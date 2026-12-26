@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
   const content = getContent(lang);
   return {
     metadataBase: productionHost ? new URL(`https://${productionHost}`) : undefined,
-    title: `${PERSON.name} · ${content.profile.role}`,
+    title: `${PERSON.fullName} · ${content.profile.role}`,
     description: content.headline,
   };
 }
