@@ -22,8 +22,11 @@ export const CONTACT: { email?: string; linkedin: string; github: string } = {
   github: "https://github.com/LethalCode23",
 };
 
-/** PDF de la hoja de vida por idioma, en `public/cv/` (DT-002). Sin ruta, el botón de descarga no aparece. */
-export const RESUME_PDF: Partial<Record<Locale, string>> = {};
+/** PDF de la hoja de vida por idioma. Los genera `npm run cv`. Sin ruta, el botón de descarga no aparece. */
+export const RESUME_PDF: Partial<Record<Locale, string>> = {
+  es: "/cv/cristian-diaz-es.pdf",
+  en: "/cv/cristian-diaz-en.pdf",
+};
 
 export const LINKS = {
   sweetNestUi: "https://github.com/LethalCode23/SweetNestUI",
