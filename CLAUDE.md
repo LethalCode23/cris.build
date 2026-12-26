@@ -98,3 +98,4 @@ docs/planes/
 - `docs/BITACORA.md`: registro cronológico · `docs/planes/`: planes por estado (ver arriba)
 - `docs/DEUDA_TECNICA.md`: bugs y pendientes, abiertos y resueltos
 - `docs/PERFIL.md`: datos de Cristian (local, en `.gitignore`)
+- `docs/LOGROS.md`: plan de logros y notas privadas (local, en `.gitignore`; nunca se sube ni se copia)

@@ -65,6 +65,7 @@ export function Resume({ lang, name, summary, experience, skills, education, lan
                         {[item.institution, item.period].filter(Boolean).join(", ")}
                       </p>
                     )}
+                    {item.note && <p className="mt-1 text-[16px] leading-[1.4] text-muted">{item.note}</p>}
                   </li>
                 ))}
               </ul>

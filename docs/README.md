@@ -13,6 +13,7 @@ Documentación del portafolio. El README principal está en la [raíz del reposi
 Las reglas estables del proyecto y el flujo de planes están en [`CLAUDE.md`](../CLAUDE.md).
 
 `PERFIL.md` (datos de Cristian, fuente de `src/content/`) es local: está en `.gitignore` y no se sube.
+`LOGROS.md` (plan de logros y notas privadas) tampoco se sube.
 
 ## Convenciones
 

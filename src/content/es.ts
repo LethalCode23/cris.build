@@ -71,8 +71,8 @@ export const es = {
       rejected: "Se rechaza",
     },
     work: {
-      title: "Trabajo en empresas",
-      note: "Código privado: cuento la solución, no los detalles de la empresa.",
+      title: "Más trabajos",
+      note: "Código privado: cuento la solución, no los detalles.",
       problem: "Problema",
       solution: "Solución",
     },
@@ -118,6 +118,56 @@ export const es = {
       role: "Lo hice solo.",
       stack: ["Java", "Android", "Room", "Retrofit"],
     },
+    {
+      id: "poultry-costing",
+      title: "Del galpón al costo de cada huevo",
+      company: "Proyecto personal, en equipo",
+      period: "2026",
+      problem: "El costo real de un huevo sale de juntar alimento, mortalidad, producción y costos de todo el mes.",
+      solution: "Pasé a Java y Spring Boot un sistema en Python: mismas reglas de negocio, con arquitectura por capas, acceso seguro y más de 400 pruebas automáticas.",
+      role: "Arquitecto y desarrollador, en un equipo con un contador y otro ingeniero.",
+      stack: ["Java", "Spring Boot", "PostgreSQL", "React"],
+    },
+    {
+      id: "warehouse",
+      title: "Un pedido, dos sectores, dos personas",
+      company: "Somic S.A.S.",
+      period: "2024 – 2026",
+      problem: "En una bodega grande, una sola persona recorriendo todos los sectores por un pedido pierde tiempo y se equivoca más.",
+      solution: "Al guardar el pedido, el sistema lo divide por sectores, busca quién trabaja en cada uno ese día y le asigna su parte. Después se empaca, se despacha y se factura.",
+      role: "Lo diseñé, lo construí y acompañé la puesta en marcha.",
+      stack: ["Android", "GeneXus", "Node.js", "SQL Server"],
+    },
+    {
+      id: "asset-inventory",
+      title: "Qué hay, dónde está y quién responde",
+      company: "Uniciencia",
+      period: "2024",
+      problem: "Una universidad con varias sedes necesita saber qué tiene, dónde está y quién responde por cada cosa.",
+      solution: "Una app nativa de Android y su API para registrar cada activo con su sede, dependencia y responsable, pasarlo de una persona a otra, ver su historial y sacar los reportes en Excel.",
+      role: "Lo hice solo. Fue mi primer sistema completo.",
+      stack: ["Java", "Android", "PHP", "Slim"],
+    },
+    {
+      id: "degree-project",
+      title: "Cerrar la puerta sin cambiar la casa",
+      company: "Proyecto de grado, Uniciencia",
+      period: "2024",
+      problem: "El sistema con el que los estudiantes de Derecho manejan sus procesos necesitaba funciones nuevas y más seguridad.",
+      solution: "Investigué sus puntos débiles y los corregí: contraseñas protegidas, recuperación por correo y bloqueo del usuario tras varios intentos fallidos. También construí lo que pidió el área administrativa.",
+      role: "La investigación, las correcciones y las funciones nuevas.",
+      stack: ["Java", "JSF"],
+    },
+    {
+      id: "requests",
+      title: "Las solicitudes, fuera del correo",
+      company: "Uniciencia",
+      period: "2024",
+      problem: "Las solicitudes llegaban por correo.",
+      solution: "Adapté Faveo, un sistema open source, a las reglas de la universidad. Cada persona ve solo los temas que le corresponden según su vínculo, y puede escribir de forma anónima.",
+      role: "Los cambios al código, al modelo de datos y a la interfaz.",
+      stack: ["PHP", "Laravel", "MySQL"],
+    },
   ],
   experience: [
     {
@@ -126,8 +176,9 @@ export const es = {
       start: "2026-07",
       summary:
         "Desarrollo y mantengo sistemas transaccionales, de logística y de operación masiva, e integro servicios en la nube.",
-      achievement:
+      achievements: [
         "Construí solo los módulos de autoventa y entregas de una app nativa de Android. Permiten vender y entregar sin internet, y envían los datos cuando vuelve la señal, sin duplicarlos.",
+      ],
       stack: ["Java", "Android", ".NET", "SQL Server", "Google Cloud"],
     },
     {
@@ -137,7 +188,12 @@ export const es = {
       end: "2026-07",
       summary:
         "Aplicaciones web y móviles empresariales sobre arquitecturas orientadas a servicios y soluciones low-code, en equipos ágiles.",
-      stack: ["Java", "Node.js", "JavaScript", "GeneXus (Web y Mobile)", "SQL Server"],
+      achievements: [
+        "Diseñé y construí la operación de bodega de un ERP para distribuidoras de medicamentos: recepción, alistamiento, empaque y despacho desde el celular.",
+        "El sistema divide cada pedido por sectores y asigna cada parte al auxiliar que trabaja en ese sector ese día.",
+        "Fui el responsable técnico de la salida en vivo en uno de los clientes: revisé los datos, hice pruebas y resolví las novedades en el momento.",
+      ],
+      stack: ["Android", "GeneXus", "Node.js", "SQL Server", "JavaScript"],
     },
     {
       company: "Uniciencia",
@@ -147,6 +203,10 @@ export const es = {
       summary:
         "Sistemas de información, plataformas web y aplicaciones móviles nativas para la gestión académica y administrativa.",
       note: "Aprendiz SENA hasta enero de 2022 y contratación directa desde entonces.",
+      achievements: [
+        "Construí solo el sistema de inventario de activos de la universidad, con app nativa de Android y API propia: qué hay en cada sede, quién responde por cada activo, su historial y los reportes en Excel.",
+        "Adapté Faveo, un sistema open source de tickets, para recibir las solicitudes que antes llegaban por correo.",
+      ],
       stack: ["Java", "Kotlin", "PHP", "Laravel", "MySQL"],
     },
   ],
@@ -155,6 +215,7 @@ export const es = {
       title: "Ingeniero de Sistemas",
       institution: "UNICIENCIA, Bucaramanga",
       period: "2022 – 2025",
+      note: "Proyecto de grado: seguridad y nuevas funciones para el sistema del área de Derecho.",
     },
     {
       title: "Professional Developer",
@@ -176,10 +237,10 @@ export const es = {
     { name: "Inglés", level: "B1, en curso en la UIS" },
   ],
   skills: [
-    { area: "Backend", items: ["Java (Spring Boot)", ".NET (C#)", "Node.js", "PHP (Laravel)"] },
+    { area: "Backend", items: ["Java (Spring Boot)", ".NET (C#)", "Node.js", "PHP (Laravel, Slim)"] },
     { area: "Móvil", items: ["Android nativo con Kotlin y Java", "GeneXus Mobile"] },
-    { area: "Bases de datos", items: ["SQL Server", "Sybase", "MySQL", "MariaDB"] },
-    { area: "Arquitectura", items: ["APIs REST", "Clean Architecture", "Hexagonal", "MVC", "Microservicios"] },
+    { area: "Bases de datos", items: ["SQL Server", "Sybase", "MySQL", "MariaDB", "PostgreSQL"] },
+    { area: "Arquitectura", items: ["APIs REST", "Clean Architecture", "Hexagonal", "MVC", "Microservicios", "Seguridad (JWT, permisos por perfil, protección de contraseñas)"] },
     { area: "Nube y versiones", items: ["Google Cloud Platform", "Git", "GitLab", "GitHub", "GitFlow"] },
     { area: "Frontend", items: ["Angular", "TypeScript", "JavaScript", "React"] },
   ],

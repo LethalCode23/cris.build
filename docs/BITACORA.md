@@ -252,3 +252,13 @@ regenera `next dev`), `DESIGN.md`, `docs/README.md` (índice), `docs/ARQUITECTUR
 - Cristian confirmó que todo quedó bien en su revisión. El plan pasa a
   [`planes/completados/hoja-de-vida.md`](./planes/completados/hoja-de-vida.md).
 - Siguen abiertas DT-004 (favicon e imagen para compartir), DT-008 (enlace publicado de SweetNest) y DT-009 (datos que faltan).
+
+---
+
+## 2026-12-26 — Logros, bloque A (Claude)
+
+- El plan está en `docs/LOGROS.md`, que es local y va en `.gitignore` porque también tiene notas privadas.
+- Cada trabajo admite de uno a tres logros (`achievements`), que reemplazan al resumen. Con más de tres, el build falla.
+- Logros en los dos trabajos anteriores y cinco trabajos nuevos en la lista, que ahora se llama "Más trabajos".
+- Habilidades: PostgreSQL, Slim y seguridad. Estudios: nota del proyecto de grado.
+- Los PDF todavía salen con los datos anteriores: se regeneran en el bloque C.

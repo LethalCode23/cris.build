@@ -48,10 +48,12 @@ function render(lang) {
 
   const experience = content.experience.map((item) => {
     const end = item.end ? formatMonth(item.end, lang) : text.present;
+    const points = item.achievements ?? [item.summary];
     return `<article>
       <h3>${esc(item.role)}</h3>
       <p class="meta">${esc(item.company)} · ${formatMonth(item.start, lang)} – ${esc(end)}</p>
-      <p>${esc(item.achievement ?? item.summary)}${item.note ? ` ${esc(item.note)}` : ""}</p>
+      ${points.length > 1 ? `<ul>${points.map((point) => `<li>${esc(point)}</li>`).join("")}</ul>` : `<p>${esc(points[0])}</p>`}
+      ${item.note ? `<p>${esc(item.note)}</p>` : ""}
       <p class="meta">${esc(text.stack)}: ${esc(item.stack.join(", "))}</p>
     </article>`;
   });
@@ -71,7 +73,7 @@ function render(lang) {
 
   const education = content.education.map((item) => {
     const place = [item.institution, item.period].filter(Boolean).join(", ");
-    return `<p><strong>${esc(item.title)}</strong>${place ? ` · ${esc(place)}` : ""}</p>`;
+    return `<p><strong>${esc(item.title)}</strong>${place ? ` · ${esc(place)}` : ""}${item.note ? `. ${esc(item.note)}` : ""}</p>`;
   });
 
   const languages = content.languages.map((item) => `${esc(item.name)}: ${esc(item.level)}`).join(" · ");
@@ -94,6 +96,7 @@ function render(lang) {
   a { color: #1b48b8; text-decoration: none; }
   .role { margin-top: 2pt; font-size: 12pt; font-weight: 600; }
   .meta { color: #4a5568; }
+  ul { padding-left: 11pt; }
   .list p + p { margin-top: 2pt; }
 </style>
 </head>

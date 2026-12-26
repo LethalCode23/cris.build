@@ -49,7 +49,7 @@ export type ProjectsContent = {
   cta: string;
   code: string;
   board: PlayBoardContent;
-  /** Trabajos en empresas, debajo de los proyectos. */
+  /** Los otros trabajos, debajo de los proyectos. */
   work: {
     title: string;
     /** Aclara que el código es privado. */
@@ -82,12 +82,14 @@ export type PlayBoardContent = {
 };
 
 /**
- * Un trabajo hecho en una empresa. Solo la solución en palabras: nunca código, nombres internos, clientes ni cifras.
+ * Un trabajo hecho en una empresa, o un proyecto personal con código privado.
+ * Solo la solución en palabras: nunca código, nombres internos, clientes ni cifras.
  * Entra a la lista cuando tenga todos los campos.
  */
 export type WorkItem = {
   id: string;
   title: string;
+  /** La empresa, o de quién es el proyecto: "Proyecto personal, en equipo". */
   company: string;
   period: string;
   problem: string;
@@ -132,8 +134,8 @@ export type Experience = {
   /** Sin `end` = trabajo actual. */
   end?: YearMonth;
   summary: string;
-  /** Si existe, se muestra en lugar de `summary`. */
-  achievement?: string;
+  /** De uno a tres. Si existen, se muestran en lugar de `summary`. */
+  achievements?: string[];
   /** Aclaración del periodo, si la hay. */
   note?: string;
   /** Máximo cinco. La lista completa va en el PDF. */
@@ -144,6 +146,8 @@ export type Education = {
   title: string;
   institution?: string;
   period?: string;
+  /** Una frase, por ejemplo del proyecto de grado. */
+  note?: string;
 };
 
 export type SpokenLanguage = {

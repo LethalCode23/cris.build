@@ -7,6 +7,9 @@ import { locales, type Locale } from "./i18n";
 const site: Record<Locale, SiteContent> = { es, en };
 const projects: Project[] = [sweetnest];
 
+/** Logros por trabajo: con más, la hoja de vida deja de leerse rápido. */
+const MAX_ACHIEVEMENTS = 3;
+
 export type LocalizedProject = Omit<Project, "text"> & ProjectText;
 
 export type Content = SiteContent & { projects: LocalizedProject[] };
@@ -26,6 +29,11 @@ export function getContent(locale: Locale): Content {
     projects: projects.map(({ text, ...project }) => ({ ...project, ...text[locale] })),
   };
   validateContent(content, locale);
+  for (const { company, achievements = [] } of content.experience) {
+    if (achievements.length > MAX_ACHIEVEMENTS) {
+      throw new Error(`Contenido inválido: "${company}" tiene ${achievements.length} logros (${locale}) y el máximo es ${MAX_ACHIEVEMENTS}`);
+    }
+  }
   return content;
 }
 

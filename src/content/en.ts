@@ -70,8 +70,8 @@ export const en = {
       rejected: "Rejected",
     },
     work: {
-      title: "Work for companies",
-      note: "Private code: I explain the solution, not the company's details.",
+      title: "More work",
+      note: "Private code: I explain the solution, not the details.",
       problem: "Problem",
       solution: "Solution",
     },
@@ -117,6 +117,56 @@ export const en = {
       role: "I built it on my own.",
       stack: ["Java", "Android", "Room", "Retrofit"],
     },
+    {
+      id: "poultry-costing",
+      title: "From the henhouse to the cost of each egg",
+      company: "Personal project, with a team",
+      period: "2026",
+      problem: "The real cost of an egg comes from combining a whole month of feed, mortality, production and expenses.",
+      solution: "I moved a Python system to Java and Spring Boot: same business rules, with a layered architecture, secure access and more than 400 automated tests.",
+      role: "Architect and developer, on a team with an accountant and another engineer.",
+      stack: ["Java", "Spring Boot", "PostgreSQL", "React"],
+    },
+    {
+      id: "warehouse",
+      title: "One order, two sectors, two people",
+      company: "Somic S.A.S.",
+      period: "2024 – 2026",
+      problem: "In a large warehouse, one person walking every sector for a single order loses time and makes more mistakes.",
+      solution: "When an order is saved, the system splits it by sector, finds who works each one that day and assigns their part. Then it is packed, dispatched and invoiced.",
+      role: "I designed it, built it and supported the go-live.",
+      stack: ["Android", "GeneXus", "Node.js", "SQL Server"],
+    },
+    {
+      id: "asset-inventory",
+      title: "What there is, where it is and who is responsible",
+      company: "Uniciencia",
+      period: "2024",
+      problem: "A university with several campuses needs to know what it has, where it is and who is responsible for it.",
+      solution: "A native Android app and its API to register each asset with its campus, department and owner, transfer it between people, see its history and export Excel reports.",
+      role: "I built it on my own. It was my first complete system.",
+      stack: ["Java", "Android", "PHP", "Slim"],
+    },
+    {
+      id: "degree-project",
+      title: "Locking the door without rebuilding the house",
+      company: "Degree project, Uniciencia",
+      period: "2024",
+      problem: "The system Law students use to manage their cases needed new features and better security.",
+      solution: "I researched its weak points and fixed them: protected passwords, recovery by email and user lockout after several failed attempts. I also built what the administrative staff asked for.",
+      role: "The research, the fixes and the new features.",
+      stack: ["Java", "JSF"],
+    },
+    {
+      id: "requests",
+      title: "Requests, out of the inbox",
+      company: "Uniciencia",
+      period: "2024",
+      problem: "Requests came in by email.",
+      solution: "I adapted Faveo, an open source system, to the university's rules. People only see the topics that apply to them, and they can also write anonymously.",
+      role: "The changes to the code, the data model and the interface.",
+      stack: ["PHP", "Laravel", "MySQL"],
+    },
   ],
   experience: [
     {
@@ -125,8 +175,9 @@ export const en = {
       start: "2026-07",
       summary:
         "I build and maintain transactional, logistics and high-volume operations systems, and integrate cloud services.",
-      achievement:
+      achievements: [
         "I single-handedly built the van sales and delivery modules of a native Android app. They let people sell and deliver offline, and send the data once the connection is back, without duplicates.",
+      ],
       stack: ["Java", "Android", ".NET", "SQL Server", "Google Cloud"],
     },
     {
@@ -136,7 +187,12 @@ export const en = {
       end: "2026-07",
       summary:
         "Enterprise web and mobile apps on service-oriented architectures and low-code solutions, in agile teams.",
-      stack: ["Java", "Node.js", "JavaScript", "GeneXus (Web and Mobile)", "SQL Server"],
+      achievements: [
+        "I designed and built the warehouse operation of an ERP for medicine distributors: receiving, picking, packing and dispatch from a phone.",
+        "The system splits each order by warehouse sector and assigns each part to the person working that sector that day.",
+        "I was the technical lead for the go-live at one of the clients: I checked the data, ran tests and fixed issues on the spot.",
+      ],
+      stack: ["Android", "GeneXus", "Node.js", "SQL Server", "JavaScript"],
     },
     {
       company: "Uniciencia",
@@ -146,6 +202,10 @@ export const en = {
       summary:
         "Information systems, web platforms and native mobile apps for academic and administrative management.",
       note: "SENA apprentice until January 2022, then hired directly.",
+      achievements: [
+        "I single-handedly built the university's asset inventory system, with a native Android app and its own API: what each campus has, who is responsible for each asset, its history and Excel reports.",
+        "I adapted Faveo, an open source ticketing system, to handle requests that used to come in by email.",
+      ],
       stack: ["Java", "Kotlin", "PHP", "Laravel", "MySQL"],
     },
   ],
@@ -154,6 +214,7 @@ export const en = {
       title: "Systems Engineer (bachelor's degree)",
       institution: "UNICIENCIA, Bucaramanga",
       period: "2022 – 2025",
+      note: "Degree project: security and new features for the Law department's system.",
     },
     {
       title: "Professional Developer",
@@ -175,10 +236,10 @@ export const en = {
     { name: "English", level: "B1, currently studying at UIS" },
   ],
   skills: [
-    { area: "Backend", items: ["Java (Spring Boot)", ".NET (C#)", "Node.js", "PHP (Laravel)"] },
+    { area: "Backend", items: ["Java (Spring Boot)", ".NET (C#)", "Node.js", "PHP (Laravel, Slim)"] },
     { area: "Mobile", items: ["Native Android with Kotlin and Java", "GeneXus Mobile"] },
-    { area: "Databases", items: ["SQL Server", "Sybase", "MySQL", "MariaDB"] },
-    { area: "Architecture", items: ["REST APIs", "Clean Architecture", "Hexagonal", "MVC", "Microservices"] },
+    { area: "Databases", items: ["SQL Server", "Sybase", "MySQL", "MariaDB", "PostgreSQL"] },
+    { area: "Architecture", items: ["REST APIs", "Clean Architecture", "Hexagonal", "MVC", "Microservices", "Security (JWT, role-based permissions, password protection)"] },
     { area: "Cloud and version control", items: ["Google Cloud Platform", "Git", "GitLab", "GitHub", "GitFlow"] },
     { area: "Frontend", items: ["Angular", "TypeScript", "JavaScript", "React"] },
   ],
