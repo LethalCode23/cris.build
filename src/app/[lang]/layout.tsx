@@ -12,6 +12,9 @@ const hostGrotesk = Host_Grotesk({
   variable: "--font-host-grotesk",
 });
 
+// Dominio de producción que pone Vercel al publicar. Los `hreflang` tienen que salir con la dirección completa.
+const productionHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
 }
@@ -21,6 +24,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
   if (!isLocale(lang)) return {};
   const content = getContent(lang);
   return {
+    metadataBase: productionHost ? new URL(`https://${productionHost}`) : undefined,
     title: `${PERSON.name} · ${content.profile.role}`,
     description: content.headline,
   };

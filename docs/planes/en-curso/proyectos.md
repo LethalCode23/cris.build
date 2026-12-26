@@ -12,8 +12,8 @@ Referencias: [`DESIGN.md`](../../../DESIGN.md) y [`ARQUITECTURA.md`](../../ARQUI
 | 0 | Cristian | ✅ 2026-12-25 | Confirmar los datos del caso |
 | A | Claude | ✅ 2026-12-25 | Contenido y tipos |
 | B | Claude | ✅ 2026-12-25 | Sección en la página de inicio, quieta |
-| C | Claude | ⏳ siguiente | Página del caso, quieta |
-| D | Antigravity | ⬜ pendiente | Las jugadas se dibujan al bajar |
+| C | Claude | ✅ 2026-12-25 | Página del caso, quieta |
+| D | Antigravity | ⏳ siguiente | Las jugadas se dibujan al bajar |
 | E | Antigravity | ⬜ pendiente | Revisión en celular, teclado y velocidad |
 
 ✅ hecho (con fecha) · ⏳ siguiente · ⬜ pendiente. Detalle de lo hecho → `docs/BITACORA.md`.
@@ -144,11 +144,11 @@ Orden de la página:
 4. Otras dos jugadas, cortas: la sesión vencida y los permisos por API
 5. Volver a proyectos
 
-- [ ] `generateStaticParams` con idioma y proyecto. Un proyecto que no existe usa `notFound()` (ver ajustes)
-- [ ] Título, descripción y `alternates.languages` propios de la página
-- [ ] El menú funciona desde aquí: `/{lang}#proyectos` en vez de `#proyectos`
-- [ ] El cambio de idioma lleva al mismo caso, no al inicio
-- [ ] Párrafos de máximo 65 caracteres por línea
+- [x] `generateStaticParams` con idioma y proyecto. Un proyecto que no existe usa `notFound()` (ver ajustes)
+- [x] Título, descripción y `alternates.languages` propios de la página
+- [x] El menú funciona desde aquí: `/{lang}#proyectos` en vez de `#proyectos`
+- [x] El cambio de idioma lleva al mismo caso, no al inicio
+- [x] Párrafos de máximo 65 caracteres por línea
 
 Ajustes anotados antes de empezar:
 - **404:** con Cache Components puede salir HTTP 200 + `noindex` (regla 4 de `CLAUDE.md`). No se busca un 404 estricto.
@@ -159,6 +159,15 @@ Ajustes anotados antes de empezar:
   aparecer, ocultarse y volver a entrar. Visto en el código, falta reproducirlo.
 
 **Listo cuando:** le puedo mandar solo este link a un reclutador y se entiende sin ver el resto.
+
+Notas de cierre:
+- **Archivos fuera de la lista:** `components/ui/TextLink.tsx` (link de texto que usan el inicio y el caso), `ui/Button.tsx`
+  (ahora usa `Link`), `app/[lang]/layout.tsx` (`metadataBase` con el dominio de Vercel, para que `alternates` salga con
+  la dirección completa), `Projects`, `FeaturedProject`, `PlayBoard`, `hooks/useHeroIntro.ts` y `DESIGN.md`.
+- `PlayBoard` recibe `className` y no trae `max-w` propio: `cn()` solo une clases, no resuelve choques. Quien la usa pone el ancho.
+- El problema de la entrada del banner se reprodujo demorando el video (`done` → `playing` → `done`) y quedó corregido.
+- **Para D:** `PlayBoard` se usa en el inicio y en el caso. El hook observa cada instancia con su propio `ref`, sin `id`
+  ni selectores globales, y `className` se conserva.
 
 ## Bloque D (Antigravity): movimiento
 

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { cn } from "@/lib/utils";
 
 type Props = {
@@ -9,7 +10,7 @@ type Props = {
 /** Botón principal (DESIGN.md: `foreground` con texto oscuro, `rounded-full`, mínimo 44 px). Es un link. */
 export function Button({ href, className, children }: Props) {
   return (
-    <a
+    <Link
       href={href}
       className={cn(
         "inline-flex min-h-11 items-center justify-center rounded-full bg-foreground px-6",
@@ -19,6 +20,6 @@ export function Button({ href, className, children }: Props) {
       )}
     >
       {children}
-    </a>
+    </Link>
   );
 }

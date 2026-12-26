@@ -20,9 +20,9 @@ export default async function Page({ params }: PageProps<"/[lang]">) {
         hero={content.hero}
         poster={HERO_MEDIA.poster}
         video={HERO_MEDIA.video}
-        header={<Header lang={lang} brand={SITE.brand} nav={content.nav} />}
+        header={<Header lang={lang} brand={SITE.brand} nav={content.nav} floating />}
       />
-      <Projects projects={content.projects} text={content.projectsSection} />
+      <Projects lang={lang} projects={content.projects} text={content.projectsSection} />
     </main>
   );
 }

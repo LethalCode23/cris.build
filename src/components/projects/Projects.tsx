@@ -1,14 +1,16 @@
 import type { ProjectsContent } from "@/content/types";
 import type { LocalizedProject } from "@/lib/getContent";
+import type { Locale } from "@/lib/i18n";
 import { FeaturedProject } from "./FeaturedProject";
 
 type Props = {
+  lang: Locale;
   projects: LocalizedProject[];
   text: ProjectsContent;
 };
 
 /** Sección de proyectos. Los próximos entran en la misma lista. */
-export function Projects({ projects, text }: Props) {
+export function Projects({ lang, projects, text }: Props) {
   return (
     <section id="proyectos" aria-labelledby="projects-title" className="scroll-mt-8 px-3 pt-8 pb-24 sm:px-4">
       <div className="mx-auto max-w-[1600px]">
@@ -20,7 +22,12 @@ export function Projects({ projects, text }: Props) {
         </h2>
         <div className="mt-8 grid gap-6">
           {projects.map((project) => (
-            <FeaturedProject key={project.slug} project={project} text={text} />
+            <FeaturedProject
+              key={project.slug}
+              project={project}
+              text={text}
+              caseHref={`/${lang}/projects/${project.slug}`}
+            />
           ))}
         </div>
       </div>

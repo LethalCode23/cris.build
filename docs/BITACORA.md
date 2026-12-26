@@ -133,3 +133,16 @@ regenera `next dev`), `DESIGN.md`, `docs/README.md` (índice), `docs/ARQUITECTUR
 - "Ver la jugada" se agrega en el bloque C, cuando exista la página del caso.
 - Verificado en Chrome a 375, 768, 1280 y 1920 px en `/es` y `/en`: sin scroll horizontal ni textos cortados, enlaces de
   44 px y foco visible. Lint y build limpios.
+
+---
+
+## 2026-12-25 — Proyectos, bloque C (Claude)
+
+- Página del caso en `/es/projects/sweetnest` y `/en/projects/sweetnest` (`CaseStudy`, `PlayCard`), con título, descripción y
+  `hreflang` propios. "Ver la jugada" ya aparece en el inicio. El menú funciona desde el caso y ES/EN conserva la página.
+- `PlayBoard` acepta `className` (idea de Antigravity) y se usa en las dos páginas, cada una con su ancho.
+- Corregida la entrada del banner cuando el video arranca después de los 6 s: ya no oculta lo que estaba visible.
+- `65ch` daba unas 90 letras por línea en Host Grotesk; los párrafos pasan a `45ch` (`DESIGN.md`). Menú de `/es` a 375 px
+  corregido; a 360 px sigue abierto (DT-007).
+- Verificado en Chrome a 375, 768, 1280 y 1920 px en los dos idiomas: sin scroll horizontal ni textos cortados, foco visible
+  y navegación completa. Lint y build limpios.

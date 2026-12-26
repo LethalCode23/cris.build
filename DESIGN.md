@@ -56,7 +56,7 @@ Clase `glass`. Solo en lo que flota sobre otra cosa: el menú, la placa del nomb
 | Frase principal | 24 a 28 px | 600 | 1.2 | -0.02em |
 
 - Mayúscula solo al inicio, sin textos completos en mayúsculas.
-- Los párrafos no pasan de 65 caracteres por línea.
+- Los párrafos no pasan de 65 caracteres por línea. En Host Grotesk eso es `max-w-[45ch]`: `ch` mide el cero, que es más ancho que la letra promedio.
 
 ## Formas
 

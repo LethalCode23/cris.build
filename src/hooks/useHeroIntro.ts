@@ -73,6 +73,11 @@ export function useHeroIntro(videoRef: RefObject<HTMLVideoElement | null>, src: 
     };
 
     const onPlaying = () => {
+      // El límite de `lib/heroIntro.ts` (6 s desde la carga) ya mostró todo: no se vuelve a ocultar.
+      if (getIntro() !== "waiting") {
+        fallback();
+        return;
+      }
       clearTimeout(timeout);
       media?.setAttribute("data-video", "played");
       setIntro("playing");

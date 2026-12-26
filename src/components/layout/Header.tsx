@@ -1,21 +1,31 @@
 import Link from "next/link";
 import type { NavContent } from "@/content/types";
 import type { Locale } from "@/lib/i18n";
+import { cn } from "@/lib/utils";
 import { LanguageSwitch } from "./LanguageSwitch";
 
 type Props = {
   lang: Locale;
   brand: string;
   nav: NavContent;
+  /** Ruta de la página sin el idioma ("/projects/sweetnest"), para que el cambio de idioma la conserve. */
+  path?: string;
+  /** Flota sobre el banner: usa vidrio. Sobre fondo liso va con `surface`. */
+  floating?: boolean;
 };
 
 const linkClass =
-  "inline-flex min-h-11 shrink-0 items-center rounded-full px-2 text-[16px] whitespace-nowrap font-semibold text-muted transition-colors duration-200 hover:text-foreground sm:px-4";
+  "inline-flex min-h-11 shrink-0 items-center rounded-full px-1.5 text-[16px] whitespace-nowrap font-semibold text-muted transition-colors duration-200 hover:text-foreground sm:px-4";
 
-/** Menú de vidrio: flota sobre el banner (DESIGN.md → Vidrio). */
-export function Header({ lang, brand, nav }: Props) {
+/** Menú: vidrio sobre el banner, `surface` sobre fondo liso (DESIGN.md → Vidrio). */
+export function Header({ lang, brand, nav, path, floating = false }: Props) {
   return (
-    <header className="glass flex items-center justify-between gap-1 rounded-full py-1 pr-1 pl-1 sm:pl-2">
+    <header
+      className={cn(
+        "flex items-center justify-between gap-1 rounded-full py-1 pr-1 pl-1 sm:pl-2",
+        floating ? "glass" : "border border-border bg-surface",
+      )}
+    >
       <Link
         href={`/${lang}`}
         aria-label={nav.home}
@@ -24,13 +34,13 @@ export function Header({ lang, brand, nav }: Props) {
         {brand}
       </Link>
       <nav aria-label={nav.label} className="flex items-center">
-        <a href="#proyectos" className={linkClass}>
+        <Link href={`/${lang}#proyectos`} className={linkClass}>
           {nav.projects}
-        </a>
-        <a href="#hoja-de-vida" className={linkClass}>
+        </Link>
+        <Link href={`/${lang}#hoja-de-vida`} className={linkClass}>
           {nav.resume}
-        </a>
-        <LanguageSwitch lang={lang} label={nav.switchLanguage} />
+        </Link>
+        <LanguageSwitch lang={lang} path={path} label={nav.switchLanguage} />
       </nav>
     </header>
   );

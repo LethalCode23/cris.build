@@ -1,10 +1,17 @@
 import type { PlayBoardContent } from "@/content/types";
+import { cn } from "@/lib/utils";
+
+type Props = {
+  board: PlayBoardContent;
+  /** Ancho y márgenes: los pone quien la usa. `cn` no resuelve choques, así que aquí no hay un `max-w` por defecto. */
+  className?: string;
+};
 
 /**
  * Pizarra de la jugada principal: dos reservas van a la misma unidad, una entra (círculo) y la otra rebota (equis).
  * Verde y rojo solo en las formas (DESIGN.md → Colores, regla 1). Las letras quedan en 12 px o más a 375 px de ancho.
  */
-export function PlayBoard({ board }: { board: PlayBoardContent }) {
+export function PlayBoard({ board, className }: Props) {
   return (
     <svg
       role="img"
@@ -13,7 +20,7 @@ export function PlayBoard({ board }: { board: PlayBoardContent }) {
       fill="none"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className="mx-auto h-auto w-full max-w-[560px]"
+      className={cn("h-auto w-full", className)}
     >
       {/* Líneas de cancha */}
       <g className="stroke-border" strokeWidth="1">
