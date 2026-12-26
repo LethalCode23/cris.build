@@ -284,3 +284,11 @@ regenera `next dev`), `DESIGN.md`, `docs/README.md` (índice), `docs/ARQUITECTUR
   textos cortados. Teclado: 18 de 18 en el inicio y 12 de 12 en el caso; Enter y Espacio abren y cierran la lista.
 - Lighthouse en celular: accesibilidad 100 y CLS 0 en las cuatro páginas. Rendimiento 100 en el caso y entre 78 y 97 en el
   inicio. La versión anterior a este plan, medida el mismo día, da entre 82 y 93: no viene de estos cambios (DT-010).
+
+---
+
+## 2026-12-26 — Logros cerrado
+
+- Cristian confirmó que todo quedó bien en su revisión. El plan se queda en `docs/LOGROS.md`, que es local.
+- Siguen abiertas DT-004 (favicon e imagen para compartir), DT-008 (enlace publicado de SweetNest), DT-009 (correo y permiso
+  para la segunda jugada) y DT-010 (rendimiento variable del inicio).

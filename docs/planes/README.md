@@ -14,9 +14,7 @@ Al terminar un plan: `git mv` a `completados/`, actualizar esta tabla y anotar e
 ## Índice (actualizado 2026-12-26)
 
 ### En curso
-| Plan | Estado |
-|---|---|
-| Logros (`docs/LOGROS.md`, local: tiene notas privadas y no se sube) | Los tres bloques hechos, falta la revisión final de Cristian |
+_(ninguno)_
 
 ### Pendientes
 _(ninguno)_
@@ -24,6 +22,7 @@ _(ninguno)_
 ### Completados
 | Plan | Cerrado |
 |---|---|
+| Logros (`docs/LOGROS.md`, local: tiene notas privadas y no se sube) | 2026-12-26 |
 | [`hoja-de-vida.md`](completados/hoja-de-vida.md) | 2026-12-26 |
 | [`proyectos.md`](completados/proyectos.md) | 2026-12-26 |
 | [`banner-inicio.md`](completados/banner-inicio.md) | 2026-12-25 |
