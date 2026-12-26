@@ -11,8 +11,8 @@ Referencias: [`DESIGN.md`](../../../DESIGN.md) y [`ARQUITECTURA.md`](../../ARQUI
 |---|---|---|---|
 | 0 | Cristian | ✅ 2026-12-25 | Confirmar los datos del caso |
 | A | Claude | ✅ 2026-12-25 | Contenido y tipos |
-| B | Claude | ⏳ siguiente | Sección en la página de inicio, quieta |
-| C | Claude | ⬜ pendiente | Página del caso, quieta |
+| B | Claude | ✅ 2026-12-25 | Sección en la página de inicio, quieta |
+| C | Claude | ⏳ siguiente | Página del caso, quieta |
 | D | Antigravity | ⬜ pendiente | Las jugadas se dibujan al bajar |
 | E | Antigravity | ⬜ pendiente | Revisión en celular, teclado y velocidad |
 
@@ -119,13 +119,17 @@ Proyectos
 └───────────────────────────────────────────────────┘
 ```
 
-- [ ] `<section id="proyectos">` con `<h2>`, y `scroll-margin` para que el título no quede pegado arriba
-- [ ] `PlayBoard`: SVG con dos reservas que llegan a la misma unidad. Una entra (círculo) y la otra rebota (equis)
-- [ ] El SVG lleva descripción accesible, y todo lo que dice está también en texto
-- [ ] En celular, la pizarra va debajo del texto
-- [ ] "Mejor jugada" en el banner sigue apuntando a `#proyectos`
+- [x] `<section id="proyectos">` con `<h2>`, y `scroll-margin` para que el título no quede pegado arriba
+- [x] `PlayBoard`: SVG con dos reservas que llegan a la misma unidad. Una entra (círculo) y la otra rebota (equis)
+- [x] El SVG lleva descripción accesible, y todo lo que dice está también en texto
+- [x] En celular, la pizarra va debajo del texto
+- [x] "Mejor jugada" en el banner sigue apuntando a `#proyectos`
 
 **Listo cuando:** en diez segundos se entiende qué es SweetNest y qué problema se resolvió.
+
+Notas de cierre:
+- "Ver la jugada" todavía no se muestra: su página llega en C. Por ahora se ve "Código" con los dos repos.
+- **Para D:** `PlayBoard` es un componente de servidor. Cada flecha es un `<path>` para la línea y otro para la punta.
 
 ## Bloque C (Claude): página del caso
 

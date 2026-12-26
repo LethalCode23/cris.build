@@ -16,7 +16,7 @@ Al terminar un plan: `git mv` a `completados/`, actualizar esta tabla y anotar e
 ### En curso
 | Plan | Qué falta |
 |---|---|
-| [`proyectos.md`](en-curso/proyectos.md) | 0 y A ✅. Sigue B (sección en el inicio); después C, D y E |
+| [`proyectos.md`](en-curso/proyectos.md) | 0, A y B ✅. Falta la revisión visual de Cristian; sigue C (página del caso) y después D y E |
 
 ### Pendientes
 _(ninguno)_

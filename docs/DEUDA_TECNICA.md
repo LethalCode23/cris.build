@@ -21,7 +21,7 @@ Bugs, atajos y pendientes conocidos. **Nunca se borran filas:** cuando una se re
 |---|---|---|---|---|---|---|
 | DT-002 | 🟡 | CV | Falta el PDF de la hoja de vida | `public/cv/` | Subirlo cuando se haga la sección de hoja de vida | 2026-12-22 |
 | DT-004 | 🟡 | SEO | Favicon por defecto y sin imagen Open Graph | `src/app/favicon.ico`, `app/[lang]/layout.tsx` | Favicon propio + `opengraph-image` | 2026-12-22 |
-| DT-005 | 🟠 | Navegación | Menú, "Ver proyectos" y "Mejor jugada" apuntan a `#proyectos` y `#hoja-de-vida`, que todavía no existen | `components/layout/Header.tsx`, `content/{es,en}.ts` | Se resuelve al crear esas secciones | 2026-12-22 |
+| DT-005 | 🟠 | Navegación | Menú, "Ver proyectos" y "Mejor jugada" apuntan a `#proyectos` y `#hoja-de-vida`, que todavía no existen | `components/layout/Header.tsx`, `content/{es,en}.ts` | `#proyectos` ya existe (2026-12-25). Sigue abierta por `#hoja-de-vida` | 2026-12-22 |
 | DT-007 | 🟡 | Banner | La regla del menú en celular es justa: a 375 px "cris.build · Proyectos · Hoja de vida · EN" entra con poco margen (~5 px) | `components/layout/Header.tsx` | Verificado en bloque E: a 375 px no se corta en `/es` ni en `/en`; revisar si se suman enlaces o bajo 360 px | 2026-12-22 |
 | DT-008 | 🟡 | Proyectos | Falta el enlace de la versión publicada de SweetNest | `content/projects/sweetnest.ts` | Cristian pasa el enlace. Los README de SweetNestUI y SweetNestApp dicen "no está desplegado": corregirlos también | 2026-12-25 |
 

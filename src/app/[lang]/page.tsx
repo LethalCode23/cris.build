@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { Hero } from "@/components/hero/Hero";
 import { Header } from "@/components/layout/Header";
+import { Projects } from "@/components/projects/Projects";
 import { HERO_MEDIA, PERSON, SITE } from "@/constants/profile";
 import { getContent } from "@/lib/getContent";
 import { isLocale } from "@/lib/i18n";
@@ -21,6 +22,7 @@ export default async function Page({ params }: PageProps<"/[lang]">) {
         video={HERO_MEDIA.video}
         header={<Header lang={lang} brand={SITE.brand} nav={content.nav} />}
       />
+      <Projects projects={content.projects} text={content.projectsSection} />
     </main>
   );
 }

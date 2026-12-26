@@ -123,3 +123,13 @@ regenera `next dev`), `DESIGN.md`, `docs/README.md` (índice), `docs/ARQUITECTUR
 - Plan [`proyectos.md`](./planes/en-curso/proyectos.md) en curso. Cristian aprobó la jugada principal, "Mi parte" y "Qué haría
   distinto hoy". La jugada se comparó con el código de `SweetNestApp`. Falta el enlace de la versión publicada (DT-008).
 - Contenido en es y en: `mainPlay`, `role` y `next` en cada proyecto, y `projectsSection` con los textos de la sección y del caso.
+
+---
+
+## 2026-12-25 — Proyectos, bloque B (Claude)
+
+- Sección `#proyectos` en el inicio: `Projects`, `FeaturedProject` y `PlayBoard` (SVG de servidor, sin librerías). El menú,
+  "Ver proyectos" y "Mejor jugada" ya llegan a la sección. DT-005 sigue abierta solo por `#hoja-de-vida`.
+- "Ver la jugada" se agrega en el bloque C, cuando exista la página del caso.
+- Verificado en Chrome a 375, 768, 1280 y 1920 px en `/es` y `/en`: sin scroll horizontal ni textos cortados, enlaces de
+  44 px y foco visible. Lint y build limpios.
