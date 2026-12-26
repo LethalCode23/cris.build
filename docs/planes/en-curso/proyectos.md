@@ -13,8 +13,8 @@ Referencias: [`DESIGN.md`](../../../DESIGN.md) y [`ARQUITECTURA.md`](../../ARQUI
 | A | Claude | ✅ 2026-12-25 | Contenido y tipos |
 | B | Claude | ✅ 2026-12-25 | Sección en la página de inicio, quieta |
 | C | Claude | ✅ 2026-12-25 | Página del caso, quieta |
-| D | Antigravity | ⏳ siguiente | Las jugadas se dibujan al bajar |
-| E | Antigravity | ⬜ pendiente | Revisión en celular, teclado y velocidad |
+| D | Antigravity | ✅ 2026-12-25 | Las jugadas se dibujan al bajar |
+| E | Antigravity | ⏳ siguiente | Revisión en celular, teclado y velocidad |
 
 ✅ hecho (con fecha) · ⏳ siguiente · ⬜ pendiente. Detalle de lo hecho → `docs/BITACORA.md`.
 
@@ -173,13 +173,18 @@ Notas de cierre:
 
 Archivos: `src/components/projects/PlayBoard.tsx`, `src/hooks/usePlayBoard.ts`, `src/styles/globals.css`.
 
-- [ ] Al entrar en pantalla, una sola vez: se dibujan las dos flechas, la primera llega, la segunda rebota
-- [ ] Duración total de 2 segundos o menos
-- [ ] Dibujo con `stroke-dashoffset`, activado con `IntersectionObserver`
-- [ ] Sin JavaScript o con `prefers-reduced-motion`, la pizarra aparece ya dibujada
-- [ ] El texto nunca espera a la animación
+- [x] Al entrar en pantalla, una sola vez: se dibujan las dos flechas, la primera llega, la segunda rebota
+- [x] Duración total de 2 segundos o menos
+- [x] Dibujo con `stroke-dashoffset`, activado con `IntersectionObserver`
+- [x] Sin JavaScript o con `prefers-reduced-motion`, la pizarra aparece ya dibujada
+- [x] El texto nunca espera a la animación
 
 **Listo cuando:** la animación explica el problema mejor que el dibujo quieto. Si no, se quita.
+
+Notas de cierre:
+- `PlayBoard` pasa a `"use client"` (único componente de cliente de proyectos) y cada instancia observa su propio `<svg>` con `IntersectionObserver` (`threshold: 0.3`).
+- Secuencia de 1560 ms en `hooks/usePlayBoard.ts`: ambas reservas salen casi a la par (0 y 80 ms); la primera entra a la unidad y dibuja el círculo verde (600–960 ms), mientras la segunda frena frente al bloqueo (`stroke-dashoffset: 20.7`), rebota y cierra con los dos trazos de la equis roja (1240–1560 ms).
+- Sin JS no existe `data-play-state` en el SSR y el SVG aparece completo; con `prefers-reduced-motion` pasa directo a `done` sin ocultar ni animar trazos. Los textos, los puntos de origen y la cancha nunca esperan a la animación.
 
 ## Bloque E (Antigravity): revisión
 

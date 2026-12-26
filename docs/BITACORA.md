@@ -146,3 +146,16 @@ regenera `next dev`), `DESIGN.md`, `docs/README.md` (índice), `docs/ARQUITECTUR
   corregido; a 360 px sigue abierto (DT-007).
 - Verificado en Chrome a 375, 768, 1280 y 1920 px en los dos idiomas: sin scroll horizontal ni textos cortados, foco visible
   y navegación completa. Lint y build limpios.
+
+---
+
+## 2026-12-25 — Proyectos, bloque D (Antigravity)
+
+- Movimiento de `PlayBoard` al entrar en pantalla (`hooks/usePlayBoard.ts` + `globals.css`), una sola vez por instancia con
+  `IntersectionObserver` (`threshold: 0.3`) tanto en el inicio como en la página del caso.
+- Secuencia de 1,56 s (≤ 2 s) con `pathLength={100}` y `stroke-dashoffset`: las dos reservas salen casi al mismo tiempo; la
+  primera entra a la unidad y dibuja el círculo `success`, mientras la segunda frena en el borde de la unidad bloqueada,
+  rebota y marca los dos trazos de la equis `danger`.
+- La cancha, la unidad y todos los textos quedan visibles desde el primer momento. Sin JS el SSR entrega la pizarra dibujada,
+  y con `prefers-reduced-motion` pasa directo a `done` sin movimiento.
+- Verificado: `npm run lint`, `npm run build` y HTML prerenderizado en `/es`, `/en` y `/[lang]/projects/sweetnest` sin errores.

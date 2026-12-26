@@ -234,3 +234,106 @@
     display: none;
   }
 }
+
+/*
+ * Dibujo de la pizarra al entrar en pantalla (proyectos, bloque D).
+ * Los tiempos llegan como variables desde hooks/usePlayBoard.ts. Sin JS no existe data-play-state
+ * y la pizarra aparece ya dibujada; los textos y la cancha nunca se ocultan.
+ */
+@keyframes play-stroke-draw {
+  0% {
+    stroke-dashoffset: 100;
+    opacity: 0;
+  }
+  1% {
+    stroke-dashoffset: 100;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+/* Reserva 2: llega al borde de la unidad (20.7 resta el rebote), espera al bloqueo y rebota. */
+@keyframes play-stroke-rebound {
+  0% {
+    stroke-dashoffset: 100;
+    opacity: 0;
+  }
+  1% {
+    stroke-dashoffset: 100;
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  50% {
+    stroke-dashoffset: 20.7;
+    opacity: 1;
+    animation-timing-function: linear;
+  }
+  74% {
+    stroke-dashoffset: 20.7;
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+[data-play-board] [data-play-stroke="first-line"] {
+  --play-delay: var(--play-first-line-delay);
+  --play-duration: var(--play-first-line-duration);
+}
+
+[data-play-board] [data-play-stroke="first-head"] {
+  --play-delay: var(--play-first-head-delay);
+  --play-duration: var(--play-first-head-duration);
+}
+
+[data-play-board] [data-play-stroke="accepted"] {
+  --play-delay: var(--play-accepted-delay);
+  --play-duration: var(--play-accepted-duration);
+}
+
+[data-play-board] [data-play-stroke="second-head"] {
+  --play-delay: var(--play-second-head-delay);
+  --play-duration: var(--play-second-head-duration);
+}
+
+[data-play-board] [data-play-stroke="rejected-first"] {
+  --play-delay: var(--play-rejected-first-delay);
+  --play-duration: var(--play-rejected-duration);
+}
+
+[data-play-board] [data-play-stroke="rejected-second"] {
+  --play-delay: var(--play-rejected-second-delay);
+  --play-duration: var(--play-rejected-duration);
+}
+
+:is([data-play-board][data-play-state="waiting"], [data-play-board][data-play-state="playing"]) [data-play-stroke] {
+  stroke-dasharray: 100 200;
+}
+
+[data-play-board][data-play-state="waiting"] [data-play-stroke] {
+  stroke-dashoffset: 100;
+  opacity: 0;
+}
+
+[data-play-board][data-play-state="playing"] [data-play-stroke] {
+  animation: play-stroke-draw var(--play-duration) cubic-bezier(0.22, 1, 0.36, 1) var(--play-delay) both;
+}
+
+[data-play-board][data-play-state="playing"] [data-play-stroke="second-line"] {
+  animation: play-stroke-rebound var(--play-second-line-duration) linear var(--play-second-line-delay) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-play-board][data-play-state] [data-play-stroke] {
+    animation: none;
+    stroke-dasharray: none;
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}

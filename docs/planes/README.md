@@ -16,7 +16,7 @@ Al terminar un plan: `git mv` a `completados/`, actualizar esta tabla y anotar e
 ### En curso
 | Plan | Qué falta |
 |---|---|
-| [`proyectos.md`](en-curso/proyectos.md) | 0, A, B y C ✅. Falta la revisión visual de Cristian; sigue D (movimiento, Antigravity) y después E |
+| [`proyectos.md`](en-curso/proyectos.md) | 0, A, B, C y D ✅. Falta la revisión visual de Cristian; sigue E (revisión, Antigravity) |
 
 ### Pendientes
 _(ninguno)_
