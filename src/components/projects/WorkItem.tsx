@@ -14,12 +14,12 @@ const isIsoPeriod = (value: string) => /^\d{4}(-\d{2})?$/.test(value);
 export function WorkItem({ item, problemLabel, solutionLabel }: Props) {
   return (
     <div className="grid gap-2 py-8 sm:grid-cols-[8.5rem_1fr] sm:gap-8 sm:py-10 lg:grid-cols-[12rem_1fr] lg:gap-12">
-      <div className={cn(labelClass, "sm:pt-1.5")}>
+      <div className={cn(labelClass, "sm:pt-1")}>
         {isIsoPeriod(item.period) ? <time dateTime={item.period}>{item.period}</time> : item.period}
       </div>
 
       <div className="min-w-0">
-        <h4 className="text-[clamp(1.5rem,2.2vw,1.75rem)] leading-[1.2] font-semibold tracking-[-0.02em] text-balance">
+        <h4 className="text-[20px] leading-[1.3] font-semibold tracking-[-0.01em] text-balance">
           {item.title}
         </h4>
         <p className="mt-1 text-[16px] leading-[1.4] text-muted">{item.company}</p>

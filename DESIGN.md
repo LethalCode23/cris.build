@@ -50,6 +50,7 @@ Clase `glass`. Solo en lo que flota sobre otra cosa: el menú, la placa del nomb
 | Nombre (`text-name`) | 56 a 144 px | 600 | 1 | -0.055em |
 | Título de sección | 32 a 48 px | 600 | 1.1 | -0.035em |
 | Título de proyecto | 24 a 28 px | 600 | 1.2 | -0.02em |
+| Título de una fila (trabajo o cargo) | 20 px | 600 | 1.3 | -0.01em |
 | Texto | 17 px | 400 | 1.6 | 0 |
 | Datos y botones | 16 a 18 px | 600 | 1.3 | 0 |
 | Etiqueta de un dato | 14 px | 400 | 1.4 | 0 |
