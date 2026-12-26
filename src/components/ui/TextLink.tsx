@@ -8,7 +8,7 @@ type Props = {
 };
 
 const linkClass =
-  "inline-flex min-h-11 items-center rounded-sm text-[16px] leading-[1.3] font-semibold text-brand-soft underline decoration-1 underline-offset-4 transition-colors duration-200 hover:text-foreground";
+  "inline-flex min-h-11 items-center rounded-sm text-[16px] leading-[1.3] font-semibold text-brand-soft underline decoration-1 underline-offset-4 transition-[color,text-underline-offset,text-decoration-thickness] duration-200 hover:text-foreground hover:decoration-2 hover:underline-offset-[7px] active:text-foreground";
 
 const isInternalHref = (href: string) => href.startsWith("/") || href.startsWith("#");
 

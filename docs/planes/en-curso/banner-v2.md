@@ -15,8 +15,11 @@ Confirmado por Cristian: Figma y Claude Code sí van en la cinta, y las tecnolog
 
 | Bloque | Dueño | Estado | Contenido |
 |---|---|---|---|
-| A | Claude | ✅ 2026-12-26, falta la revisión de Cristian | Banner quieto |
-| B | Claude | ⬜ pendiente | Movimiento |
+| A | Claude | ✅ 2026-12-26 | Banner quieto |
+| B | Claude | ✅ 2026-12-26, falta la revisión de Cristian | Carrusel, hover y entrada |
+
+**Cambios en el B, pedidos por Cristian:** la cinta es un carrusel (60 % del ancho, sin caja, 45 s por vuelta, con pausa; en celular,
+todo el ancho) y los elementos del banner responden al mouse. El arco se dibuja a los 3 s, no a los 2,1: antes cruzaba la cara.
 
 ✅ hecho (con fecha) · ⏳ siguiente · ⬜ pendiente. Detalle de lo hecho → `docs/BITACORA.md`.
 

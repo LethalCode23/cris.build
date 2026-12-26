@@ -1,4 +1,4 @@
-import { Briefcase, Clock, Code, Database, Gamepad2, Goal, MapPin, Trophy, type LucideIcon } from "lucide-react";
+import { ArrowDown, Briefcase, Clock, Code, Database, Gamepad2, Goal, MapPin, Trophy, type LucideIcon } from "lucide-react";
 import type { PointerEvent } from "react";
 import type { Stat, StatIcon } from "@/content/types";
 
@@ -32,9 +32,14 @@ export function StatCard({ stat }: { stat: Stat }) {
       data-stat-card=""
       onPointerEnter={updateGlowPosition}
       onPointerMove={updateGlowPosition}
-      className="flex items-center gap-3.5 rounded-card border border-border bg-surface px-4 py-3 xl:glass xl:px-5"
+      className="group flex items-center gap-3 rounded-card border border-border bg-surface px-4 py-3 xl:glass"
     >
-      <Icon aria-hidden="true" strokeWidth={1.8} className="size-6 shrink-0 text-brand-soft" />
+      <span
+        aria-hidden="true"
+        className="grid size-10 shrink-0 place-items-center rounded-xl bg-foreground/8 text-brand-soft transition-colors duration-200 group-hover:bg-brand group-hover:text-background group-has-[a:focus-visible]:bg-brand group-has-[a:focus-visible]:text-background"
+      >
+        <Icon strokeWidth={1.8} className="size-5.5" />
+      </span>
       <div className="min-w-0">
         <dt className="text-[14px] leading-[1.4] text-muted">{stat.label}</dt>
         <dd className="text-[17px] leading-[1.3] font-semibold text-foreground">
@@ -50,6 +55,13 @@ export function StatCard({ stat }: { stat: Stat }) {
           )}
         </dd>
       </div>
+      {stat.href && (
+        <ArrowDown
+          aria-hidden="true"
+          strokeWidth={1.8}
+          className="ml-auto size-5 shrink-0 text-muted transition-[color,translate] duration-200 group-hover:text-foreground group-has-[a:focus-visible]:text-foreground motion-safe:group-hover:translate-y-0.5 motion-safe:group-has-[a:focus-visible]:translate-y-0.5"
+        />
+      )}
     </div>
   );
 }

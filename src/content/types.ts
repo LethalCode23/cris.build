@@ -36,6 +36,9 @@ export type HeroContent = {
   cta: string;
   /** Nombre accesible de la cinta de tecnologías. */
   techLabel: string;
+  /** Nombre accesible del botón que detiene el carrusel, y del que lo reanuda. */
+  techPause: string;
+  techPlay: string;
 };
 
 export type NavContent = {

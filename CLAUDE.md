@@ -10,7 +10,7 @@ Arquitectura y reglas **estables** del sitio. **Mantener corto y vigente.**
 Portafolio de Cristian: una sola página en español (`/es`) e inglés (`/en`); `/` redirige a `/es`.
 Next.js 16 (App Router, Turbopack, **Cache Components** activado) · React 19 · TypeScript · Tailwind CSS 4.
 Host Grotesk, solo modo oscuro. Sin backend: el contenido es TypeScript en `src/content/`.
-`lucide-react` solo se usa en los datos del banner (`components/hero/StatCard.tsx`).
+`lucide-react` solo se usa en los datos del banner, la pausa del carrusel y el icono de descarga de `components/ui/Button.tsx`.
 
 **Next 16 cambió APIs.** Antes de usar algo de Next que no esté ya en el código, leer la guía en
 `node_modules/next/dist/docs/`.
@@ -41,7 +41,7 @@ Leerla antes de crear archivos. Resumen para ubicarse:
 - **Rutas dinámicas:** `params` es una `Promise` (`await params`), tipar con `PageProps<"/ruta">` / `LayoutProps<"/ruta">`.
   Con Cache Components no existe `dynamicParams`: `generateStaticParams` + `notFound()`.
 - **Servidor por defecto.** `"use client"` solo en el componente que envuelve una animación o interacción
-  (hoy: `components/hero/HeroStage.tsx` y `components/projects/PlayBoard.tsx`). Un hook por animación en `hooks/`, con todos sus tiempos adentro.
+  (hoy: `components/hero/HeroStage.tsx`, `components/hero/TechStrip.tsx` y `components/projects/PlayBoard.tsx`). Un hook por animación en `hooks/`, con todos sus tiempos adentro.
 - **Estilos:** fuente de verdad visual **[`DESIGN.md`](DESIGN.md)**. Tokens en `src/styles/tokens.css` (`background`,
   `surface`, `border`, `foreground`, `muted`, `brand`…); los colores de Tailwind están desactivados (`--color-*: initial`).
   Nada de hex sueltos. `glass` solo en lo que flota; `bg-hero` solo detrás del video. Clases condicionales con `cn()`

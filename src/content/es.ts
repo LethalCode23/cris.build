@@ -25,6 +25,8 @@ export const es = {
     tabsLabel: "Qué datos ver",
     cta: "Ver proyectos",
     techLabel: "Tecnologías con las que trabajo",
+    techPause: "Pausar el carrusel de tecnologías",
+    techPlay: "Reanudar el carrusel de tecnologías",
     groups: [
       {
         id: "profile",

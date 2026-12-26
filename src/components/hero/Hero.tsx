@@ -33,7 +33,7 @@ export function Hero({ name, role, headline, hero, contactLabel, poster, video, 
         poster={poster}
         video={video}
         header={header}
-        strip={<TechStrip items={tech} label={hero.techLabel} />}
+        strip={<TechStrip items={tech} label={hero.techLabel} pauseLabel={hero.techPause} playLabel={hero.techPlay} />}
       >
         <h1
           id="hero-name"

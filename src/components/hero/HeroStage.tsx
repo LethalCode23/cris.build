@@ -16,7 +16,7 @@ type Props = {
   /** Ruta del video de la entrada. */
   video: string;
   header: React.ReactNode;
-  /** Cinta de tecnologías. */
+  /** Carrusel de tecnologías. */
   strip: React.ReactNode;
   /** Nombre, rol, frase y botones: se arman en el servidor. */
   children: React.ReactNode;
@@ -34,7 +34,7 @@ function formatAnnouncement(group: StatGroup): string {
 }
 
 /**
- * Escenario del banner y su único componente de cliente.
+ * Escenario del banner.
  * Guarda el grupo activo de datos y coordina la transición de pestañas. La entrada con video la lleva `useHeroIntro`.
  */
 export function HeroStage({ groups, tabsLabel, poster, video, header, strip, children }: Props) {
@@ -44,6 +44,8 @@ export function HeroStage({ groups, tabsLabel, poster, video, header, strip, chi
   const [renderedId, setRenderedId] = useState<StatGroupId>(initialId);
   const [phase, setPhase] = useState<Phase>("idle");
   const [announcement, setAnnouncement] = useState("");
+  // Cada cambio de pestaña es un pase: la luz recorre el arco (`HeroArc`).
+  const [pass, setPass] = useState(0);
 
   const videoRef = useRef<HTMLVideoElement>(null);
   const introStyle = useHeroIntro(videoRef, video);
@@ -76,6 +78,8 @@ export function HeroStage({ groups, tabsLabel, poster, video, header, strip, chi
         setPhase("idle");
         return;
       }
+
+      setPass((count) => count + 1);
 
       const cardCount = nextGroup ? nextGroup.stats.length : 3;
       const totalEnterMs = ENTER_MS + Math.max(0, cardCount - 1) * STAGGER_MS;
@@ -111,7 +115,7 @@ export function HeroStage({ groups, tabsLabel, poster, video, header, strip, chi
 
       <div className="relative h-(--hero-h) overflow-hidden rounded-panel bg-background">
         <HeroVideo poster={poster} videoRef={videoRef} />
-        <HeroArc />
+        <HeroArc pass={pass} />
         <div className="absolute inset-x-5 bottom-5 sm:inset-x-8 sm:bottom-8 xl:right-auto xl:bottom-[104px] xl:left-[42px]">
           {children}
         </div>
@@ -147,7 +151,13 @@ export function HeroStage({ groups, tabsLabel, poster, video, header, strip, chi
         </div>
       </div>
 
-      <div className="mt-6 xl:absolute xl:inset-x-[20%] xl:bottom-4 xl:z-10 xl:mt-0">{strip}</div>
+      {/* Carrusel: de borde a borde de la pantalla, y al 60 % del panel desde xl. */}
+      <div
+        data-intro-item="strip"
+        className="-mx-3 mt-5 sm:-mx-4 xl:absolute xl:inset-x-[20%] xl:bottom-3 xl:z-10 xl:mx-0 xl:mt-0"
+      >
+        {strip}
+      </div>
 
       <p className="sr-only" aria-live="polite" aria-atomic="true">
         {announcement}

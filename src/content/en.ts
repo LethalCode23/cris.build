@@ -26,6 +26,8 @@ export const en = {
     tabsLabel: "What to show",
     cta: "See projects",
     techLabel: "Technologies I work with",
+    techPause: "Pause the technology carousel",
+    techPlay: "Resume the technology carousel",
     groups: [
       {
         id: "profile",

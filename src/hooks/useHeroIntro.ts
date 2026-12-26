@@ -7,14 +7,20 @@ import { useEffect, type CSSProperties, type RefObject } from "react";
  * Cuentan desde el evento `playing` del video, no desde la carga de la página.
  */
 const TIMINGS = {
-  /** Aparecen las pestañas. */
-  tabsMs: 2500,
+  /** Empieza a dibujarse el arco, con la persona ya en su lugar: antes, le cruzaría la cara. */
+  arcMs: 3000,
+  /** Lo que tarda cada mitad del arco. */
+  arcHalfMs: 250,
+  /** Aparecen las pestañas, cuando el arco llega. */
+  tabsMs: 3350,
   /** Entra el primer dato. */
-  statsMs: 2700,
+  statsMs: 3400,
   /** Separación entre un dato y el siguiente. */
-  stepMs: 200,
+  stepMs: 100,
+  /** Aparece el carrusel. Arranca cuando termina la entrada. */
+  stripMs: 3600,
   /** Duración de cada aparición. */
-  durationMs: 600,
+  durationMs: 450,
   /** Si el video no empieza a correr en este tiempo (bloqueado, lento o con error), todo pasa a su lugar. */
   timeoutMs: 3000,
 } as const;
@@ -81,7 +87,7 @@ export function useHeroIntro(videoRef: RefObject<HTMLVideoElement | null>, src: 
       setIntro("playing");
       doneTimer = setTimeout(() => {
         setIntro("done");
-      }, TIMINGS.statsMs + 2 * TIMINGS.stepMs + TIMINGS.durationMs);
+      }, TIMINGS.stripMs + TIMINGS.durationMs);
     };
 
     const timeout = setTimeout(fallback, TIMINGS.timeoutMs);
@@ -107,6 +113,9 @@ export function useHeroIntro(videoRef: RefObject<HTMLVideoElement | null>, src: 
   }, [videoRef, src]);
 
   return {
+    "--intro-arc": `${TIMINGS.arcMs}ms`,
+    "--intro-arc-half": `${TIMINGS.arcHalfMs}ms`,
+    "--intro-strip": `${TIMINGS.stripMs}ms`,
     "--intro-stats": `${TIMINGS.statsMs}ms`,
     "--intro-step": `${TIMINGS.stepMs}ms`,
     "--intro-tabs": `${TIMINGS.tabsMs}ms`,

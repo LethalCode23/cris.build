@@ -46,7 +46,9 @@ Clase `glass`. Solo en lo que flota sobre otra cosa: el menú, el cambio de idio
 
 - El nombre va directo sobre la foto, sin placa. Desde `xl` ocupa el espacio entre el borde y el hombro; por debajo va sobre el fundido.
 - **El arco es un pase:** sale del nombre y llega a los datos. Nunca cruza la cara. Solo desde `xl`.
-- Iconos de línea (`lucide-react`) en `brand-soft`, solo en los datos.
+- Iconos de línea (`lucide-react`): en los datos (`brand-soft`), en "Descargar CV" y en la pausa del carrusel.
+- **Carrusel de tecnologías:** 60 % del panel y centrado; debajo de `xl`, de borde a borde de la pantalla. Sin caja, con los lados
+  desvanecidos y sombra en `background`. 45 segundos por vuelta.
 - Logos de tecnologías en un solo color (`foreground`), nunca en los colores de cada marca.
 
 ## Tipografía
@@ -81,9 +83,14 @@ Bordes de 1 px. Botones y links de mínimo 44 px de alto.
 ## Animación
 
 - Una pieza fuerte: la entrada del inicio, unos 4 segundos (lo que dura el video), en cada carga de la página.
-- Orden: cancha, foto, pestañas, datos uno por uno. El menú, el nombre, la frase y los botones se ven desde el primer momento.
+- Orden: cancha, foto, arco, pestañas, datos uno por uno, carrusel. El arco espera a que la persona esté en su lugar, para no cruzarle la cara. El menú, el nombre, la frase y los botones se ven desde el primer momento.
 - Tiempos en `src/hooks/useHeroIntro.ts`; cuentan desde que el video empieza a correr.
-- Lo demás solo responde a lo que hace la persona.
+- **El carrusel es lo único que se mueve solo.** Para con el mouse, con el foco y con su botón de pausa. Nada más se suma a esta lista.
+- Lo demás solo responde a lo que hace la persona, en 150 a 250 ms, y con el teclado igual que con el mouse:
+  - El pase es el gesto fuerte: al cambiar de pestaña, una luz recorre el arco (600 ms).
+  - Solo se levanta lo que lleva a algo. Un dato sin enlace enciende el borde y el icono, pero no se mueve.
+  - Los botones se hunden un poco al oprimir. Los enlaces de texto engrosan y separan el subrayado.
+  - El nombre y la foto no reaccionan: no se pueden oprimir.
 - Con `prefers-reduced-motion`, todo aparece en su lugar, sin moverse.
 
 ## Código

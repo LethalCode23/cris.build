@@ -303,3 +303,14 @@ regenera `next dev`), `DESIGN.md`, `docs/README.md` (índice), `docs/ARQUITECTUR
 - Menú nuevo desde 1280 px, con Inicio, Contacto y "Descargar CV". También en la página del caso.
 - El rol pasa a "Ingeniero de software" en la página, los títulos y los PDF.
 - `docs/LOGROS*.md` en `.gitignore`. La segunda ronda de logros espera a que se cierre el banner.
+
+---
+
+## 2026-12-26 — Banner v2, bloque B (Claude)
+
+- Las tecnologías van en un carrusel: 45 segundos por vuelta; para con el mouse, con el foco y con su botón. Con movimiento reducido
+  o sin JavaScript queda quieto y se desliza a mano.
+- Al cambiar de pestaña, una luz recorre el arco del nombre a los datos y el fondo de la pestaña se desliza (`useSlidingIndicator`).
+- Hover en menú, idioma, botones, enlaces, datos y tecnologías. Los de `Button` y `TextLink` son de toda la página.
+- Entrada de unos 4 segundos: video, arco, pestañas, datos y carrusel. El arco sale a los 3 s porque antes la persona todavía está
+  entrando y le cruzaba la cara.

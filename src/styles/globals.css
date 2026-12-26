@@ -86,9 +86,13 @@
   }
 }
 
-/* Qué se anima y cuándo: las pestañas y cada dato del grupo activo. El nombre, la frase y los botones se ven siempre. */
+/* Qué se anima y cuándo: el arco, las pestañas, cada dato del grupo activo y el carrusel. El nombre, la frase y los botones se ven siempre. */
 [data-intro-item="tabs"] {
   --intro-delay: var(--intro-tabs);
+}
+
+[data-intro-item="strip"] {
+  --intro-delay: var(--intro-strip);
 }
 
 [data-group][data-active] [data-stat-card] {
@@ -104,6 +108,105 @@
 /* playing: corre el video y entran las piezas, cada una a su tiempo. */
 [data-intro="playing"] :is([data-intro-item], [data-group][data-active] [data-stat-card]) {
   animation: intro-rise var(--intro-duration) cubic-bezier(0.22, 1, 0.36, 1) var(--intro-delay) both;
+}
+
+/* El arco se dibuja de izquierda a derecha: se destapa. Los 8 px de más dejan ver los puntos de las puntas. */
+@keyframes hero-arc-draw {
+  from {
+    clip-path: inset(-8px 110% -8px -8px);
+  }
+  to {
+    clip-path: inset(-8px);
+  }
+}
+
+[data-hero-arc="left"] {
+  --arc-delay: var(--intro-arc);
+}
+
+[data-hero-arc="right"] {
+  --arc-delay: calc(var(--intro-arc) + var(--intro-arc-half));
+}
+
+[data-intro="waiting"] [data-hero-arc] {
+  visibility: hidden;
+}
+
+[data-intro="playing"] [data-hero-arc] {
+  animation: hero-arc-draw var(--intro-arc-half) linear var(--arc-delay) both;
+}
+
+/* El pase: al cambiar de pestaña, una luz recorre el arco. Pasa detrás de la cabeza y sigue al otro lado (600 ms). */
+@keyframes hero-pass {
+  from {
+    mask-position: -82% 0;
+  }
+  to {
+    mask-position: 182% 0;
+  }
+}
+
+[data-hero-pass] {
+  mask: linear-gradient(90deg, transparent, black 70%, transparent) -82% 0 / 45% 100% no-repeat;
+  animation: hero-pass 320ms linear both;
+}
+
+[data-hero-pass="right"] {
+  animation-delay: 280ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-hero-pass] {
+    display: none;
+  }
+}
+
+/*
+ * Carrusel de tecnologías (components/hero/TechStrip.tsx): 45 s por vuelta. Solo se mueve con JS (existe data-intro),
+ * porque el botón de pausa lo necesita, y sin movimiento reducido. Si no, queda una lista que se desliza a mano.
+ */
+@keyframes tech-loop {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+[data-tech-copy],
+[data-tech-toggle] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-intro] [data-tech-viewport] {
+    overflow: hidden;
+  }
+
+  [data-intro] [data-tech-copy] {
+    display: flex;
+  }
+
+  [data-intro] [data-tech-toggle] {
+    display: grid;
+  }
+
+  [data-intro="done"] [data-tech-track] {
+    animation: tech-loop 45s linear infinite;
+  }
+
+  [data-tech-strip="paused"] [data-tech-track],
+  [data-tech-strip="auto"]:has([data-tech-toggle]:focus-visible) [data-tech-track] {
+    animation-play-state: paused;
+  }
+}
+
+@media (hover: hover) {
+  [data-tech-viewport]:hover [data-tech-track] {
+    animation-play-state: paused;
+  }
+
+  [data-tech-track]:has(li:hover) li:not(:hover) {
+    opacity: 0.5;
+  }
 }
 
 /* Video y poster. El video solo se ve mientras corre la entrada o si ya corrió. */
@@ -123,7 +226,7 @@
 }
 
 /*
- * Respuesta de las tarjetas de datos al pasar el mouse o enfocar su enlace (bloque D).
+ * Respuesta de los datos al pasar el mouse o enfocar su enlace. Solo se levanta el que lleva a algo.
  * Usa `translate` aparte de `transform` para no chocar con las animaciones de los bloques B y C.
  */
 [data-stat-card] {
@@ -164,8 +267,11 @@
 
 @media (hover: hover) {
   [data-stat-card]:hover {
-    translate: 0 -4px;
     border-color: color-mix(in srgb, var(--color-brand-soft) 42%, var(--color-glass-border));
+  }
+
+  [data-stat-card]:has(a):hover {
+    translate: 0 -4px;
   }
 
   [data-stat-card]:hover::before {
@@ -173,12 +279,16 @@
   }
 }
 
+[data-stat-card]:has(a:active) {
+  translate: 0 0;
+}
+
 @media (prefers-reduced-motion: reduce) {
   [data-stat-card] {
     transition: none;
   }
 
-  [data-stat-card]:hover,
+  [data-stat-card]:has(a):hover,
   [data-stat-card]:has(a:focus-visible) {
     translate: 0 0;
   }

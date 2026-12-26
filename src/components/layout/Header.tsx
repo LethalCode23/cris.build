@@ -18,7 +18,9 @@ type Props = {
 };
 
 const linkClass =
-  "relative inline-flex min-h-11 shrink-0 items-center rounded-full px-1.5 max-[374px]:px-1 text-[16px] whitespace-nowrap font-semibold text-muted transition-colors duration-200 hover:text-foreground sm:px-4 xl:min-h-12";
+  "relative inline-flex min-h-11 shrink-0 items-center rounded-full px-1.5 max-[374px]:px-1 text-[16px] whitespace-nowrap font-semibold text-muted transition-colors duration-200 hover:text-foreground sm:px-4 xl:min-h-12 " +
+  "after:absolute after:bottom-1.5 after:left-1/2 after:size-[5px] after:-translate-x-1/2 after:scale-0 after:rounded-full after:bg-foreground after:transition-[scale] after:duration-200 " +
+  "hover:after:scale-100 focus-visible:after:scale-100 aria-[current=page]:after:scale-100";
 
 /**
  * Menú. Debajo de `xl` es una sola píldora con lo esencial; desde `xl` la marca y las acciones van sueltas a los lados
@@ -51,11 +53,7 @@ export function Header({ lang, brand, nav, cv, path, floating = false }: Props) 
         <Link
           href={`/${lang}`}
           aria-current={floating ? "page" : undefined}
-          className={cn(
-            linkClass,
-            "max-xl:hidden",
-            "aria-[current=page]:text-foreground aria-[current=page]:after:absolute aria-[current=page]:after:bottom-1.5 aria-[current=page]:after:left-1/2 aria-[current=page]:after:size-[5px] aria-[current=page]:after:-translate-x-1/2 aria-[current=page]:after:rounded-full aria-[current=page]:after:bg-foreground",
-          )}
+          className={cn(linkClass, "aria-[current=page]:text-foreground max-xl:hidden")}
         >
           {nav.start}
         </Link>
