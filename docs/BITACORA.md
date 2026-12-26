@@ -115,3 +115,11 @@ regenera `next dev`), `DESIGN.md`, `docs/README.md` (índice), `docs/ARQUITECTUR
 
 - Cristian confirmó que todo quedó bien en su revisión. El plan pasa a
   [`planes/completados/banner-inicio.md`](./planes/completados/banner-inicio.md).
+
+---
+
+## 2026-12-25 — Proyectos, bloques 0 y A (Claude)
+
+- Plan [`proyectos.md`](./planes/en-curso/proyectos.md) en curso. Cristian aprobó la jugada principal, "Mi parte" y "Qué haría
+  distinto hoy". La jugada se comparó con el código de `SweetNestApp`. Falta el enlace de la versión publicada (DT-008).
+- Contenido en es y en: `mainPlay`, `role` y `next` en cada proyecto, y `projectsSection` con los textos de la sección y del caso.

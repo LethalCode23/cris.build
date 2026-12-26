@@ -14,7 +14,9 @@ Al terminar un plan: `git mv` a `completados/`, actualizar esta tabla y anotar e
 ## Índice (actualizado 2026-12-25)
 
 ### En curso
-_(ninguno)_
+| Plan | Qué falta |
+|---|---|
+| [`proyectos.md`](en-curso/proyectos.md) | 0 y A ✅. Sigue B (sección en el inicio); después C, D y E |
 
 ### Pendientes
 _(ninguno)_

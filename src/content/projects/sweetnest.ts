@@ -1,7 +1,7 @@
 import { LINKS } from "@/constants/profile";
 import type { Project } from "../types";
 
-// Fuente: docs/PERFIL.md → "Proyecto destacado: SweetNest". "Mi parte" sigue pendiente: no se agrega.
+// Fuente: docs/PERFIL.md → "Proyecto destacado: SweetNest". Falta el enlace de la versión publicada (DT-008).
 export const sweetnest = {
   slug: "sweetnest",
   repos: [
@@ -10,20 +10,32 @@ export const sweetnest = {
   ],
   stack: {
     frontend: ["React", "Vite", "Material UI", "React Hook Form", "Yup"],
-    backend: ["Java"],
+    backend: ["Java", "Spring Boot"],
   },
   text: {
     es: {
       title: "SweetNest",
       summary:
         "Aplicación web para buscar alojamientos por destino y fechas, y reservarlos. Los anfitriones gestionan sus reservas.",
-      plays: [
-        {
-          problem:
-            "Se podía escoger un rango de fechas aunque ninguna unidad estuviera libre todas las noches.",
-          result:
-            "El backend valida el cruce al crear la reserva y la interfaz solo ofrece las unidades disponibles.",
+      role: "Lo hice solo, de la base de datos a la interfaz, como proyecto del programa Professional Developer de Digital House.",
+      mainPlay: {
+        title: "Dos personas, la misma habitación, el mismo segundo",
+        problem: "Si dos personas reservaban la misma unidad a la vez, las dos podían verla libre.",
+        steps: [
+          "La primera reserva bloquea la unidad en la base de datos (SELECT … FOR UPDATE).",
+          "La segunda espera su turno.",
+          "Al entrar, revisa las fechas otra vez y ya ve el cruce.",
+        ],
+        result: "Solo una reserva se guarda. La otra persona recibe un aviso claro.",
+        proof: {
+          label: "Un test lanza dos reservas simultáneas y exige que solo una pase: ReservasConcurrencyTests.java",
+          href: LINKS.sweetNestConcurrencyTest,
         },
+      },
+      next: [
+        "Agregaría una búsqueda con IA, para pedir \"algo tranquilo cerca al mar para cuatro personas\" en vez de llenar filtros. La IA entendería la búsqueda. Las fechas y la disponibilidad las seguiría validando el backend.",
+      ],
+      plays: [
         {
           problem: "Una sesión vencida hacía fallar hasta las páginas públicas.",
           result: "El filtro de seguridad deja pasar lo público, y el cliente limpia la sesión y reintenta.",
@@ -38,12 +50,25 @@ export const sweetnest = {
       title: "SweetNest",
       summary:
         "Web app to search for accommodations by destination and dates, and book them. Hosts manage their bookings.",
-      plays: [
-        {
-          problem: "You could pick a date range even when no unit was free for every night.",
-          result:
-            "The backend checks for overlaps when the booking is created, and the UI only offers available units.",
+      role: "I built it on my own, from the database to the interface, as a project for Digital House's Professional Developer program.",
+      mainPlay: {
+        title: "Two people, the same room, the same second",
+        problem: "If two people booked the same unit at once, both could see it as free.",
+        steps: [
+          "The first booking locks the unit in the database (SELECT … FOR UPDATE).",
+          "The second one waits its turn.",
+          "Once in, it checks the dates again and sees the clash.",
+        ],
+        result: "Only one booking is saved. The other person gets a clear message.",
+        proof: {
+          label: "A test fires two bookings at once and requires that only one goes through: ReservasConcurrencyTests.java",
+          href: LINKS.sweetNestConcurrencyTest,
         },
+      },
+      next: [
+        "I would add AI search, so you could ask for \"somewhere quiet near the sea for four people\" instead of filling in filters. AI would understand the request. The backend would still check dates and availability.",
+      ],
+      plays: [
         {
           problem: "An expired session made even the public pages fail.",
           result: "The security filter lets public requests through, and the client clears the session and retries.",

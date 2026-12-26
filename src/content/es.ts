@@ -57,6 +57,31 @@ export const es = {
       },
     ],
   },
+  projectsSection: {
+    title: "Proyectos",
+    cta: "Ver la jugada",
+    code: "Código",
+    board: {
+      description:
+        "Pizarra de la jugada: dos reservas van hacia la misma unidad. La primera entra y se guarda; la segunda rebota y se rechaza.",
+      first: "Reserva 1",
+      second: "Reserva 2",
+      unit: "Misma unidad",
+      accepted: "Se guarda",
+      rejected: "Se rechaza",
+    },
+    caseStudy: {
+      role: "Mi parte",
+      stack: "Tecnologías",
+      problem: "Problema",
+      steps: "Movimientos",
+      result: "Resultado",
+      proof: "Prueba",
+      next: "Qué haría distinto hoy",
+      otherPlays: "Otras jugadas",
+      back: "Volver a proyectos",
+    },
+  },
   experience: [
     {
       company: "Incubadora Santander (Kikes)",

@@ -12,6 +12,8 @@ export const SITE = {
 export const LINKS = {
   sweetNestUi: "https://github.com/LethalCode23/SweetNestUI",
   sweetNestApp: "https://github.com/LethalCode23/SweetNestApp",
+  sweetNestConcurrencyTest:
+    "https://github.com/LethalCode23/SweetNestApp/blob/main/src/test/java/com/dh/demo/ReservasConcurrencyTests.java",
 } as const;
 
 /** Video del banner: 1280×720, 4,08 s, sin audio. El poster es su último fotograma. */

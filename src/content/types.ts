@@ -2,7 +2,7 @@ import type { Locale } from "@/lib/i18n";
 
 /**
  * Forma del contenido. Lo que en docs/PERFIL.md está como [PENDIENTE] no tiene campo aquí
- * (logros, institución y año de grado, "mi parte" en un proyecto): agregarlo cuando exista el dato.
+ * (logros, institución y año de grado): agregarlo cuando exista el dato.
  */
 
 /** "AAAA-MM". */
@@ -40,6 +40,37 @@ export type NavContent = {
   resume: string;
   /** Nombre accesible del cambio de idioma: "Ver en inglés". */
   switchLanguage: string;
+};
+
+/** Textos fijos de la sección de proyectos y de la página de un caso. */
+export type ProjectsContent = {
+  title: string;
+  /** Botón que abre el caso. */
+  cta: string;
+  code: string;
+  board: PlayBoardContent;
+  caseStudy: {
+    role: string;
+    stack: string;
+    problem: string;
+    steps: string;
+    result: string;
+    proof: string;
+    next: string;
+    otherPlays: string;
+    back: string;
+  };
+};
+
+/** Pizarra: dos reservas llegan a la misma unidad, una entra y la otra rebota. */
+export type PlayBoardContent = {
+  /** Descripción para lectores de pantalla. */
+  description: string;
+  first: string;
+  second: string;
+  unit: string;
+  accepted: string;
+  rejected: string;
 };
 
 export type Experience = {
@@ -80,6 +111,7 @@ export type SiteContent = {
   summary: string;
   nav: NavContent;
   hero: HeroContent;
+  projectsSection: ProjectsContent;
   experience: Experience[];
   education: Education[];
   languages: SpokenLanguage[];
@@ -91,10 +123,25 @@ export type Play = {
   result: string;
 };
 
+export type MainPlay = {
+  title: string;
+  problem: string;
+  /** Los movimientos, en orden. */
+  steps: string[];
+  result: string;
+  proof?: { label: string; href: string };
+};
+
 export type ProjectText = {
   title: string;
   summary: string;
+  /** Mi parte en el proyecto. */
+  role: string;
+  mainPlay: MainPlay;
+  /** Las otras jugadas, cortas. */
   plays: Play[];
+  /** Qué haría distinto hoy. */
+  next?: string[];
 };
 
 export type Project = {

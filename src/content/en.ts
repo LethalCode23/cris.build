@@ -56,6 +56,31 @@ export const en = {
       },
     ],
   },
+  projectsSection: {
+    title: "Projects",
+    cta: "See the play",
+    code: "Code",
+    board: {
+      description:
+        "Tactics board: two bookings head for the same unit. The first one gets in and is saved; the second one bounces off and is rejected.",
+      first: "Booking 1",
+      second: "Booking 2",
+      unit: "Same unit",
+      accepted: "Saved",
+      rejected: "Rejected",
+    },
+    caseStudy: {
+      role: "My part",
+      stack: "Technologies",
+      problem: "Problem",
+      steps: "Moves",
+      result: "Result",
+      proof: "Proof",
+      next: "What I would do differently today",
+      otherPlays: "Other plays",
+      back: "Back to projects",
+    },
+  },
   experience: [
     {
       company: "Incubadora Santander (Kikes)",
