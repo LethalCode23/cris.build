@@ -273,3 +273,14 @@ regenera `next dev`), `DESIGN.md`, `docs/README.md` (índice), `docs/ARQUITECTUR
   de un `<details>` de servidor (sin `"use client"`), con `<summary>` de 44 px (`"Ver los demás"` / `"See the rest"` en
   `projectsSection.work.more`), foco visible en `brand` y acceso completo con teclado y sin JavaScript.
 - Verificado: `npm run lint`, `npm run build` y HTML prerenderizado en `/es` y `/en` sin errores.
+
+---
+
+## 2026-12-26 — Logros, bloque C (Claude)
+
+- PDF regenerados en español e inglés, cada uno en una página. Para que cupieran salieron el curso de 80 horas, la nota de
+  aprendiz y "mi parte" de SweetNest, que siguen en la web, y se ajustaron márgenes y espacios. La letra no cambió.
+- Chrome a 360, 375, 768, 1280 y 1920 px en los dos idiomas, con "Ver los demás" cerrado y abierto: sin scroll horizontal ni
+  textos cortados. Teclado: 18 de 18 en el inicio y 12 de 12 en el caso; Enter y Espacio abren y cierran la lista.
+- Lighthouse en celular: accesibilidad 100 y CLS 0 en las cuatro páginas. Rendimiento 100 en el caso y entre 78 y 97 en el
+  inicio. La versión anterior a este plan, medida el mismo día, da entre 82 y 93: no viene de estos cambios (DT-010).

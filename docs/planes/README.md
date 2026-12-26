@@ -16,7 +16,7 @@ Al terminar un plan: `git mv` a `completados/`, actualizar esta tabla y anotar e
 ### En curso
 | Plan | Estado |
 |---|---|
-| Logros (`docs/LOGROS.md`, local: tiene notas privadas y no se sube) | Bloques A y B hechos, falta la revisión de Cristian. Sigue el C (Claude) |
+| Logros (`docs/LOGROS.md`, local: tiene notas privadas y no se sube) | Los tres bloques hechos, falta la revisión final de Cristian |
 
 ### Pendientes
 _(ninguno)_

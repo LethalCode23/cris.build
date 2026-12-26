@@ -21,7 +21,8 @@ Bugs, atajos y pendientes conocidos. **Nunca se borran filas:** cuando una se re
 |---|---|---|---|---|---|---|
 | DT-004 | 🟡 | SEO | Favicon por defecto y sin imagen Open Graph | `src/app/favicon.ico`, `app/[lang]/layout.tsx` | Favicon propio + `opengraph-image` | 2026-12-22 |
 | DT-008 | 🟡 | Proyectos | Falta el enlace de la versión publicada de SweetNest | `content/projects/sweetnest.ts` | Cristian pasa el enlace. Los README de SweetNestUI y SweetNestApp dicen "no está desplegado": corregirlos también | 2026-12-25 |
-| DT-009 | 🟡 | Contenido | Faltan datos de Cristian: correo público, un logro en Somic y otro en Uniciencia, los trabajos avícola, PQRS e inventarios, y el permiso de la empresa para contar como jugada completa el trabajo sin conexión | `docs/PERFIL.md`, `content/{es,en}.ts`, `constants/profile.ts` | Pasarlos a "Publicable" y de ahí a `content`. El correo va en `CONTACT.email`. Después, `npm run cv` | 2026-12-26 |
+| DT-009 | 🟡 | Contenido | Falta el correo público, y el permiso de la empresa para contar como jugada completa el trabajo sin conexión. Los logros y los otros trabajos ya están (Logros, 2026-12-26) | `docs/PERFIL.md`, `constants/profile.ts` | El correo va en `CONTACT.email`. Después, `npm run cv` | 2026-12-26 |
+| DT-010 | 🟡 | Rendimiento | Lighthouse en celular da entre 78 y 97 en el inicio con el mismo build. A veces aparece una tarea de 300 a 650 ms que no viene de ningún script, cerca de los 0,85 s. Ya pasaba antes de Logros. El caso da 100 | Banner del inicio (`components/hero/`), por confirmar | Medir con el sitio publicado y el equipo sin carga; si sigue, revisar la carga del video | 2026-12-26 |
 
 ## Resueltas
 

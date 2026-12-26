@@ -34,6 +34,7 @@ if (!chrome) throw new Error("No se encontró Chrome. Pon su ruta en CHROME_PATH
 const esc = (text) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const link = (href, label = href.replace(/^(https:\/\/(www\.)?|mailto:)/, "")) => `<a href="${esc(href)}">${esc(label)}</a>`;
 
+// El PDF es una sola página: deja por fuera el curso sin fecha, la nota del periodo y "mi parte" del proyecto, que sí están en la web.
 function render(lang) {
   const content = getContent(lang);
   const text = content.resumeSection;
@@ -53,7 +54,6 @@ function render(lang) {
       <h3>${esc(item.role)}</h3>
       <p class="meta">${esc(item.company)} · ${formatMonth(item.start, lang)} – ${esc(end)}</p>
       ${points.length > 1 ? `<ul>${points.map((point) => `<li>${esc(point)}</li>`).join("")}</ul>` : `<p>${esc(points[0])}</p>`}
-      ${item.note ? `<p>${esc(item.note)}</p>` : ""}
       <p class="meta">${esc(text.stack)}: ${esc(item.stack.join(", "))}</p>
     </article>`;
   });
@@ -61,7 +61,7 @@ function render(lang) {
   const projects = content.projects.map(
     (project) => `<article>
       <h3>${esc(project.title)}</h3>
-      <p>${esc(project.summary)} ${esc(project.role)}</p>
+      <p>${esc(project.summary)}</p>
       <p>${esc(labels.problem)}: ${esc(project.mainPlay.problem)} ${esc(labels.result)}: ${esc(project.mainPlay.result)}</p>
       <p class="meta">${esc(text.stack)}: ${esc(project.mainStack.join(", "))} · ${esc(content.projectsSection.code)}: ${project.repos
         .map((repo) => link(repo.href, repo.label))
@@ -71,7 +71,7 @@ function render(lang) {
 
   const skills = content.skills.map((group) => `<p><strong>${esc(group.area)}:</strong> ${esc(group.items.join(", "))}</p>`);
 
-  const education = content.education.map((item) => {
+  const education = content.education.filter((item) => item.period).map((item) => {
     const place = [item.institution, item.period].filter(Boolean).join(", ");
     return `<p><strong>${esc(item.title)}</strong>${place ? ` · ${esc(place)}` : ""}${item.note ? `. ${esc(item.note)}` : ""}</p>`;
   });
@@ -85,11 +85,11 @@ function render(lang) {
 <title>${esc(`${PERSON.fullName} · ${text.title}`)}</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;600&display=block">
 <style>
-  @page { size: A4; margin: 13mm 17mm; }
+  @page { size: A4; margin: 11mm 17mm; }
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { font: 400 9.6pt/1.42 "Host Grotesk", Arial, sans-serif; color: #121824; font-variant-ligatures: none; }
+  body { font: 400 9.6pt/1.36 "Host Grotesk", Arial, sans-serif; color: #121824; font-variant-ligatures: none; }
   h1 { font-size: 23pt; line-height: 1.1; font-weight: 600; letter-spacing: -0.02em; }
-  h2 { margin: 11pt 0 5pt; padding-bottom: 2pt; border-bottom: 0.6pt solid #a9b5c5; font-size: 12pt; line-height: 1.2; font-weight: 600; color: #1b48b8; }
+  h2 { margin: 10pt 0 4pt; padding-bottom: 2pt; border-bottom: 0.6pt solid #a9b5c5; font-size: 12pt; line-height: 1.2; font-weight: 600; color: #1b48b8; }
   h3 { font-size: 10.4pt; line-height: 1.3; font-weight: 600; }
   article + article { margin-top: 7pt; }
   strong { font-weight: 600; }
