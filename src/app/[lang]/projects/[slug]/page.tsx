@@ -38,8 +38,13 @@ export default async function Page({ params }: PageProps<"/[lang]/projects/[slug
         <Header lang={lang} brand={SITE.brand} nav={content.nav} path={`/projects/${slug}`} />
       </div>
       <main>
-        <CaseStudy project={project} text={content.projectsSection} backHref={`/${lang}#proyectos`} />
-        <Contact contact={CONTACT} text={content.contact} />
+        <CaseStudy
+          project={project}
+          text={content.projectsSection}
+          backHref={`/${lang}#proyectos`}
+          externalLabel={content.contact.external}
+        />
+        <Contact contact={CONTACT} text={content.contact} narrow />
       </main>
       <Footer
         name={PERSON.fullName}
@@ -47,6 +52,7 @@ export default async function Page({ params }: PageProps<"/[lang]/projects/[slug
         contact={CONTACT}
         sourceCode={SITE.sourceCode}
         text={content.contact}
+        narrow
       />
     </>
   );

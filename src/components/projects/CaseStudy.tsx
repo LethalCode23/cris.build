@@ -8,13 +8,15 @@ type Props = {
   project: LocalizedProject;
   text: ProjectsContent;
   backHref: string;
+  /** Aviso para lectores de pantalla en los enlaces que salen de la página. */
+  externalLabel: string;
 };
 
 const headingClass = "text-[clamp(1.5rem,2.2vw,1.75rem)] leading-[1.2] font-semibold tracking-[-0.02em] text-balance";
 const labelClass = "text-[14px] leading-[1.4] text-muted";
 
 /** Caso completo de un proyecto. Se entiende solo, sin pasar por el inicio. */
-export function CaseStudy({ project, text, backHref }: Props) {
+export function CaseStudy({ project, text, backHref, externalLabel }: Props) {
   const { mainPlay, stack, next } = project;
   const labels = text.caseStudy;
 
@@ -37,7 +39,7 @@ export function CaseStudy({ project, text, backHref }: Props) {
             <dt className={labelClass}>{text.code}</dt>
             <dd className="flex flex-wrap gap-x-6">
               {project.repos.map((repo) => (
-                <TextLink key={repo.href} href={repo.href}>
+                <TextLink key={repo.href} href={repo.href} externalLabel={externalLabel}>
                   {repo.label}
                 </TextLink>
               ))}
@@ -81,7 +83,9 @@ export function CaseStudy({ project, text, backHref }: Props) {
               <div>
                 <h3 className={labelClass}>{labels.proof}</h3>
                 <div className="max-w-[45ch]">
-                  <TextLink href={mainPlay.proof.href}>{mainPlay.proof.label}</TextLink>
+                  <TextLink href={mainPlay.proof.href} externalLabel={externalLabel}>
+                    {mainPlay.proof.label}
+                  </TextLink>
                 </div>
               </div>
             )}

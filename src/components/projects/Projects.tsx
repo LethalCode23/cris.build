@@ -10,10 +10,12 @@ type Props = {
   projects: LocalizedProject[];
   work: WorkItem[];
   text: ProjectsContent;
+  /** Aviso para lectores de pantalla en los enlaces que salen de la página. */
+  externalLabel: string;
 };
 
 /** Sección de proyectos y trabajos hechos en empresas. */
-export function Projects({ lang, projects, work, text }: Props) {
+export function Projects({ lang, projects, work, text, externalLabel }: Props) {
   return (
     <Section id="proyectos" title={text.title}>
       <div className="mt-8 grid gap-6">
@@ -22,6 +24,7 @@ export function Projects({ lang, projects, work, text }: Props) {
             key={project.slug}
             project={project}
             text={text}
+            externalLabel={externalLabel}
             caseHref={`/${lang}/projects/${project.slug}`}
           />
         ))}

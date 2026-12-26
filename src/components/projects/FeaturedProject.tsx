@@ -9,10 +9,12 @@ type Props = {
   text: ProjectsContent;
   /** Ruta del caso completo. */
   caseHref: string;
+  /** Aviso para lectores de pantalla en los enlaces que salen de la página. */
+  externalLabel: string;
 };
 
 /** Proyecto destacado: qué es, la jugada principal con su pizarra, el link al caso y el código. */
-export function FeaturedProject({ project, text, caseHref }: Props) {
+export function FeaturedProject({ project, text, caseHref, externalLabel }: Props) {
   const { mainPlay, mainStack } = project;
 
   return (
@@ -37,7 +39,7 @@ export function FeaturedProject({ project, text, caseHref }: Props) {
           <Button href={caseHref}>{text.cta}</Button>
           <span className="text-[16px] font-semibold text-muted">{text.code}</span>
           {project.repos.map((repo) => (
-            <TextLink key={repo.href} href={repo.href}>
+            <TextLink key={repo.href} href={repo.href} externalLabel={externalLabel}>
               {repo.label}
             </TextLink>
           ))}

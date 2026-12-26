@@ -27,7 +27,13 @@ export default async function Page({ params }: PageProps<"/[lang]">) {
           video={HERO_MEDIA.video}
           header={<Header lang={lang} brand={SITE.brand} nav={content.nav} floating />}
         />
-        <Projects lang={lang} projects={content.projects} work={content.work} text={content.projectsSection} />
+        <Projects
+          lang={lang}
+          projects={content.projects}
+          work={content.work}
+          text={content.projectsSection}
+          externalLabel={content.contact.external}
+        />
         <Resume
           lang={lang}
           name={PERSON.fullName}
