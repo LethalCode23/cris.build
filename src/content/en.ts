@@ -127,7 +127,7 @@ export const en = {
         "I build and maintain transactional, logistics and high-volume operations systems, and integrate cloud services.",
       achievement:
         "I single-handedly built the van sales and delivery modules of a native Android app. They let people sell and deliver offline, and send the data once the connection is back, without duplicates.",
-      stack: [".NET (C#)", "Java", "Kotlin", "Android Studio", "Google Cloud Platform", "SQL Server", "Sybase", "Git", "GitLab"],
+      stack: ["Java", "Android", ".NET", "SQL Server", "Google Cloud"],
     },
     {
       company: "Somic S.A.S. (Caja de Software)",
@@ -136,7 +136,7 @@ export const en = {
       end: "2026-07",
       summary:
         "Enterprise web and mobile apps on service-oriented architectures and low-code solutions, in agile teams.",
-      stack: ["Java", "Node.js", "JavaScript", "GeneXus (Web and Mobile)", "SQL Server", "Git", "GitHub", "GeneXus Server"],
+      stack: ["Java", "Node.js", "JavaScript", "GeneXus (Web and Mobile)", "SQL Server"],
     },
     {
       company: "Uniciencia",
@@ -146,7 +146,7 @@ export const en = {
       summary:
         "Information systems, web platforms and native mobile apps for academic and administrative management.",
       note: "SENA apprentice until January 2022, then hired directly.",
-      stack: ["Android Studio", "Java", "Kotlin", "PHP", "Laravel", "Angular", "JavaScript", "TypeScript", "MySQL", "MariaDB", "Git", "GitHub"],
+      stack: ["Java", "Kotlin", "PHP", "Laravel", "MySQL"],
     },
   ],
   education: [
@@ -176,10 +176,10 @@ export const en = {
   ],
   skills: [
     { area: "Backend", items: ["Java (Spring Boot)", ".NET (C#)", "Node.js", "PHP (Laravel)"] },
-    { area: "Architecture", items: ["REST APIs", "Clean Architecture", "Hexagonal", "MVC", "Microservices"] },
-    { area: "Databases", items: ["SQL Server", "Sybase", "MySQL", "MariaDB"] },
     { area: "Mobile", items: ["Native Android with Kotlin and Java", "GeneXus Mobile"] },
-    { area: "Frontend", items: ["Angular", "TypeScript", "JavaScript", "React"] },
+    { area: "Databases", items: ["SQL Server", "Sybase", "MySQL", "MariaDB"] },
+    { area: "Architecture", items: ["REST APIs", "Clean Architecture", "Hexagonal", "MVC", "Microservices"] },
     { area: "Cloud and version control", items: ["Google Cloud Platform", "Git", "GitLab", "GitHub", "GitFlow"] },
+    { area: "Frontend", items: ["Angular", "TypeScript", "JavaScript", "React"] },
   ],
 } satisfies SiteContent;

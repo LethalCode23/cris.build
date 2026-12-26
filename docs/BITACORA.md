@@ -202,3 +202,16 @@ regenera `next dev`), `DESIGN.md`, `docs/README.md` (índice), `docs/ARQUITECTUR
   del título en celular y en columna izquierda desde `sm`, etiquetas `Problema` y `Solución` en `<dl>`, y rol junto a las
   tecnologías al cierre. Con la lista vacía no se renderiza nada.
 - Verificado: `npm run lint`, `npm run build` y HTML prerenderizado en `/es` y `/en` sin errores.
+
+---
+
+## 2026-12-26 — Hoja de vida, revisión de B y bloque C (Claude)
+
+- "Trabajo en empresas": revisado en Chrome, también con cuatro trabajos de prueba. El título de cada trabajo baja a 20 px
+  para que se distinga del de la lista (`DESIGN.md`).
+- Sección `#hoja-de-vida` (`Resume`, `ExperienceItem`, `SkillList`): resumen, experiencia, habilidades, estudios e idiomas.
+  El menú ya llega desde el inicio y desde el caso.
+- `ui/Section` reúne el marco y el título de las secciones del inicio; Proyectos se ve igual.
+- El botón del PDF se probó con un archivo temporal. No aparece hasta que `RESUME_PDF` tenga la ruta (bloque E, DT-002).
+- Verificado en Chrome a 360, 375, 768, 1280 y 1920 px en los dos idiomas: sin scroll horizontal ni textos cortados. Lint y
+  build limpios.

@@ -128,7 +128,7 @@ export const es = {
         "Desarrollo y mantengo sistemas transaccionales, de logística y de operación masiva, e integro servicios en la nube.",
       achievement:
         "Construí solo los módulos de autoventa y entregas de una app nativa de Android. Permiten vender y entregar sin internet, y envían los datos cuando vuelve la señal, sin duplicarlos.",
-      stack: [".NET (C#)", "Java", "Kotlin", "Android Studio", "Google Cloud Platform", "SQL Server", "Sybase", "Git", "GitLab"],
+      stack: ["Java", "Android", ".NET", "SQL Server", "Google Cloud"],
     },
     {
       company: "Somic S.A.S. (Caja de Software)",
@@ -137,7 +137,7 @@ export const es = {
       end: "2026-07",
       summary:
         "Aplicaciones web y móviles empresariales sobre arquitecturas orientadas a servicios y soluciones low-code, en equipos ágiles.",
-      stack: ["Java", "Node.js", "JavaScript", "GeneXus (Web y Mobile)", "SQL Server", "Git", "GitHub", "GeneXus Server"],
+      stack: ["Java", "Node.js", "JavaScript", "GeneXus (Web y Mobile)", "SQL Server"],
     },
     {
       company: "Uniciencia",
@@ -147,7 +147,7 @@ export const es = {
       summary:
         "Sistemas de información, plataformas web y aplicaciones móviles nativas para la gestión académica y administrativa.",
       note: "Aprendiz SENA hasta enero de 2022 y contratación directa desde entonces.",
-      stack: ["Android Studio", "Java", "Kotlin", "PHP", "Laravel", "Angular", "JavaScript", "TypeScript", "MySQL", "MariaDB", "Git", "GitHub"],
+      stack: ["Java", "Kotlin", "PHP", "Laravel", "MySQL"],
     },
   ],
   education: [
@@ -177,10 +177,10 @@ export const es = {
   ],
   skills: [
     { area: "Backend", items: ["Java (Spring Boot)", ".NET (C#)", "Node.js", "PHP (Laravel)"] },
-    { area: "Arquitectura", items: ["APIs REST", "Clean Architecture", "Hexagonal", "MVC", "Microservicios"] },
-    { area: "Bases de datos", items: ["SQL Server", "Sybase", "MySQL", "MariaDB"] },
     { area: "Móvil", items: ["Android nativo con Kotlin y Java", "GeneXus Mobile"] },
-    { area: "Frontend", items: ["Angular", "TypeScript", "JavaScript", "React"] },
+    { area: "Bases de datos", items: ["SQL Server", "Sybase", "MySQL", "MariaDB"] },
+    { area: "Arquitectura", items: ["APIs REST", "Clean Architecture", "Hexagonal", "MVC", "Microservicios"] },
     { area: "Nube y versiones", items: ["Google Cloud Platform", "Git", "GitLab", "GitHub", "GitFlow"] },
+    { area: "Frontend", items: ["Angular", "TypeScript", "JavaScript", "React"] },
   ],
 } satisfies SiteContent;

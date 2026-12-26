@@ -136,6 +136,7 @@ export type Experience = {
   achievement?: string;
   /** Aclaración del periodo, si la hay. */
   note?: string;
+  /** Máximo cinco. La lista completa va en el PDF. */
   stack: string[];
 };
 

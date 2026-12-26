@@ -13,8 +13,8 @@ Referencias: [`DESIGN.md`](../../../DESIGN.md) y [`ARQUITECTURA.md`](../../ARQUI
 | 0 | Cristian | ⏳ en paralelo | Datos que faltan. No frena A, B ni C |
 | A | Claude | ✅ 2026-12-26 | Ajustes de Proyectos, rol nuevo, contenido y tipos |
 | B | Antigravity | ✅ 2026-12-26 | "Trabajo en empresas", dentro de Proyectos |
-| C | Claude | ⏳ siguiente | Sección de hoja de vida |
-| D | Antigravity | ⬜ pendiente | Contacto y pie de página |
+| C | Claude | ✅ 2026-12-26 | Sección de hoja de vida |
+| D | Antigravity | ⏳ siguiente | Contacto y pie de página |
 | E | Cristian | ⬜ pendiente | PDF en español e inglés |
 | F | Claude | ⬜ pendiente | Revisión en celular, teclado y velocidad |
 
@@ -194,13 +194,20 @@ Móvil          Android ...         ...
 Bases de datos SQL Server ...      Idiomas
 ```
 
-- [ ] `<section id="hoja-de-vida">` con `<h2>` y el mismo `scroll-margin` de Proyectos
-- [ ] Experiencia en `<ol>`, con las fechas en `<time>`
-- [ ] Máximo cinco tecnologías por trabajo
-- [ ] Habilidades en este orden: Backend, Móvil, Bases de datos, Arquitectura, Nube y versiones, Frontend
-- [ ] "Descargar PDF" aparece solo cuando exista el archivo del idioma
+- [x] `<section id="hoja-de-vida">` con `<h2>` y el mismo `scroll-margin` de Proyectos
+- [x] Experiencia en `<ol>`, con las fechas en `<time>`
+- [x] Máximo cinco tecnologías por trabajo
+- [x] Habilidades en este orden: Backend, Móvil, Bases de datos, Arquitectura, Nube y versiones, Frontend
+- [x] "Descargar PDF" aparece solo cuando exista el archivo del idioma
 
 **Listo cuando:** en 20 segundos se sabe dónde trabajo, desde cuándo y con qué.
+
+Notas de cierre:
+- **Archivos fuera de la lista:** `ui/Section.tsx` (marco y título de las secciones del inicio), `Projects`, `ui/Button.tsx`
+  (opción `download`), `constants/profile.ts`, `content/{types,es,en}.ts` y `WorkItem` (tamaño del título).
+- **Para D:** el contacto va después de `<Resume>` en `page.tsx`.
+- **Para E:** además de subir los PDF a `public/cv/`, hay que poner su ruta en `RESUME_PDF` (`constants/profile.ts`). Con eso
+  aparece el botón.
 
 ## Bloque D (Antigravity): contacto y pie
 

@@ -21,7 +21,7 @@ Bugs, atajos y pendientes conocidos. **Nunca se borran filas:** cuando una se re
 |---|---|---|---|---|---|---|
 | DT-002 | 🟡 | CV | Falta el PDF de la hoja de vida | `public/cv/` | Subirlo cuando se haga la sección de hoja de vida | 2026-12-22 |
 | DT-004 | 🟡 | SEO | Favicon por defecto y sin imagen Open Graph | `src/app/favicon.ico`, `app/[lang]/layout.tsx` | Favicon propio + `opengraph-image` | 2026-12-22 |
-| DT-005 | 🟠 | Navegación | Menú, "Ver proyectos" y "Mejor jugada" apuntan a `#proyectos` y `#hoja-de-vida`, que todavía no existen | `components/layout/Header.tsx`, `content/{es,en}.ts` | `#proyectos` ya existe (2026-12-25). Sigue abierta por `#hoja-de-vida` | 2026-12-22 |
+| DT-005 | 🟠 | Navegación | Menú, "Ver proyectos" y "Mejor jugada" apuntan a `#proyectos` y `#hoja-de-vida`, que todavía no existen | `components/layout/Header.tsx`, `content/{es,en}.ts` | `#proyectos` (2026-12-25) y `#hoja-de-vida` (2026-12-26) ya existen. Pasa a "Resueltas" en la revisión final (hoja de vida, bloque F) | 2026-12-22 |
 | DT-008 | 🟡 | Proyectos | Falta el enlace de la versión publicada de SweetNest | `content/projects/sweetnest.ts` | Cristian pasa el enlace. Los README de SweetNestUI y SweetNestApp dicen "no está desplegado": corregirlos también | 2026-12-25 |
 
 ## Resueltas

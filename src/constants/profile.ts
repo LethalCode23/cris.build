@@ -1,3 +1,5 @@
+import type { Locale } from "@/lib/i18n";
+
 // Datos que no cambian con el idioma. Fuente: docs/PERFIL.md → "Publicable".
 // El correo sigue pendiente allá: no se agrega hasta que esté.
 
@@ -17,6 +19,9 @@ export const CONTACT: { email?: string; linkedin: string; github: string } = {
   linkedin: "https://www.linkedin.com/in/cristian-diaz-92077a194",
   github: "https://github.com/LethalCode23",
 };
+
+/** PDF de la hoja de vida por idioma, en `public/cv/` (DT-002). Sin ruta, el botón de descarga no aparece. */
+export const RESUME_PDF: Partial<Record<Locale, string>> = {};
 
 export const LINKS = {
   sweetNestUi: "https://github.com/LethalCode23/SweetNestUI",
