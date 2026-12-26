@@ -74,6 +74,7 @@ export const en = {
       note: "Private code: I explain the solution, not the details.",
       problem: "Problem",
       solution: "Solution",
+      more: "See the rest",
     },
     caseStudy: {
       role: "My part",

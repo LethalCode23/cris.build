@@ -75,6 +75,7 @@ export const es = {
       note: "Código privado: cuento la solución, no los detalles.",
       problem: "Problema",
       solution: "Solución",
+      more: "Ver los demás",
     },
     caseStudy: {
       role: "Mi parte",

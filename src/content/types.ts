@@ -56,6 +56,8 @@ export type ProjectsContent = {
     note: string;
     problem: string;
     solution: string;
+    /** Abre los trabajos que siguen después de los tres primeros. */
+    more: string;
   };
   caseStudy: {
     role: string;

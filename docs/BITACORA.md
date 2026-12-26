@@ -262,3 +262,14 @@ regenera `next dev`), `DESIGN.md`, `docs/README.md` (índice), `docs/ARQUITECTUR
 - Logros en los dos trabajos anteriores y cinco trabajos nuevos en la lista, que ahora se llama "Más trabajos".
 - Habilidades: PostgreSQL, Slim y seguridad. Estudios: nota del proyecto de grado.
 - Los PDF todavía salen con los datos anteriores: se regeneran en el bloque C.
+
+---
+
+## 2026-12-26 — Logros, bloque B (Antigravity)
+
+- `ExperienceItem`: lista de logros con marcador propio alineado al borde izquierdo cuando son dos o tres y párrafo cuando es
+  uno; la nota aclaratoria del periodo pasa a 14 px con más aire respecto a la lista.
+- `WorkList` y `WorkItem`: "Más trabajos" muestra los tres primeros con relleno vertical más compacto y agrupa el resto dentro
+  de un `<details>` de servidor (sin `"use client"`), con `<summary>` de 44 px (`"Ver los demás"` / `"See the rest"` en
+  `projectsSection.work.more`), foco visible en `brand` y acceso completo con teclado y sin JavaScript.
+- Verificado: `npm run lint`, `npm run build` y HTML prerenderizado en `/es` y `/en` sin errores.
