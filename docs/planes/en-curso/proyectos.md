@@ -14,7 +14,7 @@ Referencias: [`DESIGN.md`](../../../DESIGN.md) y [`ARQUITECTURA.md`](../../ARQUI
 | B | Claude | ✅ 2026-12-25 | Sección en la página de inicio, quieta |
 | C | Claude | ✅ 2026-12-25 | Página del caso, quieta |
 | D | Antigravity | ✅ 2026-12-25 | Las jugadas se dibujan al bajar |
-| E | Antigravity | ⏳ siguiente | Revisión en celular, teclado y velocidad |
+| E | Claude | ✅ 2026-12-25 | Revisión en celular, teclado y velocidad |
 
 ✅ hecho (con fecha) · ⏳ siguiente · ⬜ pendiente. Detalle de lo hecho → `docs/BITACORA.md`.
 
@@ -188,13 +188,19 @@ Notas de cierre:
 - **Ajuste (Claude, 2026-12-25):** con JS lento la pizarra se veía dibujada y se borraba antes de animarse, y si se salía a
   mitad del dibujo se repetía al volver. Los dos casos se reprodujeron y quedaron corregidos.
 
-## Bloque E (Antigravity): revisión
+## Bloque E (Claude): revisión
 
-- [ ] 375, 768, 1280 y 1920 px, en los dos idiomas
-- [ ] Teclado completo y foco visible
-- [ ] Links directos: `/es/projects/sweetnest` y `/en/projects/sweetnest`
-- [ ] Lighthouse en celular: 90 o más en rendimiento y 100 en accesibilidad, en el inicio y en el caso
-- [ ] Mover DT-005 a "Resueltas" en lo que toca a proyectos. `#hoja-de-vida` sigue abierta
+- [x] 375, 768, 1280 y 1920 px, en los dos idiomas
+- [x] Teclado completo y foco visible
+- [x] Links directos: `/es/projects/sweetnest` y `/en/projects/sweetnest`
+- [x] Lighthouse en celular: 90 o más en rendimiento y 100 en accesibilidad, en el inicio y en el caso
+- [x] DT-005: resuelta en lo que toca a proyectos. Sigue en "Abiertas" por `#hoja-de-vida`
+- [ ] **Cristian:** revisión visual, sobre todo si la animación explica mejor que el dibujo quieto (si no, se quita)
+
+Notas de cierre:
+- Lo hizo Claude por decisión de Cristian. Lighthouse en celular (rendimiento / accesibilidad): `/es` 97/100, `/en` 98/100
+  y el caso 100/100 en los dos idiomas. CLS 0 en todas.
+- El menú ya entra a 360 px (DT-007 resuelta).
 
 ## Por fuera de este plan
 

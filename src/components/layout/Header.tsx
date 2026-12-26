@@ -15,7 +15,7 @@ type Props = {
 };
 
 const linkClass =
-  "inline-flex min-h-11 shrink-0 items-center rounded-full px-1.5 text-[16px] whitespace-nowrap font-semibold text-muted transition-colors duration-200 hover:text-foreground sm:px-4";
+  "inline-flex min-h-11 shrink-0 items-center rounded-full px-1.5 max-[374px]:px-1 text-[16px] whitespace-nowrap font-semibold text-muted transition-colors duration-200 hover:text-foreground sm:px-4";
 
 /** Menú: vidrio sobre el banner, `surface` sobre fondo liso (DESIGN.md → Vidrio). */
 export function Header({ lang, brand, nav, path, floating = false }: Props) {
@@ -29,7 +29,7 @@ export function Header({ lang, brand, nav, path, floating = false }: Props) {
       <Link
         href={`/${lang}`}
         aria-label={nav.home}
-        className="inline-flex min-h-11 items-center rounded-full px-2.5 text-[18px] sm:px-3 font-semibold tracking-[-0.02em] text-foreground"
+        className="inline-flex min-h-11 items-center rounded-full px-2.5 max-[374px]:px-2 text-[18px] sm:px-3 font-semibold tracking-[-0.02em] text-foreground"
       >
         {brand}
       </Link>

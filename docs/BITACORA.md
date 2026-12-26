@@ -159,3 +159,14 @@ regenera `next dev`), `DESIGN.md`, `docs/README.md` (índice), `docs/ARQUITECTUR
 - La cancha, la unidad y todos los textos quedan visibles desde el primer momento. Sin JS el SSR entrega la pizarra dibujada,
   y con `prefers-reduced-motion` pasa directo a `done` sin movimiento.
 - Verificado: `npm run lint`, `npm run build` y HTML prerenderizado en `/es`, `/en` y `/[lang]/projects/sweetnest` sin errores.
+
+---
+
+## 2026-12-25 — Proyectos, ajuste de D y bloque E (Claude)
+
+- Pizarra: con JS lento se veía dibujada, se borraba y se volvía a dibujar; y si se salía a mitad, se repetía al volver.
+  Corregido en `usePlayBoard.ts` y `globals.css`, reutilizando `data-intro`.
+- Revisión en Chrome a 375, 768, 1280 y 1920 px en los dos idiomas, inicio y caso: sin scroll horizontal ni textos cortados.
+  Teclado completo con foco visible en las dos páginas. Animación una sola vez; sin JS y con movimiento reducido sale dibujada.
+- Lighthouse en celular (rendimiento / accesibilidad): `/es` 97/100, `/en` 98/100, caso 100/100 en los dos idiomas. CLS 0.
+- El menú entra a 360 px: DT-007 resuelta.
