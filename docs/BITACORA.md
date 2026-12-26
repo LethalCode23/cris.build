@@ -314,3 +314,11 @@ regenera `next dev`), `DESIGN.md`, `docs/README.md` (índice), `docs/ARQUITECTUR
 - Hover en menú, idioma, botones, enlaces, datos y tecnologías. Los de `Button` y `TextLink` son de toda la página.
 - Entrada de unos 4 segundos: video, arco, pestañas, datos y carrusel. El arco sale a los 3 s porque antes la persona todavía está
   entrando y le cruzaba la cara.
+
+---
+
+## 2026-12-26 — Banner v2, bloque C (Claude)
+
+- En la entrada, el nombre se ve apagado y se enciende de izquierda a derecha al paso de Cristian. Después suben el rol y la frase.
+- Los tiempos salen de medir el video y cambian con el ancho: en celular va recortado y él aparece más tarde.
+- El menú y los botones siguen visibles desde el primer momento. Con movimiento reducido o sin JavaScript, todo sale encendido.

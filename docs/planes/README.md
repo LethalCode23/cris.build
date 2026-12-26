@@ -16,7 +16,7 @@ Al terminar un plan: `git mv` a `completados/`, actualizar esta tabla y anotar e
 ### En curso
 | Plan | Estado |
 |---|---|
-| [`banner-v2.md`](en-curso/banner-v2.md) | Bloques A y B hechos. Falta la revisión de Cristian para cerrarlo |
+| [`banner-v2.md`](en-curso/banner-v2.md) | Bloques A, B y C hechos. Falta la revisión de Cristian para cerrarlo |
 
 ### Pendientes
 | Plan | Estado |

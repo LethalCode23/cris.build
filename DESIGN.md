@@ -83,7 +83,7 @@ Bordes de 1 px. Botones y links de mínimo 44 px de alto.
 ## Animación
 
 - Una pieza fuerte: la entrada del inicio, unos 4 segundos (lo que dura el video), en cada carga de la página.
-- Orden: cancha, foto, arco, pestañas, datos uno por uno, carrusel. El arco espera a que la persona esté en su lugar, para no cruzarle la cara. El menú, el nombre, la frase y los botones se ven desde el primer momento.
+- Orden: cancha, foto, nombre, rol, frase, arco, pestañas, datos uno por uno, carrusel. El arco espera a que la persona esté en su lugar, para no cruzarle la cara. El nombre se ve apagado desde el primer momento y se enciende cuando la persona pasa por delante. El menú y los botones no se animan.
 - Tiempos en `src/hooks/useHeroIntro.ts`; cuentan desde que el video empieza a correr.
 - **El carrusel es lo único que se mueve solo.** Para con el mouse, con el foco y con su botón de pausa. Nada más se suma a esta lista.
 - Lo demás solo responde a lo que hace la persona, en 150 a 250 ms, y con el teclado igual que con el mouse:

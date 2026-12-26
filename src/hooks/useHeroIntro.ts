@@ -7,6 +7,17 @@ import { useEffect, type CSSProperties, type RefObject } from "react";
  * Cuentan desde el evento `playing` del video, no desde la carga de la página.
  */
 const TIMINGS = {
+  /**
+   * El nombre se enciende mientras la persona pasa por delante. Medido en `hero.mp4`: entre más angosta la pantalla, más
+   * recortado el video y más tarde aparece. El rol sale cuando el nombre termina, y la frase detrás.
+   */
+  name: {
+    base: { startMs: 900, durationMs: 500 },
+    md: { startMs: 550, durationMs: 750 },
+    lg: { startMs: 150, durationMs: 750 },
+  },
+  /** Lo que espera la frase después del rol. */
+  headlineGapMs: 120,
   /** Empieza a dibujarse el arco, con la persona ya en su lugar: antes, le cruzaría la cara. */
   arcMs: 3000,
   /** Lo que tarda cada mitad del arco. */
@@ -113,6 +124,13 @@ export function useHeroIntro(videoRef: RefObject<HTMLVideoElement | null>, src: 
   }, [videoRef, src]);
 
   return {
+    "--intro-name-start-base": `${TIMINGS.name.base.startMs}ms`,
+    "--intro-name-duration-base": `${TIMINGS.name.base.durationMs}ms`,
+    "--intro-name-start-md": `${TIMINGS.name.md.startMs}ms`,
+    "--intro-name-duration-md": `${TIMINGS.name.md.durationMs}ms`,
+    "--intro-name-start-lg": `${TIMINGS.name.lg.startMs}ms`,
+    "--intro-name-duration-lg": `${TIMINGS.name.lg.durationMs}ms`,
+    "--intro-headline-gap": `${TIMINGS.headlineGapMs}ms`,
     "--intro-arc": `${TIMINGS.arcMs}ms`,
     "--intro-arc-half": `${TIMINGS.arcHalfMs}ms`,
     "--intro-strip": `${TIMINGS.stripMs}ms`,

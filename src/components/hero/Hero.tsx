@@ -37,12 +37,21 @@ export function Hero({ name, role, headline, hero, contactLabel, poster, video, 
       >
         <h1
           id="hero-name"
-          className="-ml-[0.025em] text-name font-semibold whitespace-nowrap xl:[--text-name:min(150px,calc((50vw-0.285*var(--hero-h)-3.6rem)/3.03))]"
+          data-intro-name=""
+          className="-ml-[0.025em] w-fit pr-[0.07em] text-name font-semibold whitespace-nowrap xl:[--text-name:min(150px,calc((50vw-0.285*var(--hero-h)-3.6rem)/3.03))]"
         >
           {name}
         </h1>
-        <p className="mt-3 text-[22px] leading-[1.3] font-semibold tracking-[-0.01em] xl:mt-4 xl:text-[26px]">{role}</p>
-        <p className="mt-2 max-w-[34ch] text-[18px] leading-[1.45] xl:max-w-[min(27.5rem,calc(50vw-0.335*var(--hero-h)-3.5rem))] xl:text-[20px]">
+        <p
+          data-intro-item="role"
+          className="mt-3 text-[22px] leading-[1.3] font-semibold tracking-[-0.01em] xl:mt-4 xl:text-[26px]"
+        >
+          {role}
+        </p>
+        <p
+          data-intro-item="headline"
+          className="mt-2 max-w-[34ch] text-[18px] leading-[1.45] xl:max-w-[min(27.5rem,calc(50vw-0.335*var(--hero-h)-3.5rem))] xl:text-[20px]"
+        >
           {headline}
         </p>
         <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2">

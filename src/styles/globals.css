@@ -86,7 +86,51 @@
   }
 }
 
-/* Qué se anima y cuándo: el arco, las pestañas, cada dato del grupo activo y el carrusel. El nombre, la frase y los botones se ven siempre. */
+/*
+ * El nombre se ve apagado y se enciende de izquierda a derecha, al paso de la persona. La máscara mide 230 %: en 100 % solo
+ * se ve su parte apagada, y en 0 % la encendida. Los tiempos cambian con el ancho (useHeroIntro).
+ */
+@keyframes intro-name-light {
+  from {
+    mask-position: 100% 0;
+  }
+  to {
+    mask-position: 0% 0;
+  }
+}
+
+:is([data-intro-name], [data-intro-item="role"], [data-intro-item="headline"]) {
+  --name-start: var(--intro-name-start-base);
+  --name-duration: var(--intro-name-duration-base);
+
+  @media (width >= 48rem) {
+    --name-start: var(--intro-name-start-md);
+    --name-duration: var(--intro-name-duration-md);
+  }
+
+  @media (width >= 64rem) {
+    --name-start: var(--intro-name-start-lg);
+    --name-duration: var(--intro-name-duration-lg);
+  }
+}
+
+:is([data-intro="waiting"], [data-intro="playing"]) [data-intro-name] {
+  mask: linear-gradient(90deg, black 44%, rgb(0 0 0 / 0.25) 56%) 100% 0 / 230% 100% no-repeat;
+}
+
+[data-intro="playing"] [data-intro-name] {
+  animation: intro-name-light var(--name-duration) linear var(--name-start) both;
+}
+
+/* Qué más se anima y cuándo: el rol, la frase, el arco, las pestañas, cada dato del grupo activo y el carrusel. */
+[data-intro-item="role"] {
+  --intro-delay: calc(var(--name-start) + var(--name-duration));
+}
+
+[data-intro-item="headline"] {
+  --intro-delay: calc(var(--name-start) + var(--name-duration) + var(--intro-headline-gap));
+}
+
 [data-intro-item="tabs"] {
   --intro-delay: var(--intro-tabs);
 }
