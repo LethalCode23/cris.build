@@ -13,7 +13,7 @@ Referencias: [`DESIGN.md`](../../../DESIGN.md) y [`ARQUITECTURA.md`](../../ARQUI
 | B | Antigravity | ✅ 2026-12-22 | Pestañas para cambiar los datos |
 | C | Claude | ✅ 2026-12-22 | Video y entrada |
 | D | Antigravity | ✅ 2026-12-22 | Animación al pasar el mouse |
-| E | Antigravity | ✅ 2026-12-23 | Revisión en celular, teclado y velocidad (queda prueba real de Cristian) |
+| E | Antigravity | ✅ 2026-12-23 | Revisión en celular, teclado y velocidad |
 
 ✅ hecho (con fecha) · ⏳ siguiente · ⬜ pendiente. Detalle de lo hecho → `docs/BITACORA.md`.
 
@@ -230,7 +230,7 @@ Archivos: `src/components/layout/LanguageSwitch.tsx` y `src/styles/globals.css` 
 - [x] Lighthouse en celular: 90 o más en rendimiento y 100 en accesibilidad
 - [x] Contraste de `muted` sobre el fotograma más claro del video
 - [x] Resultado en `docs/BITACORA.md`. Lo que no se arregle va a `docs/DEUDA_TECNICA.md` como `DT-xxx`
-- [ ] **Cristian:** Chrome, Safari en iPhone, Firefox y un celular real (que el vidrio no trabe el movimiento)
+- [x] **Cristian:** Chrome, Safari en iPhone, Firefox y un celular real (que el vidrio no trabe el movimiento). Confirmado el 2026-12-25
 
 Notas de cierre:
 - 375, 768, 1280 y 1920 px en `/es` y `/en` (las 3 pestañas): 0 px de salto vertical al cambiar de grupo, sin scroll horizontal, sin textos cortados y todos los botones/enlaces ≥ 44 px. A 375 px el menú entra en una fila sin recortes (`DT-007` queda solo para `< 360 px` o si se agregan enlaces).

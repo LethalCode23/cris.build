@@ -24,7 +24,7 @@ regenera `next dev`), `DESIGN.md`, `docs/README.md` (índice), `docs/ARQUITECTUR
 - Tokens de `DESIGN.md` (oscuro, Host Grotesk) en `src/styles/`. Contenido de "Publicable" de `docs/PERFIL.md`
   en es y en, con `getContent` que rompe el build ante datos vacíos o pendientes. `PERFIL.md` en `.gitignore`.
 - Plan del banner validado contra DESIGN y ARQUITECTURA y repartido entre Claude y Antigravity:
-  [`planes/en-curso/banner-inicio.md`](./planes/en-curso/banner-inicio.md). Bloque 0 cerrado con el commit base.
+  [`planes/completados/banner-inicio.md`](./planes/completados/banner-inicio.md). Bloque 0 cerrado con el commit base.
 
 ---
 
@@ -108,3 +108,10 @@ regenera `next dev`), `DESIGN.md`, `docs/README.md` (índice), `docs/ARQUITECTUR
 
 - Decisión de Cristian: se quitó la marca de `sessionStorage` (`lib/heroIntro.ts`, `hooks/useHeroIntro.ts`). Movimiento
   reducido, sin JS y el fallback de 3 s siguen igual.
+
+---
+
+## 2026-12-25 — Banner de inicio cerrado
+
+- Cristian confirmó que todo quedó bien en su revisión. El plan pasa a
+  [`planes/completados/banner-inicio.md`](./planes/completados/banner-inicio.md).

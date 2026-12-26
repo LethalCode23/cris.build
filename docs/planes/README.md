@@ -11,15 +11,15 @@ Para un plan nuevo, copiar [`_plantilla.md`](./_plantilla.md).
 
 Al terminar un plan: `git mv` a `completados/`, actualizar esta tabla y anotar en `docs/BITACORA.md`.
 
-## Índice (actualizado 2026-12-23)
+## Índice (actualizado 2026-12-25)
 
 ### En curso
-| Plan | Qué falta |
-|---|---|
-| [`banner-inicio.md`](en-curso/banner-inicio.md) | 0, A, B, C, D y E ✅. Solo falta la prueba de Cristian en navegadores y celular real para cerrar en `completados/` |
+_(ninguno)_
 
 ### Pendientes
 _(ninguno)_
 
 ### Completados
-_(ninguno)_
+| Plan | Cerrado |
+|---|---|
+| [`banner-inicio.md`](completados/banner-inicio.md) | 2026-12-25 |

@@ -3,7 +3,7 @@
 import { useEffect, type CSSProperties, type RefObject } from "react";
 
 /**
- * Todos los tiempos de la entrada (docs/planes/en-curso/banner-inicio.md → Bloque C).
+ * Todos los tiempos de la entrada (docs/planes/completados/banner-inicio.md → Bloque C).
  * Cuentan desde el evento `playing` del video, no desde la carga de la página.
  */
 const TIMINGS = {
