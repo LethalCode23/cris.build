@@ -10,7 +10,7 @@ Arquitectura y reglas **estables** del sitio. **Mantener corto y vigente.**
 Portafolio de Cristian: una sola página en español (`/es`) e inglés (`/en`); `/` redirige a `/es`.
 Next.js 16 (App Router, Turbopack, **Cache Components** activado) · React 19 · TypeScript · Tailwind CSS 4.
 Host Grotesk, solo modo oscuro. Sin backend: el contenido es TypeScript en `src/content/`.
-`lucide-react` solo se usa en los datos del banner, la pausa del carrusel y el icono de descarga de `components/ui/Button.tsx`.
+`lucide-react` solo se usa en los datos del banner, la pausa del carrusel, los badges de "Más trabajos" y el icono de descarga de `components/ui/Button.tsx`.
 
 **Next 16 cambió APIs.** Antes de usar algo de Next que no esté ya en el código, leer la guía en
 `node_modules/next/dist/docs/`.

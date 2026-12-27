@@ -61,15 +61,13 @@ export type ProjectsContent = {
   cta: string;
   code: string;
   board: PlayBoardContent;
-  /** Los otros trabajos, debajo de los proyectos. */
+    /** Los otros trabajos, debajo de los proyectos. */
   work: {
     title: string;
     /** Aclara que el código es privado. */
     note: string;
     problem: string;
     solution: string;
-    /** Abre los trabajos que siguen después de los tres primeros. */
-    more: string;
   };
   caseStudy: {
     role: string;
@@ -95,6 +93,9 @@ export type PlayBoardContent = {
   rejected: string;
 };
 
+/** Icono representativo de cada tarjeta en "Más trabajos". El dibujo está en `components/projects/WorkItem.tsx`. */
+export type WorkIcon = "offline" | "costing" | "warehouse" | "inventory" | "security" | "tickets";
+
 /**
  * Un trabajo hecho en una empresa, o un proyecto personal con código privado.
  * Solo la solución en palabras: nunca código, nombres internos, clientes ni cifras.
@@ -102,6 +103,7 @@ export type PlayBoardContent = {
  */
 export type WorkItem = {
   id: string;
+  icon: WorkIcon;
   title: string;
   /** La empresa, o de quién es el proyecto: "Proyecto personal, en equipo". */
   company: string;

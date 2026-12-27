@@ -75,7 +75,6 @@ export const en = {
       note: "Private code: I explain the solution, not the details.",
       problem: "Problem",
       solution: "Solution",
-      more: "See the rest",
     },
     caseStudy: {
       role: "My part",
@@ -111,6 +110,7 @@ export const en = {
   work: [
     {
       id: "offline-sales",
+      icon: "offline",
       title: "Van sales and deliveries, offline",
       company: "Incubadora Santander (Kikes)",
       period: "2026",
@@ -121,6 +121,7 @@ export const en = {
     },
     {
       id: "poultry-costing",
+      icon: "costing",
       title: "From the henhouse to the cost of each egg",
       company: "Personal project, with a team",
       period: "2026",
@@ -131,6 +132,7 @@ export const en = {
     },
     {
       id: "warehouse",
+      icon: "warehouse",
       title: "One order, two sectors, two people",
       company: "Somic S.A.S.",
       period: "2024 – 2026",
@@ -141,6 +143,7 @@ export const en = {
     },
     {
       id: "asset-inventory",
+      icon: "inventory",
       title: "What there is, where it is and who is responsible",
       company: "Uniciencia",
       period: "2024",
@@ -151,6 +154,7 @@ export const en = {
     },
     {
       id: "degree-project",
+      icon: "security",
       title: "Locking the door without rebuilding the house",
       company: "Degree project, Uniciencia",
       period: "2024",
@@ -161,6 +165,7 @@ export const en = {
     },
     {
       id: "requests",
+      icon: "tickets",
       title: "Requests, out of the inbox",
       company: "Uniciencia",
       period: "2024",

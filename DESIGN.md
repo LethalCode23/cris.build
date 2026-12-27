@@ -46,7 +46,7 @@ Clase `glass`. Solo en lo que flota sobre otra cosa: el menú, el cambio de idio
 
 - El nombre va directo sobre la foto, sin placa. Desde `xl` ocupa el espacio entre el borde y el hombro; por debajo va sobre el fundido.
 - **El arco es un pase:** sale del nombre y llega a los datos. Nunca cruza la cara. Solo desde `xl`.
-- Iconos de línea (`lucide-react`): en los datos (`brand-soft`), en "Descargar CV" y en la pausa del carrusel.
+- Iconos de línea (`lucide-react`): en los datos (`brand-soft`), en los badges de "Más trabajos", en "Descargar CV" y en la pausa del carrusel.
 - **Carrusel de tecnologías:** 60 % del panel y centrado; debajo de `xl`, de borde a borde de la pantalla. Sin caja, con los lados
   desvanecidos y sombra en `background`. 45 segundos por vuelta.
 - Logos de tecnologías en un solo color (`foreground`), nunca en los colores de cada marca.
@@ -79,6 +79,7 @@ Clase `glass`. Solo en lo que flota sobre otra cosa: el menú, el cambio de idio
 | Botón y menú | `rounded-full` |
 
 Bordes de 1 px. Botones y links de mínimo 44 px de alto.
+Las tarjetas de "Más trabajos" van en grilla (hasta 3 columnas en `lg`) sobre `surface`, con sombra profunda (`--shadow-card`), luz superior sutil, badge con icono de línea arriba y píldoras con los logos reales de `public/logos/` abajo; al pasar el mouse iluminan el borde, el icono y un brillo suave de `brand-soft` sin levantarse.
 
 ## Animación
 
@@ -116,6 +117,16 @@ Bordes de 1 px. Botones y links de mínimo 44 px de alto.
 
   --radius-card: 20px;
   --radius-panel: 28px;
+
+  --shadow-card:
+    inset 0 1px 0 rgb(255 255 255 / 0.07),
+    0 18px 38px -12px rgb(0 0 0 / 0.72),
+    0 6px 16px -4px rgb(0 0 0 / 0.48);
+  --shadow-card-hover:
+    inset 0 1px 0 rgb(255 255 255 / 0.14),
+    0 22px 44px -12px rgb(0 0 0 / 0.82),
+    0 10px 28px -10px rgb(61 123 255 / 0.22);
+  --drop-shadow-logo: 0 3px 6px rgb(0 0 0 / 0.35);
 
   --text-name: clamp(4.5rem, 20vw, 7.5rem);
   --text-name--line-height: 0.9;

@@ -1,3 +1,4 @@
+import { TECH_LOGO_FILES } from "@/constants/techLogos";
 import { en } from "@/content/en";
 import { es } from "@/content/es";
 import { sweetnest } from "@/content/projects/sweetnest";
@@ -32,6 +33,13 @@ export function getContent(locale: Locale): Content {
   for (const { company, achievements = [] } of content.experience) {
     if (achievements.length > MAX_ACHIEVEMENTS) {
       throw new Error(`Contenido inválido: "${company}" tiene ${achievements.length} logros (${locale}) y el máximo es ${MAX_ACHIEVEMENTS}`);
+    }
+  }
+  for (const { id, stack } of content.work) {
+    for (const tech of stack) {
+      if (!TECH_LOGO_FILES[tech]) {
+        throw new Error(`Contenido inválido: al trabajo "${id}" le falta el logo de "${tech}" en TECH_LOGO_FILES`);
+      }
     }
   }
   return content;

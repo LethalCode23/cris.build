@@ -64,3 +64,36 @@ export const TECH_LOGOS: { name: string; logo: string }[] = [
     logo: "M21 10.5h3v3h-3v3h-1.5v3H18v-3h-1.5v3H15v-3H9v3H7.5v-3H6v3H4.5v-3H3v-3H0v-3h3v-6h18Zm-15 0h1.5v-3H6Zm10.5 0H18v-3h-1.5z",
   },
 ];
+
+export type TechLogoFile = {
+  logo: string;
+  /** Variante con mayor contraste sobre fondo oscuro, cuando el color original es muy oscuro. */
+  logoDark?: string;
+};
+
+/** Logos reales en `public/logos/` para las tecnologías mostradas en las tarjetas de trabajos. */
+export const TECH_LOGO_FILES: Record<string, TechLogoFile> = {
+  Java: { logo: "/logos/java.svg", logoDark: "/logos/java-dark.svg" },
+  "Spring Boot": { logo: "/logos/spring.svg" },
+  ".NET": { logo: "/logos/dotnet.svg" },
+  Android: { logo: "/logos/android.svg" },
+  Kotlin: { logo: "/logos/kotlin.svg" },
+  Room: { logo: "/logos/room.svg", logoDark: "/logos/room-dark.svg" },
+  Retrofit: { logo: "/logos/retrofit.svg", logoDark: "/logos/retrofit-dark.svg" },
+  React: { logo: "/logos/react.svg" },
+  "Node.js": { logo: "/logos/nodejs.svg" },
+  GeneXus: { logo: "/logos/genexus.svg" },
+  "SQL Server": { logo: "/logos/sqlserver.svg" },
+  PostgreSQL: { logo: "/logos/postgresql.svg" },
+  MySQL: { logo: "/logos/mysql.svg", logoDark: "/logos/mysql-dark.svg" },
+  PHP: { logo: "/logos/php.svg" },
+  Slim: { logo: "/logos/slim.svg" },
+  Laravel: { logo: "/logos/laravel.svg" },
+  JSF: { logo: "/logos/jsf.svg", logoDark: "/logos/jsf-dark.svg" },
+  Docker: { logo: "/logos/docker.svg" },
+  "Google Cloud": { logo: "/logos/googlecloud.svg" },
+  GitLab: { logo: "/logos/gitlab.svg" },
+  Ubuntu: { logo: "/logos/ubuntu.svg" },
+  Figma: { logo: "/logos/figma.svg" },
+  "Claude Code": { logo: "/logos/claudecode.svg" },
+};

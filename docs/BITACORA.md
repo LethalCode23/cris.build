@@ -322,3 +322,17 @@ regenera `next dev`), `DESIGN.md`, `docs/README.md` (índice), `docs/ARQUITECTUR
 - En la entrada, el nombre se ve apagado y se enciende de izquierda a derecha al paso de Cristian. Después suben el rol y la frase.
 - Los tiempos salen de medir el video y cambian con el ancho: en celular va recortado y él aparece más tarde.
 - El menú y los botones siguen visibles desde el primer momento. Con movimiento reducido o sin JavaScript, todo sale encendido.
+
+---
+
+## 2026-12-26 — Más trabajos en tarjetas con logos reales (Antigravity)
+
+- `WorkList` y `WorkItem` pasan de filas con borde divisorio y `<details>` a una grilla de 6 tarjetas visibles (`rounded-card` sobre
+  `surface`, 1 columna en celular, 2 en `md` y 3 en `lg`), todas de servidor.
+- Cada tarjeta incluye un badge superior con icono de `lucide-react` (`WorkIcon` en `content/{types,es,en}.ts`), periodo en píldora,
+  título, empresa, problema, solución, rol alineado al pie y chips con los logos SVG reales de `public/logos/` (preparados con
+  variante `-dark` para modo oscuro y listos para `data-theme="light"`).
+- A los 20 logos de `public/logos/` se sumaron los faltantes del stack de estos trabajos (`room`, `retrofit`, `genexus`, `slim` y
+  `jsf`, con sus variantes `-dark`), validados en `getContent` para romper el build si falta alguno.
+- Tokens `--shadow-card`, `--shadow-card-hover` y `--drop-shadow-logo` en `tokens.css`: sombra profunda con luz superior sutil y
+  brillo radial de `brand-soft` en hover sin levantar la tarjeta (no tiene enlace).

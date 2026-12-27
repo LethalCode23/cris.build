@@ -74,7 +74,6 @@ export const es = {
       note: "Código privado: cuento la solución, no los detalles.",
       problem: "Problema",
       solution: "Solución",
-      more: "Ver los demás",
     },
     caseStudy: {
       role: "Mi parte",
@@ -110,6 +109,7 @@ export const es = {
   work: [
     {
       id: "offline-sales",
+      icon: "offline",
       title: "Autoventa y entregas sin internet",
       company: "Incubadora Santander (Kikes)",
       period: "2026",
@@ -120,6 +120,7 @@ export const es = {
     },
     {
       id: "poultry-costing",
+      icon: "costing",
       title: "Del galpón al costo de cada huevo",
       company: "Proyecto personal, en equipo",
       period: "2026",
@@ -130,6 +131,7 @@ export const es = {
     },
     {
       id: "warehouse",
+      icon: "warehouse",
       title: "Un pedido, dos sectores, dos personas",
       company: "Somic S.A.S.",
       period: "2024 – 2026",
@@ -140,6 +142,7 @@ export const es = {
     },
     {
       id: "asset-inventory",
+      icon: "inventory",
       title: "Qué hay, dónde está y quién responde",
       company: "Uniciencia",
       period: "2024",
@@ -150,6 +153,7 @@ export const es = {
     },
     {
       id: "degree-project",
+      icon: "security",
       title: "Cerrar la puerta sin cambiar la casa",
       company: "Proyecto de grado, Uniciencia",
       period: "2024",
@@ -160,6 +164,7 @@ export const es = {
     },
     {
       id: "requests",
+      icon: "tickets",
       title: "Las solicitudes, fuera del correo",
       company: "Uniciencia",
       period: "2024",

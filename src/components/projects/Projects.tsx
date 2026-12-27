@@ -29,7 +29,7 @@ export function Projects({ lang, projects, work, text, externalLabel }: Props) {
           />
         ))}
       </div>
-      <WorkList items={work} text={text.work} />
+      <WorkList items={work} text={text.work} stackLabel={text.caseStudy.stack} />
     </Section>
   );
 }
