@@ -42,9 +42,9 @@ export function WorkItem({ item, problemLabel, solutionLabel, stackLabel }: Prop
       <div className="flex items-start justify-between gap-4">
         <span
           aria-hidden="true"
-          className="grid size-11 shrink-0 place-items-center rounded-2xl bg-foreground/8 text-brand-soft ring-1 ring-glass-border/40 ring-inset transition-colors duration-200 group-hover:bg-brand group-hover:text-background group-hover:ring-transparent motion-reduce:transition-none"
+          className="grid size-12 shrink-0 place-items-center rounded-2xl bg-brand/12 text-brand-soft ring-1 ring-brand-soft/25 ring-inset transition-colors duration-200 group-hover:bg-brand group-hover:text-background group-hover:ring-transparent motion-reduce:transition-none"
         >
-          <Icon strokeWidth={1.8} className="size-5.5" />
+          <Icon strokeWidth={1.8} className="size-6" />
         </span>
 
         <span className="rounded-full border border-border bg-background/50 px-3 py-1 text-[14px] leading-[1.3] text-muted">

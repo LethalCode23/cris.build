@@ -120,13 +120,13 @@ Las tarjetas de "Más trabajos" van en grilla (hasta 3 columnas en `lg`) sobre `
   --radius-panel: 28px;
 
   --shadow-card:
-    inset 0 1px 0 rgb(255 255 255 / 0.07),
-    0 18px 38px -12px rgb(0 0 0 / 0.72),
-    0 6px 16px -4px rgb(0 0 0 / 0.48);
+    inset 0 1px 0 rgb(255 255 255 / 0.08),
+    0 20px 42px -12px rgb(0 0 0 / 0.85),
+    0 12px 30px -14px rgb(27 72 184 / 0.26);
   --shadow-card-hover:
-    inset 0 1px 0 rgb(255 255 255 / 0.14),
-    0 22px 44px -12px rgb(0 0 0 / 0.82),
-    0 10px 28px -10px rgb(61 123 255 / 0.22);
+    inset 0 1px 0 rgb(255 255 255 / 0.16),
+    0 24px 48px -12px rgb(0 0 0 / 0.9),
+    0 14px 34px -10px rgb(61 123 255 / 0.34);
   --drop-shadow-logo: 0 3px 6px rgb(0 0 0 / 0.35);
 
   --text-name: clamp(4.5rem, 20vw, 7.5rem);
