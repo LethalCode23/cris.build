@@ -1,6 +1,7 @@
 import type { HeroContent } from "@/content/types";
 import { Button } from "@/components/ui/Button";
 import { TextLink } from "@/components/ui/TextLink";
+import type { StripTech } from "@/constants/techLogos";
 import { HeroStage } from "./HeroStage";
 import { TechStrip } from "./TechStrip";
 
@@ -13,7 +14,7 @@ type Props = {
   poster: string;
   /** Video de la entrada. */
   video: string;
-  tech: { name: string; logo: string }[];
+  tech: StripTech[];
   /** El menú lo arma la página (una sección no importa otra) y flota sobre el panel. */
   header: React.ReactNode;
 };

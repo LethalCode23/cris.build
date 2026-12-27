@@ -48,8 +48,9 @@ Clase `glass`. Solo en lo que flota sobre otra cosa: el menú, el cambio de idio
 - **El arco es un pase:** sale del nombre y llega a los datos. Nunca cruza la cara. Solo desde `xl`.
 - Iconos de línea (`lucide-react`): en los datos (`brand-soft`), en los badges de "Más trabajos", en "Descargar CV" y en la pausa del carrusel.
 - **Carrusel de tecnologías:** 60 % del panel y centrado; debajo de `xl`, de borde a borde de la pantalla. Sin caja, con los lados
-  desvanecidos y sombra en `background`. 45 segundos por vuelta.
-- Logos de tecnologías en un solo color (`foreground`), nunca en los colores de cada marca.
+  desvanecidos. 45 segundos por vuelta.
+- Logos de tecnologías reales, con los colores de cada marca, sin caja ni borde y con `drop-shadow-logo`. En el carrusel miden 36 px. Los que no
+  se ven sobre el fondo oscuro (Java, MySQL) usan su versión `-dark`.
 
 ## Tipografía
 
@@ -132,6 +133,8 @@ Las tarjetas de "Más trabajos" van en grilla (hasta 3 columnas en `lg`) sobre `
   --text-name--line-height: 0.9;
   --text-name--letter-spacing: -0.055em;
 }
+
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
 
 @theme inline {
   --font-sans: var(--font-host-grotesk);

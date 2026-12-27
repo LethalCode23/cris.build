@@ -2,10 +2,12 @@
 
 import { Pause, Play } from "lucide-react";
 import { useState } from "react";
+import { TechLogo } from "@/components/ui/TechLogo";
+import type { StripTech } from "@/constants/techLogos";
 import { cn } from "@/lib/utils";
 
 type Props = {
-  items: { name: string; logo: string }[];
+  items: StripTech[];
   /** Nombre accesible de la lista. */
   label: string;
   pauseLabel: string;
@@ -50,17 +52,9 @@ export function TechStrip({ items, label, pauseLabel, playLabel }: Props) {
               {items.map((item) => (
                 <li
                   key={item.name}
-                  className="group flex items-center gap-3 px-5 text-[17px] font-semibold whitespace-nowrap transition-[opacity,translate] duration-200 text-shadow-[0_2px_10px_var(--color-background)] motion-safe:hover:-translate-y-0.5"
+                  className="flex items-center gap-3 px-5 text-[17px] font-semibold whitespace-nowrap transition-[opacity,translate] duration-200 motion-safe:hover:-translate-y-0.5"
                 >
-                  <span className="grid size-10 place-items-center rounded-xl border border-border bg-surface shadow-[0_6px_16px_var(--color-background)] transition-colors duration-200 group-hover:border-brand group-hover:bg-brand">
-                    <svg
-                      aria-hidden="true"
-                      viewBox="0 0 24 24"
-                      className="size-6 fill-foreground transition-[fill] duration-200 group-hover:fill-background"
-                    >
-                      <path d={item.logo} />
-                    </svg>
-                  </span>
+                  <TechLogo file={item} size={36} className="size-9" />
                   {item.name}
                 </li>
               ))}

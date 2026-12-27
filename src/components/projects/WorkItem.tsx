@@ -7,6 +7,7 @@ import {
   WifiOff,
   type LucideIcon,
 } from "lucide-react";
+import { TechLogo } from "@/components/ui/TechLogo";
 import { TECH_LOGO_FILES } from "@/constants/techLogos";
 import type { WorkIcon, WorkItem as WorkEntry } from "@/content/types";
 
@@ -81,34 +82,7 @@ export function WorkItem({ item, problemLabel, solutionLabel, stackLabel }: Prop
                   key={tech}
                   className="inline-flex items-center gap-2 rounded-full border border-border bg-background/55 px-3 py-1.5 text-[14px] leading-[1.3] text-muted transition-colors duration-200 group-hover:text-foreground motion-reduce:transition-none"
                 >
-                  {logoFile && (
-                    <>
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        data-logo-light={logoFile.logoDark ? "" : undefined}
-                        src={logoFile.logo}
-                        alt=""
-                        width={18}
-                        height={18}
-                        loading="lazy"
-                        decoding="async"
-                        className="size-4.5 shrink-0 object-contain drop-shadow-logo"
-                      />
-                      {logoFile.logoDark && (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img
-                          data-logo-dark=""
-                          src={logoFile.logoDark}
-                          alt=""
-                          width={18}
-                          height={18}
-                          loading="lazy"
-                          decoding="async"
-                          className="size-4.5 shrink-0 object-contain drop-shadow-logo"
-                        />
-                      )}
-                    </>
-                  )}
+                  {logoFile && <TechLogo file={logoFile} size={18} className="size-4.5" lazy />}
                   <span>{tech}</span>
                 </li>
               );

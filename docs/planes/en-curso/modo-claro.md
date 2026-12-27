@@ -11,8 +11,8 @@ Los dos ya se probaron en una copia del repo (sobre `7267fd3`): compilan y pasan
 
 | Bloque | Estado | Contenido |
 |---|---|---|
-| A | ⏳ siguiente | Carrusel con logos reales |
-| B | ⬜ pendiente | Modo claro |
+| A | ✅ 2026-12-26, falta la revisión de Cristian | Carrusel con logos reales |
+| B | ⏳ siguiente | Modo claro |
 
 ✅ hecho (con fecha) · ⏳ siguiente · ⬜ pendiente. Detalle de lo hecho → `docs/BITACORA.md`.
 
@@ -23,15 +23,18 @@ Antes de empezar, cerrar `banner-v2.md` si Cristian ya revisó su Bloque C.
 
 ## Bloque A: carrusel con logos reales
 
-- [ ] Copiar los 20 archivos a `public/logos/` (ya vienen en la carpeta entregada).
-- [ ] `src/constants/techLogos.ts`: cada tecnología lleva `name`, `logo` (ruta del SVG) y `logoDark` opcional. Fuera los trazos.
-- [ ] Entran SQL Server, MySQL y PHP. Orden: Java, Spring Boot, .NET, Android, Kotlin, React, Node.js, SQL Server, PostgreSQL,
+- [x] Copiar los 20 archivos a `public/logos/` (ya vienen en la carpeta entregada).
+- [x] `src/constants/techLogos.ts`: cada tecnología lleva `name`, `logo` (ruta del SVG) y `logoDark` opcional. Fuera los trazos.
+- [x] Entran SQL Server, MySQL y PHP. Orden: Java, Spring Boot, .NET, Android, Kotlin, React, Node.js, SQL Server, PostgreSQL,
       MySQL, PHP, Laravel, Docker, Google Cloud, GitLab, Ubuntu, Figma, Claude Code.
-- [ ] `TechStrip.tsx`: el logo es un `<img>` de 36 px con `alt=""` (el nombre va al lado), **sin caja, fondo ni borde**, con sombra
+- [x] `TechStrip.tsx`: el logo es un `<img>` de 36 px con `alt=""` (el nombre va al lado), **sin caja, fondo ni borde**, con sombra
       suave. Se quita el cambio a azul al pasar el mouse. Se quedan el levantado, la pausa y los 45 s por vuelta.
-- [ ] Java y MySQL usan su versión `-dark` en el modo oscuro: su azul original no se ve sobre el fondo.
-- [ ] Actualizar el tipo de `tech` en `Hero.tsx`.
-- [ ] `npm run build` + `npm run lint` OK y revisión visual.
+- [x] Java y MySQL usan su versión `-dark` en el modo oscuro: su azul original no se ve sobre el fondo.
+- [x] Actualizar el tipo de `tech` en `Hero.tsx`.
+- [x] `npm run build` + `npm run lint` OK y revisión visual.
+
+**Cómo quedó:** las rutas viven una sola vez, en `TECH_LOGO_FILES`, que también usan las tarjetas de "Más trabajos". El logo se pinta con
+`components/ui/TechLogo.tsx`. La variante `light` de Tailwind se adelantó a este bloque porque `TechLogo` la usa.
 
 Origen de los logos: Devicon 2.18 (MIT). El de .NET se armó con el trazo de Simple Icons (CC0) sobre su morado, porque el de
 Devicon dice "Core". Son marcas de sus dueños: solo se cambió el tono de Java y MySQL para el modo oscuro.

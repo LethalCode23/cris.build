@@ -16,7 +16,7 @@ Al terminar un plan: `git mv` a `completados/`, actualizar esta tabla y anotar e
 ### En curso
 | Plan | Estado |
 |---|---|
-| [`modo-claro.md`](en-curso/modo-claro.md) | Logos reales en el carrusel (A) y modo claro (B). Sigue el A |
+| [`modo-claro.md`](en-curso/modo-claro.md) | A (logos reales en el carrusel) hecho, falta la revisión de Cristian. Sigue el B (modo claro) |
 
 ### Pendientes
 | Plan | Estado |

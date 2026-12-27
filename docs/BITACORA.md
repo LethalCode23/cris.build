@@ -343,3 +343,12 @@ regenera `next dev`), `DESIGN.md`, `docs/README.md` (índice), `docs/ARQUITECTUR
 
 - Cristian revisó el bloque C. El plan pasa a [`planes/completados/banner-v2.md`](./planes/completados/banner-v2.md).
 - Empieza [`planes/en-curso/modo-claro.md`](./planes/en-curso/modo-claro.md): logos reales en el carrusel y modo claro.
+
+---
+
+## 2026-12-26 — Modo claro, bloque A: carrusel con logos reales (Claude)
+
+- El carrusel muestra el logo real de cada tecnología, de 36 px, sin caja ni borde. Entran SQL Server, MySQL y PHP: son 18.
+- Salen los trazos de `techLogos.ts`: el carrusel y las tarjetas de "Más trabajos" usan la misma lista de rutas y el mismo `ui/TechLogo.tsx`.
+- Los logos cargan con prioridad baja para no competir con la foto del banner.
+- Revisado con capturas a 360, 768 y 1440 px. Build y lint limpios.

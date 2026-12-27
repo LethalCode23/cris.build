@@ -453,15 +453,6 @@
   }
 }
 
-/* Variante oscura o clara de los logos reales en public/logos/. */
-html[data-theme="light"] [data-logo-dark] {
-  display: none;
-}
-
-html:not([data-theme="light"]) [data-logo-light] {
-  display: none;
-}
-
 /*
  * Tarjetas de "Más trabajos": sombra profunda con luz superior sutil y brillo azul suave al pasar el mouse.
  * Sin enlace no se levantan: solo encienden el borde, la sombra y el badge del icono (DESIGN.md → Animación).

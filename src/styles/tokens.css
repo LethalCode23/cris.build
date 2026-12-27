@@ -33,6 +33,9 @@
   --text-name--letter-spacing: -0.055em;
 }
 
+/* Modo claro: `<html data-theme="light">`. Sin el atributo queda el oscuro. */
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
+
 @theme inline {
   --font-sans: var(--font-host-grotesk);
 }
