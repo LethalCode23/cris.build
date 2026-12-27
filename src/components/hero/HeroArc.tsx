@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 const LEFT_PATH = "M0 100C16 46 54 4 100 0";
 const RIGHT_PATH = "M0 0C46 4 84 46 100 100";
 
-const dotClass = "absolute bottom-0 size-2.5 translate-y-1/2 rounded-full bg-foreground";
+const dotClass = "absolute bottom-0 size-2.5 translate-y-1/2 rounded-full bg-hero-line";
 
 function Curve({ d, className }: { d: string; className: string }) {
   return (
@@ -17,7 +17,7 @@ function Curve({ d, className }: { d: string; className: string }) {
 function PassLight({ d, side }: { d: string; side: "left" | "right" }) {
   return (
     <div data-hero-pass={side} className="absolute -inset-x-1 -inset-y-3 px-1 py-3">
-      <Curve d={d} className="stroke-foreground stroke-4" />
+      <Curve d={d} className="stroke-hero-line stroke-4 light:stroke-brand" />
     </div>
   );
 }
@@ -43,7 +43,7 @@ export function HeroArc({ pass }: Props) {
         data-hero-arc="left"
         className="absolute top-[20.5%] right-[calc(50%+0.098*var(--hero-h))] left-14 h-(--arc-h)"
       >
-        <Curve d={LEFT_PATH} className="stroke-foreground/50 stroke-2" />
+        <Curve d={LEFT_PATH} className="stroke-hero-line/50 stroke-2 light:stroke-hero-line" />
         {pass > 0 && <PassLight key={pass} d={LEFT_PATH} side="left" />}
         <span className={cn(dotClass, "left-0 -translate-x-1/2")} />
       </div>
@@ -51,7 +51,7 @@ export function HeroArc({ pass }: Props) {
         data-hero-arc="right"
         className="absolute top-[20.5%] right-14 left-[calc(50%+0.174*var(--hero-h))] h-(--arc-h)"
       >
-        <Curve d={RIGHT_PATH} className="stroke-foreground/50 stroke-2" />
+        <Curve d={RIGHT_PATH} className="stroke-hero-line/50 stroke-2 light:stroke-hero-line" />
         {pass > 0 && <PassLight key={pass} d={RIGHT_PATH} side="right" />}
         <span className={cn(dotClass, "right-0 translate-x-1/2")} />
       </div>

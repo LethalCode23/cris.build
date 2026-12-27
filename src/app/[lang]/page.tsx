@@ -25,8 +25,7 @@ export default async function Page({ params }: PageProps<"/[lang]">) {
           headline={content.headline}
           hero={content.hero}
           contactLabel={content.contact.link}
-          poster={HERO_MEDIA.poster}
-          video={HERO_MEDIA.video}
+          media={HERO_MEDIA}
           tech={TECH_LOGOS}
           header={
             <Header
@@ -64,6 +63,7 @@ export default async function Page({ params }: PageProps<"/[lang]">) {
         contact={CONTACT}
         sourceCode={SITE.sourceCode}
         text={content.contact}
+        theme={content.nav.theme}
       />
     </>
   );

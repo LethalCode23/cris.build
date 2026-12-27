@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, type CSSProperties, type RefObject } from "react";
+import { getTheme } from "@/lib/theme";
 
 /**
  * Todos los tiempos de la entrada (docs/planes/completados/banner-inicio.md → Bloque C).
@@ -51,10 +52,15 @@ function getIntro(): string | null {
  * `lib/heroIntro.ts` antes del primer pintado) y el CSS de `globals.css` anima según ese estado.
  *
  * @param videoRef el `<video>` del banner, sin `src` en el HTML: solo se descarga si la entrada va a correr.
- * @param src      ruta del video.
+ * @param darkSrc  ruta del video del modo oscuro.
+ * @param lightSrc ruta del video del modo claro. Los dos duran lo mismo, así que los tiempos sirven para ambos.
  * @returns variables CSS con los tiempos, para la raíz del escenario.
  */
-export function useHeroIntro(videoRef: RefObject<HTMLVideoElement | null>, src: string): CSSProperties {
+export function useHeroIntro(
+  videoRef: RefObject<HTMLVideoElement | null>,
+  darkSrc: string,
+  lightSrc: string,
+): CSSProperties {
   useEffect(() => {
     const video = videoRef.current;
     const state = getIntro();
@@ -112,7 +118,7 @@ export function useHeroIntro(videoRef: RefObject<HTMLVideoElement | null>, src: 
     video.addEventListener("playing", onPlaying, { once: true });
     video.addEventListener("error", fallback, { once: true });
     video.muted = true;
-    video.src = src;
+    video.src = getTheme() === "light" ? lightSrc : darkSrc;
     video.play().catch(fallback);
 
     return () => {
@@ -121,7 +127,7 @@ export function useHeroIntro(videoRef: RefObject<HTMLVideoElement | null>, src: 
       cleanup();
       clearTimeout(doneTimer);
     };
-  }, [videoRef, src]);
+  }, [videoRef, darkSrc, lightSrc]);
 
   return {
     "--intro-name-start-base": `${TIMINGS.name.base.startMs}ms`,

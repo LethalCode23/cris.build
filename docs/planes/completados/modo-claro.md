@@ -4,15 +4,15 @@ Dos ajustes pedidos por Cristian: el carrusel usa el logo real de cada tecnolog�
 claro en tonos pastel. El modo oscuro queda igual.
 
 Los dos ya se probaron en una copia del repo (sobre `7267fd3`): compilan y pasan el lint. El código está en
-[`modo-claro-referencia.patch`](./modo-claro-referencia.patch). Es una **referencia**: tiene rutas sueltas que se deben ordenar
+`modo-claro-referencia.patch` (borrado al cerrar). Es una **referencia**: tiene rutas sueltas que se deben ordenar
 (ver Bloque B) y no trae el botón de cambio. El `.patch` no se sube: se borra al cerrar el plan.
 
 ## Estado
 
 | Bloque | Estado | Contenido |
 |---|---|---|
-| A | ✅ 2026-12-26, falta la revisión de Cristian | Carrusel con logos reales |
-| B | ⏳ siguiente | Modo claro |
+| A | ✅ 2026-12-26, revisado por Cristian | Carrusel con logos reales |
+| B | ✅ 2026-12-26 | Modo claro |
 
 ✅ hecho (con fecha) · ⏳ siguiente · ⬜ pendiente. Detalle de lo hecho → `docs/BITACORA.md`.
 
@@ -67,36 +67,43 @@ componente se toca. Tokens nuevos: `fill`, `on-fill`, `chip-1` a `chip-3`, `on-c
 
 ### Tareas
 
-- [ ] `tokens.css` y `globals.css`: valores de la tabla, variante `light` y `color-scheme: light`.
-- [ ] `StatTabs.tsx`, `StatCard.tsx` y `HeroArc.tsx`: usar los tokens nuevos.
-- [ ] Copiar `hero-light.mp4` y `hero-poster-light.webp` a `public/hero/`. Miden y duran lo mismo que los oscuros, así que
+- [x] `tokens.css` y `globals.css`: valores de la tabla, variante `light` y `color-scheme: light`.
+- [x] `StatTabs.tsx`, `StatCard.tsx` y `HeroArc.tsx`: usar los tokens nuevos.
+- [x] Copiar `hero-light.mp4` y `hero-poster-light.webp` a `public/hero/`. Miden y duran lo mismo que los oscuros, así que
       los tiempos de la entrada no cambian.
-- [ ] `HERO_MEDIA` (`constants/profile.ts`) guarda las dos versiones. En el `.patch` las rutas están sueltas: pasarlas aquí.
-- [ ] `HeroVideo.tsx`: dos posters, uno por modo, el otro con `display: none`. Van **sin `preload`**, para que solo se descargue el que
+- [x] `HERO_MEDIA` (`constants/profile.ts`) guarda las dos versiones. En el `.patch` las rutas están sueltas: pasarlas aquí.
+- [x] `HeroVideo.tsx`: dos posters, uno por modo, el otro con `display: none`. Van **sin `preload`**, para que solo se descargue el que
       se ve. El fundido de abajo es distinto en claro, con sus medidas en el `.patch`: el del oscuro borraba los brazos y dejaba la
       camiseta gris en celular.
-- [ ] `useHeroIntro.ts`: elegir el video según `data-theme`.
-- [ ] Script del `<head>` (`lib/heroIntro.ts`): poner `data-theme` antes de pintar, para que no haya destello. Orden: lo guardado en
+- [x] `useHeroIntro.ts`: elegir el video según `data-theme`.
+- [x] Script del `<head>` (`lib/heroIntro.ts`): poner `data-theme` antes de pintar, para que no haya destello. Orden: lo guardado en
       `localStorage`, y si no hay nada, el modo del equipo. Sin JavaScript queda el oscuro. Validar que lo guardado sea `light` o
       `dark`. El tema no es parte de la entrada: conviene un archivo propio, `lib/theme.ts`.
-- [ ] `components/layout/ThemeSwitch.tsx` (nuevo, de cliente): botón de sol y luna de `lucide-react`, de 44 px, junto a ES/EN.
+- [x] `components/layout/ThemeSwitch.tsx` (nuevo, de cliente): botón de sol y luna de `lucide-react`, de 44 px, junto a ES/EN.
   - Textos en `content/{es,en}.ts`: "Cambiar a modo claro" / "Cambiar a modo oscuro", "Switch to light mode" / "Switch to dark mode".
   - Al cambiar: guarda en `localStorage` (con `try/catch`), cambia `data-theme`, pasa `data-intro` a `done` y quita `data-video` de
     `[data-hero-media]`. Así aparece el poster del modo nuevo, que es el mismo fotograma, y no se ve un salto.
   - **Debajo de `md` va en el pie de página.** El menú de celular ya entra justo a 360 px (DT-007).
-- [ ] El PDF de la hoja de vida no cambia.
-- [ ] `DESIGN.md`: ya no es "solo oscuro". Agregar la tabla y la regla de los pasteles. `CLAUDE.md`: `ThemeSwitch` en la lista de
+- [x] El PDF de la hoja de vida no cambia.
+- [x] `DESIGN.md`: ya no es "solo oscuro". Agregar la tabla y la regla de los pasteles. `CLAUDE.md`: `ThemeSwitch` en la lista de
       componentes de cliente.
 
 ### Verificación
 
-- [ ] Inicio y caso en los dos modos y los dos idiomas, a 360, 390, 768, 1024, 1280×720, 1440 y 1920 px, sin scroll horizontal.
-- [ ] Contraste de 4,5 o más en los textos y 3 en el nombre. En la prueba, el punto más justo fue el nombre a 768 px: 4,5.
-- [ ] Recargar y cambiar de idioma conserva el modo, sin destello.
-- [ ] Cambiar de modo durante la entrada, después de ella y con movimiento reducido.
-- [ ] En la pestaña Red, solo se descarga el video y el poster del modo activo.
-- [ ] Lighthouse en celular, contra la versión actual (DT-010): el poster ya no lleva `preload`, así que revisar el LCP.
-- [ ] `npm run build` + `npm run lint` OK.
+- [x] Inicio y caso en los dos modos y los dos idiomas, a 360, 390, 768, 1024, 1280×720, 1440 y 1920 px, sin scroll horizontal.
+- [x] Contraste de 4,5 o más en los textos y 3 en el nombre. En la prueba, el punto más justo fue el nombre a 768 px: 4,5.
+- [x] Recargar y cambiar de idioma conserva el modo, sin destello.
+- [x] Cambiar de modo durante la entrada, después de ella y con movimiento reducido.
+- [x] En la pestaña Red, solo se descarga el video y el poster del modo activo.
+- [x] Lighthouse en celular, contra la versión actual (DT-010): el poster ya no lleva `preload`, así que revisar el LCP.
+- [x] `npm run build` + `npm run lint` OK.
+
+### Diferencias con lo planeado
+
+- El fundido claro entre 768 y 1279 px empieza antes (48 %, no 54 %): el nombre tocaba la camiseta y el contraste daba 2,56. Ahora, 6,93.
+- A 768 px el menú se apretó un poco: con el botón nuevo, "Descargar CV" se partía en dos líneas.
+- El botón espera el poster del otro modo (máximo 300 ms) antes de cambiar, para que el banner no quede un momento sin foto.
+- Las sombras de las tarjetas y los logos también tienen versión clara.
 
 ## Decisiones
 

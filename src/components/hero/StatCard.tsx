@@ -32,11 +32,11 @@ export function StatCard({ stat }: { stat: Stat }) {
       data-stat-card=""
       onPointerEnter={updateGlowPosition}
       onPointerMove={updateGlowPosition}
-      className="group flex items-center gap-3 rounded-card border border-border bg-surface px-4 py-3 xl:glass"
+      className="group flex items-center gap-3 rounded-card [--chip:var(--color-chip-1)] nth-2:[--chip:var(--color-chip-2)] nth-3:[--chip:var(--color-chip-3)] border border-border bg-surface px-4 py-3 xl:glass"
     >
       <span
         aria-hidden="true"
-        className="grid size-10 shrink-0 place-items-center rounded-xl bg-foreground/8 text-brand-soft transition-colors duration-200 group-hover:bg-brand group-hover:text-background group-has-[a:focus-visible]:bg-brand group-has-[a:focus-visible]:text-background"
+        className="grid size-10 shrink-0 place-items-center rounded-xl bg-(--chip) text-on-chip transition-colors duration-200 group-hover:bg-fill group-hover:text-on-fill group-has-[a:focus-visible]:bg-fill group-has-[a:focus-visible]:text-on-fill"
       >
         <Icon strokeWidth={1.8} className="size-5.5" />
       </span>

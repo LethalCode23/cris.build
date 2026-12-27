@@ -9,8 +9,8 @@ Arquitectura y reglas **estables** del sitio. **Mantener corto y vigente.**
 
 Portafolio de Cristian: una sola página en español (`/es`) e inglés (`/en`); `/` redirige a `/es`.
 Next.js 16 (App Router, Turbopack, **Cache Components** activado) · React 19 · TypeScript · Tailwind CSS 4.
-Host Grotesk, solo modo oscuro. Sin backend: el contenido es TypeScript en `src/content/`.
-`lucide-react` solo se usa en los datos del banner, la pausa del carrusel, los badges de "Más trabajos" y el icono de descarga de `components/ui/Button.tsx`.
+Host Grotesk, modos claro y oscuro. Sin backend: el contenido es TypeScript en `src/content/`.
+`lucide-react` solo se usa en los datos del banner, la pausa del carrusel, el botón de modo (`ThemeSwitch`), los badges de "Más trabajos" y el icono de descarga de `components/ui/Button.tsx`.
 
 **Next 16 cambió APIs.** Antes de usar algo de Next que no esté ya en el código, leer la guía en
 `node_modules/next/dist/docs/`.
@@ -41,7 +41,7 @@ Leerla antes de crear archivos. Resumen para ubicarse:
 - **Rutas dinámicas:** `params` es una `Promise` (`await params`), tipar con `PageProps<"/ruta">` / `LayoutProps<"/ruta">`.
   Con Cache Components no existe `dynamicParams`: `generateStaticParams` + `notFound()`.
 - **Servidor por defecto.** `"use client"` solo en el componente que envuelve una animación o interacción
-  (hoy: `components/hero/HeroStage.tsx`, `components/hero/TechStrip.tsx` y `components/projects/PlayBoard.tsx`). Un hook por animación en `hooks/`, con todos sus tiempos adentro.
+  (hoy: `components/hero/HeroStage.tsx`, `components/hero/TechStrip.tsx`, `components/layout/ThemeSwitch.tsx` y `components/projects/PlayBoard.tsx`). Un hook por animación en `hooks/`, con todos sus tiempos adentro.
 - **Estilos:** fuente de verdad visual **[`DESIGN.md`](DESIGN.md)**. Tokens en `src/styles/tokens.css` (`background`,
   `surface`, `border`, `foreground`, `muted`, `brand`…); los colores de Tailwind están desactivados (`--color-*: initial`).
   Nada de hex sueltos. `glass` solo en lo que flota; `bg-hero` solo detrás del video. Clases condicionales con `cn()`
@@ -69,6 +69,9 @@ Leerla antes de crear archivos. Resumen para ubicarse:
 3. Si el video corrió, queda su último fotograma: el poster no se pinta después (evita un LCP tardío).
 4. Un idioma o ruta que no existe responde con `notFound()` (con Cache Components puede salir HTTP 200 + `noindex` por
    el streaming; es lo esperado).
+5. Modo claro y oscuro: vive en `<html data-theme>` y lo fija `lib/theme.ts` antes del primer pintado (lo guardado y, si no, el del
+   equipo). El claro solo cambia los valores de `tokens.css`; `light:` es para lo que un token no resuelve. Sin JS queda el oscuro.
+   Las fotos del banner van sin `preload` ni `loading="eager"`: se descargarían las de los dos modos.
 
 ## Flujo de planes
 

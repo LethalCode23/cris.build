@@ -52,6 +52,8 @@ export type NavContent = {
   contact: string;
   /** Nombre accesible del cambio de idioma: "Ver en inglés". */
   switchLanguage: string;
+  /** Nombre accesible del botón de modo, según el modo al que lleva. */
+  theme: { toLight: string; toDark: string };
 };
 
 /** Textos fijos de la sección de proyectos y de la página de un caso. */

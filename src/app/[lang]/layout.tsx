@@ -5,6 +5,7 @@ import { PERSON } from "@/constants/profile";
 import { getContent } from "@/lib/getContent";
 import { INTRO_INLINE_SCRIPT } from "@/lib/heroIntro";
 import { isLocale, locales } from "@/lib/i18n";
+import { THEME_INLINE_SCRIPT } from "@/lib/theme";
 import "@/styles/globals.css";
 
 const hostGrotesk = Host_Grotesk({
@@ -35,10 +36,10 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
   if (!isLocale(lang)) notFound();
 
   return (
-    // suppressHydrationWarning: el script de la entrada agrega data-intro a <html> antes de hidratar.
+    // suppressHydrationWarning: los scripts del modo y de la entrada agregan data-theme y data-intro a <html> antes de hidratar.
     <html lang={lang} className={hostGrotesk.variable} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: INTRO_INLINE_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: THEME_INLINE_SCRIPT + INTRO_INLINE_SCRIPT }} />
       </head>
       <body>{children}</body>
     </html>

@@ -11,11 +11,11 @@ src/
     hero/            la formación
     projects/        jugadas y caso completo
     resume/          hoja de vida
-    layout/          menú, pie, cambio de idioma
-    ui/              botón, título, contenedor
+    layout/          menú, pie, cambio de idioma y de modo
+    ui/              botón, título, contenedor, logo
   content/           textos y proyectos, en es y en
   hooks/             animaciones
-  lib/               idiomas, carga y validación del contenido
+  lib/               idiomas, modo claro y oscuro, carga y validación del contenido
   constants/         datos personales y enlaces
   styles/            tokens.css y globals.css
 docs/

@@ -1,4 +1,5 @@
 import type { Locale } from "@/lib/i18n";
+import type { Theme } from "@/lib/theme";
 
 // Datos que no cambian con el idioma. Fuente: docs/PERFIL.md → "Publicable".
 // El correo sigue pendiente allá: no se agrega hasta que esté.
@@ -35,10 +36,10 @@ export const LINKS = {
     "https://github.com/LethalCode23/SweetNestApp/blob/main/src/test/java/com/dh/demo/ReservasConcurrencyTests.java",
 } as const;
 
-/** Video del banner: 1920×1080, 4,08 s, sin audio. El poster es su último fotograma. */
-export const HERO_MEDIA = {
-  video: "/hero/hero.mp4",
-  poster: "/hero/hero-poster.webp",
-  width: 1920,
-  height: 1080,
-} as const;
+export type HeroMedia = Record<Theme, { video: string; poster: string }>;
+
+/** Video del banner por modo: 1920×1080, 4,08 s, sin audio. El poster es su último fotograma. */
+export const HERO_MEDIA: HeroMedia = {
+  dark: { video: "/hero/hero.mp4", poster: "/hero/hero-poster.webp" },
+  light: { video: "/hero/hero-light.mp4", poster: "/hero/hero-poster-light.webp" },
+};

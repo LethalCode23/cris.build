@@ -20,6 +20,7 @@ export const es = {
     resume: "Hoja de vida",
     contact: "Contacto",
     switchLanguage: "Ver en inglés",
+    theme: { toLight: "Cambiar a modo claro", toDark: "Cambiar a modo oscuro" },
   },
   hero: {
     tabsLabel: "Qué datos ver",

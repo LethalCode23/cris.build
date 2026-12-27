@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import type { HeroMedia } from "@/constants/profile";
 import type { StatGroup, StatGroupId } from "@/content/types";
 import { useHeroIntro } from "@/hooks/useHeroIntro";
 import { cn } from "@/lib/utils";
@@ -12,9 +13,8 @@ import { StatTabs } from "./StatTabs";
 type Props = {
   groups: StatGroup[];
   tabsLabel: string;
-  poster: string;
-  /** Ruta del video de la entrada. */
-  video: string;
+  /** Video de la entrada y su poster, por modo. */
+  media: HeroMedia;
   header: React.ReactNode;
   /** Carrusel de tecnologías. */
   strip: React.ReactNode;
@@ -37,7 +37,7 @@ function formatAnnouncement(group: StatGroup): string {
  * Escenario del banner.
  * Guarda el grupo activo de datos y coordina la transición de pestañas. La entrada con video la lleva `useHeroIntro`.
  */
-export function HeroStage({ groups, tabsLabel, poster, video, header, strip, children }: Props) {
+export function HeroStage({ groups, tabsLabel, media, header, strip, children }: Props) {
   const initialId: StatGroupId = (groups.find((g) => g.id === "profile") ?? groups[0]).id;
 
   const [activeId, setActiveId] = useState<StatGroupId>(initialId);
@@ -48,7 +48,7 @@ export function HeroStage({ groups, tabsLabel, poster, video, header, strip, chi
   const [pass, setPass] = useState(0);
 
   const videoRef = useRef<HTMLVideoElement>(null);
-  const introStyle = useHeroIntro(videoRef, video);
+  const introStyle = useHeroIntro(videoRef, media.dark.video, media.light.video);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
@@ -114,7 +114,7 @@ export function HeroStage({ groups, tabsLabel, poster, video, header, strip, chi
       <div className="absolute inset-x-2 top-2 z-20 sm:inset-x-4 sm:top-4 xl:inset-x-[42px] xl:top-6">{header}</div>
 
       <div className="relative h-(--hero-h) overflow-hidden rounded-panel bg-background">
-        <HeroVideo poster={poster} videoRef={videoRef} />
+        <HeroVideo posters={{ dark: media.dark.poster, light: media.light.poster }} videoRef={videoRef} />
         <HeroArc pass={pass} />
         <div className="absolute inset-x-5 bottom-5 sm:inset-x-8 sm:bottom-8 xl:right-auto xl:bottom-[104px] xl:left-[42px]">
           {children}

@@ -342,7 +342,7 @@ regenera `next dev`), `DESIGN.md`, `docs/README.md` (índice), `docs/ARQUITECTUR
 ## 2026-12-26 — Cierre del banner v2 (Claude)
 
 - Cristian revisó el bloque C. El plan pasa a [`planes/completados/banner-v2.md`](./planes/completados/banner-v2.md).
-- Empieza [`planes/en-curso/modo-claro.md`](./planes/en-curso/modo-claro.md): logos reales en el carrusel y modo claro.
+- Empieza [`planes/completados/modo-claro.md`](./planes/completados/modo-claro.md): logos reales en el carrusel y modo claro.
 
 ---
 
@@ -352,3 +352,15 @@ regenera `next dev`), `DESIGN.md`, `docs/README.md` (índice), `docs/ARQUITECTUR
 - Salen los trazos de `techLogos.ts`: el carrusel y las tarjetas de "Más trabajos" usan la misma lista de rutas y el mismo `ui/TechLogo.tsx`.
 - Los logos cargan con prioridad baja para no competir con la foto del banner.
 - Revisado con capturas a 360, 768 y 1440 px. Build y lint limpios.
+
+---
+
+## 2026-12-26 — Modo claro, bloque B (Claude)
+
+- Modo claro en tonos pastel, con su propio video y poster. La primera visita abre en el modo del equipo; el botón de sol y luna lo
+  cambia y se recuerda. Va en el menú desde 768 px y en el pie por debajo. Sin JavaScript queda el oscuro.
+- El modo vive en `<html data-theme>` (`lib/theme.ts`) y el claro solo cambia los valores de `tokens.css`.
+- Revisado en 56 combinaciones (dos páginas, dos modos, dos idiomas y siete tamaños): sin scroll horizontal, textos con contraste de 4,5
+  o más y el nombre de 5,7 o más. Solo se descargan el video y el poster del modo activo.
+- Lighthouse en celular, cinco corridas en modo oscuro: puntaje 89 antes y 90 después, LCP 2.991 y 2.986 ms (medianas).
+- Deuda nueva: DT-011 (el carrusel se detiene al cambiar de idioma).

@@ -4,6 +4,7 @@ import type { Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/Button";
 import { LanguageSwitch } from "./LanguageSwitch";
+import { ThemeSwitch } from "./ThemeSwitch";
 
 type Props = {
   lang: Locale;
@@ -18,7 +19,7 @@ type Props = {
 };
 
 const linkClass =
-  "relative inline-flex min-h-11 shrink-0 items-center rounded-full px-1.5 max-[374px]:px-1 text-[16px] whitespace-nowrap font-semibold text-muted transition-colors duration-200 hover:text-foreground sm:px-4 xl:min-h-12 " +
+  "relative inline-flex min-h-11 shrink-0 items-center rounded-full px-1.5 max-[374px]:px-1 text-[16px] whitespace-nowrap font-semibold text-muted transition-colors duration-200 hover:text-foreground sm:px-4 md:max-lg:px-2.5 xl:min-h-12 " +
   "after:absolute after:bottom-1.5 after:left-1/2 after:size-[5px] after:-translate-x-1/2 after:scale-0 after:rounded-full after:bg-foreground after:transition-[scale] after:duration-200 " +
   "hover:after:scale-100 focus-visible:after:scale-100 aria-[current=page]:after:scale-100";
 
@@ -68,15 +69,22 @@ export function Header({ lang, brand, nav, cv, path, floating = false }: Props) 
         </a>
       </nav>
 
-      <div className="flex items-center gap-2.5 xl:justify-self-end">
+      <div className="flex items-center gap-2.5 max-lg:gap-1 xl:justify-self-end">
         <LanguageSwitch
           lang={lang}
           path={path}
           label={nav.switchLanguage}
           className={floating ? "xl:glass" : "xl:border xl:border-border xl:bg-surface"}
         />
+        {/* Debajo de `md` va en el pie: aquí no cabe a 360 px (DT-007). */}
+        <div className="max-md:hidden">
+          <ThemeSwitch
+            {...nav.theme}
+            className={cn("max-xl:hover:bg-glass-border", floating ? "xl:glass" : "xl:border xl:border-border xl:bg-surface")}
+          />
+        </div>
         {cv.href && (
-          <Button href={cv.href} download className="max-md:hidden">
+          <Button href={cv.href} download className="whitespace-nowrap max-md:hidden max-lg:px-4">
             {cv.label}
           </Button>
         )}

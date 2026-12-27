@@ -21,6 +21,7 @@ export const en = {
     resume: "Résumé",
     contact: "Contact",
     switchLanguage: "View in Spanish",
+    theme: { toLight: "Switch to light mode", toDark: "Switch to dark mode" },
   },
   hero: {
     tabsLabel: "What to show",

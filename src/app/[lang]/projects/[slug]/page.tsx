@@ -58,6 +58,7 @@ export default async function Page({ params }: PageProps<"/[lang]/projects/[slug
         contact={CONTACT}
         sourceCode={SITE.sourceCode}
         text={content.contact}
+        theme={content.nav.theme}
         narrow
       />
     </>

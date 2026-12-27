@@ -8,10 +8,18 @@
   --color-muted: #a9b5c5;
   --color-brand: #3d7bff;
   --color-brand-soft: #7ba6ff;
-  --color-brand-deep: #1b48b8;
-  --color-brand-night: #081226;
   --color-success: #2fbf71;
   --color-danger: #ff5a5a;
+  --color-fill: #3d7bff;
+  --color-on-fill: #05070b;
+  --color-chip-1: rgb(242 245 248 / 0.08);
+  --color-chip-2: rgb(242 245 248 / 0.08);
+  --color-chip-3: rgb(242 245 248 / 0.08);
+  --color-on-chip: #7ba6ff;
+  --color-hero-from: #3d7bff;
+  --color-hero-via: #1b48b8;
+  --color-hero-to: #081226;
+  --color-hero-line: #f2f5f8;
   --color-glass: rgb(24 31 44 / 0.66);
   --color-glass-border: rgb(255 255 255 / 0.2);
 
@@ -36,6 +44,38 @@
 /* Modo claro: `<html data-theme="light">`. Sin el atributo queda el oscuro. */
 @custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
 
+[data-theme="light"] {
+  --color-background: #f6f7fd;
+  --color-surface: #ffffff;
+  --color-border: #d8dcec;
+  --color-foreground: #151a2e;
+  --color-muted: #444c68;
+  --color-brand: #5546c8;
+  --color-brand-soft: #4a3db5;
+  --color-success: #1b7f4b;
+  --color-danger: #c9303a;
+  --color-fill: #c9b8ff;
+  --color-on-fill: #151a2e;
+  --color-chip-1: #a9d8ff;
+  --color-chip-2: #a8e6c9;
+  --color-chip-3: #ffc9a8;
+  --color-on-chip: #151a2e;
+  --color-hero-from: #bfcbff;
+  --color-hero-via: #e3dcfb;
+  --color-hero-to: #f6f7fd;
+  --color-hero-line: #ffffff;
+  --color-glass: rgb(255 255 255 / 0.72);
+  --color-glass-border: rgb(21 26 46 / 0.1);
+
+  --shadow-card:
+    0 18px 38px -16px rgb(50 60 120 / 0.2),
+    0 4px 12px -4px rgb(50 60 120 / 0.08);
+  --shadow-card-hover:
+    0 22px 44px -16px rgb(50 60 120 / 0.28),
+    0 10px 26px -10px rgb(85 70 200 / 0.2);
+  --drop-shadow-logo: 0 3px 6px rgb(50 60 120 / 0.22);
+}
+
 @theme inline {
   --font-sans: var(--font-host-grotesk);
 }
@@ -43,9 +83,9 @@
 @utility bg-hero {
   background-image: linear-gradient(
     180deg,
-    var(--color-brand) 0%,
-    var(--color-brand-deep) 62%,
-    var(--color-brand-night) 100%
+    var(--color-hero-from) 0%,
+    var(--color-hero-via) 62%,
+    var(--color-hero-to) 100%
   );
 }
 

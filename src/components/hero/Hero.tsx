@@ -1,6 +1,7 @@
 import type { HeroContent } from "@/content/types";
 import { Button } from "@/components/ui/Button";
 import { TextLink } from "@/components/ui/TextLink";
+import type { HeroMedia } from "@/constants/profile";
 import type { StripTech } from "@/constants/techLogos";
 import { HeroStage } from "./HeroStage";
 import { TechStrip } from "./TechStrip";
@@ -11,9 +12,8 @@ type Props = {
   headline: string;
   hero: HeroContent;
   contactLabel: string;
-  poster: string;
-  /** Video de la entrada. */
-  video: string;
+  /** Video de la entrada y su poster, por modo. */
+  media: HeroMedia;
   tech: StripTech[];
   /** El menú lo arma la página (una sección no importa otra) y flota sobre el panel. */
   header: React.ReactNode;
@@ -25,14 +25,13 @@ type Props = {
  * - Desde `xl` el nombre ocupa el espacio entre el borde y el hombro (mide unas 3.03 veces su letra) y la frase, hasta el codo.
  * Las clases van escritas completas: Tailwind no ve clases armadas en tiempo de ejecución.
  */
-export function Hero({ name, role, headline, hero, contactLabel, poster, video, tech, header }: Props) {
+export function Hero({ name, role, headline, hero, contactLabel, media, tech, header }: Props) {
   return (
     <section aria-labelledby="hero-name" className="overflow-x-clip px-3 pt-3 pb-12 sm:px-4 sm:pt-4 xl:pb-4">
       <HeroStage
         groups={hero.groups}
         tabsLabel={hero.tabsLabel}
-        poster={poster}
-        video={video}
+        media={media}
         header={header}
         strip={<TechStrip items={tech} label={hero.techLabel} pauseLabel={hero.techPause} playLabel={hero.techPlay} />}
       >
