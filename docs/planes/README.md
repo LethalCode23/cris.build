@@ -16,17 +16,18 @@ Al terminar un plan: `git mv` a `completados/`, actualizar esta tabla y anotar e
 ### En curso
 | Plan | Estado |
 |---|---|
-| [`banner-v2.md`](en-curso/banner-v2.md) | Bloques A, B y C hechos. Falta la revisión de Cristian para cerrarlo |
+| [`modo-claro.md`](en-curso/modo-claro.md) | Logos reales en el carrusel (A) y modo claro (B). Sigue el A |
 
 ### Pendientes
 | Plan | Estado |
 |---|---|
-| Logros, segunda ronda (`docs/LOGROS.md`, local: tiene notas privadas y no se sube) | En espera del banner. El rol nuevo ya se aplicó |
+| Logros, segunda ronda (`docs/LOGROS.md`, local: tiene notas privadas y no se sube) | En espera del modo claro. El rol nuevo ya se aplicó |
 
 ### Completados
 | Plan | Cerrado |
 |---|---|
 | Logros (`docs/LOGROS.md`, local: tiene notas privadas y no se sube) | 2026-12-26 |
+| [`banner-v2.md`](completados/banner-v2.md) | 2026-12-26 |
 | [`hoja-de-vida.md`](completados/hoja-de-vida.md) | 2026-12-26 |
 | [`proyectos.md`](completados/proyectos.md) | 2026-12-26 |
 | [`banner-inicio.md`](completados/banner-inicio.md) | 2026-12-25 |

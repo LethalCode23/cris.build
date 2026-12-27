@@ -297,7 +297,7 @@ regenera `next dev`), `DESIGN.md`, `docs/README.md` (índice), `docs/ARQUITECTUR
 
 ## 2026-12-26 — Banner v2, bloque A (Claude)
 
-- Plan: [`planes/en-curso/banner-v2.md`](./planes/en-curso/banner-v2.md), a partir de una maqueta de Cristian.
+- Plan: [`planes/completados/banner-v2.md`](./planes/completados/banner-v2.md), a partir de una maqueta de Cristian.
 - Todo queda dentro del panel: nombre sin placa, rol, frase y botones a la izquierda; pestañas y tres datos con icono a la
   derecha; arco entre los dos, y cinta de tecnologías abajo. Debajo de 1280 px los datos y la cinta van después del panel.
 - Menú nuevo desde 1280 px, con Inicio, Contacto y "Descargar CV". También en la página del caso.
@@ -336,3 +336,10 @@ regenera `next dev`), `DESIGN.md`, `docs/README.md` (índice), `docs/ARQUITECTUR
   `jsf`, con sus variantes `-dark`), validados en `getContent` para romper el build si falta alguno.
 - Tokens `--shadow-card`, `--shadow-card-hover` y `--drop-shadow-logo` en `tokens.css`: sombra profunda con luz superior sutil y
   brillo radial de `brand-soft` en hover sin levantar la tarjeta (no tiene enlace).
+
+---
+
+## 2026-12-26 — Cierre del banner v2 (Claude)
+
+- Cristian revisó el bloque C. El plan pasa a [`planes/completados/banner-v2.md`](./planes/completados/banner-v2.md).
+- Empieza [`planes/en-curso/modo-claro.md`](./planes/en-curso/modo-claro.md): logos reales en el carrusel y modo claro.
